@@ -27,7 +27,7 @@ export namespace Twinning::Kernel::Tool::Data::Encoding::Base {
 			&& (IsSameOf<t_size, Size>)
 		inline static constexpr auto generate_reverse_table(
 			StaticArray<Byte, t_size> const & table,
-			Boolean const & ignore_case
+			Boolean const &                   ignore_case
 		) -> StaticArray<IntegerS32, 256_sz> {
 			auto result = StaticArray<IntegerS32, 256_sz>{};
 			for (auto & item : result) {

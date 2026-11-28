@@ -62,9 +62,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Brotli {
 		// ----------------
 
 		inline static auto estimate_whole(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			auto brotli_ripe_size_bound = Dependency::brotli::$BrotliEncoderMaxCompressedSize(unmake_box<std::size_t>(raw_size));
 			assert_test(brotli_ripe_size_bound != 0);
@@ -84,13 +84,13 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Brotli {
 		) -> Void {
 			M_use_split_stream_of(raw);
 			M_use_split_stream_of(ripe);
-			return process_whole(raw, ripe, container,quality, window, mode);
+			return process_whole(raw, ripe, container, quality, window, mode);
 		}
 
 		inline static auto estimate(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			restruct(ripe_size_bound);
 			return estimate_whole(raw_size, ripe_size_bound, container);

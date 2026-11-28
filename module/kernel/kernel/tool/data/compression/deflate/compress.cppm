@@ -97,11 +97,11 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Deflate {
 		// ----------------
 
 		inline static auto estimate_whole(
-			Size const &        raw_size,
-			Size &              ripe_size_bound,
-			Container const &        container,
-			Integer const &     window_exponent,
-			Integer const &     memory_level
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container,
+			Integer const &   window_exponent,
+			Integer const &   memory_level
 		) -> Void {
 			auto container_size = 0_sz;
 			switch (container.value) {
@@ -145,11 +145,11 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Deflate {
 		}
 
 		inline static auto estimate(
-			Size const &        raw_size,
-			Size &              ripe_size_bound,
-			Container const &        container,
-			Integer const &     window_exponent,
-			Integer const &     memory_level
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container,
+			Integer const &   window_exponent,
+			Integer const &   memory_level
 		) -> Void {
 			restruct(ripe_size_bound);
 			return estimate_whole(raw_size, ripe_size_bound, container, window_exponent, memory_level);

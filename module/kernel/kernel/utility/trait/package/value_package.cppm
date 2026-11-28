@@ -69,8 +69,8 @@ export namespace Twinning::Kernel::Trait {
 		&& (t_begin + t_count <= TPackage::size)
 	using AsValuePackageSub = decltype(
 		[]<auto ... t_index>(
-		std::index_sequence<t_index ...>
-	) -> ValuePackage<TPackage::template element<t_begin + t_index> ...> {
+			std::index_sequence<t_index ...>
+		) -> ValuePackage<TPackage::template element<t_begin + t_index> ...> {
 			return {};
 		}(std::make_index_sequence<t_count>{})
 	);
@@ -94,9 +94,9 @@ export namespace Twinning::Kernel::Trait {
 		&& (IsValuePackage<TPackage1> && IsValuePackage<TPackage2>)
 	using AsValuePackageConcat = decltype(
 		[]<auto ... t_index_1, auto ... t_index_2>(
-		std::index_sequence<t_index_1 ...>,
-		std::index_sequence<t_index_2 ...>
-	) -> ValuePackage<TPackage1::template element<t_index_1> ..., TPackage2::template element<t_index_2> ...> {
+			std::index_sequence<t_index_1 ...>,
+			std::index_sequence<t_index_2 ...>
+		) -> ValuePackage<TPackage1::template element<t_index_1> ..., TPackage2::template element<t_index_2> ...> {
 			return {};
 		}(std::make_index_sequence<TPackage1::size>{}, std::make_index_sequence<TPackage2::size>{})
 	);
@@ -118,8 +118,8 @@ export namespace Twinning::Kernel::Trait {
 		&& (IsSameOf<t_size, ZSize>)
 	using AsValuePackageOfIndex = decltype(
 		[]<auto ... t_index>(
-		std::index_sequence<t_index ...>
-	) -> ValuePackage<t_index ...> {
+			std::index_sequence<t_index ...>
+		) -> ValuePackage<t_index ...> {
 			return {};
 		}(std::make_index_sequence<t_size>{})
 	);

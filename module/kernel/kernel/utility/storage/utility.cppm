@@ -618,10 +618,10 @@ export namespace Twinning::Kernel::Storage {
 		assert_test(exist_directory(target));
 		auto result_count = 0_sz;
 		[&](
-			this auto && self,
-			Path const & current_target,
-			Size const & current_depth
-		) -> Void {
+				this auto && self,
+				Path const & current_target,
+				Size const & current_depth
+			) -> Void {
 				if (!depth.has() || current_depth < depth.get()) {
 					for (auto & item : std::filesystem::directory_iterator{Detail::emit_path(current_target), std::filesystem::directory_options::none}) {
 						auto item_type = Detail::resolve_type(item.symlink_status().type());
@@ -651,11 +651,11 @@ export namespace Twinning::Kernel::Storage {
 		auto result = List<Path>{};
 		result.allocate(result_count);
 		[&](
-			this auto && self,
-			Path const & current_target,
-			Path const & current_item,
-			Size const & current_depth
-		) -> Void {
+				this auto && self,
+				Path const & current_target,
+				Path const & current_item,
+				Size const & current_depth
+			) -> Void {
 				if (!depth.has() || current_depth < depth.get()) {
 					for (auto & item : std::filesystem::directory_iterator{Detail::emit_path(current_target), std::filesystem::directory_options::none}) {
 						auto item_type = Detail::resolve_type(item.symlink_status().type());

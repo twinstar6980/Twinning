@@ -50,8 +50,8 @@ export namespace Twinning::Kernel::Trait {
 		&& (t_begin + t_count <= TPackage::size)
 	using AsTypePackageSub = decltype(
 		[]<auto ... t_index>(
-		std::index_sequence<t_index ...>
-	) -> TypePackage<typename TPackage::template Element<t_begin + t_index> ...> {
+			std::index_sequence<t_index ...>
+		) -> TypePackage<typename TPackage::template Element<t_begin + t_index> ...> {
 			return {};
 		}(std::make_index_sequence<t_count>{})
 	);
@@ -75,9 +75,9 @@ export namespace Twinning::Kernel::Trait {
 		&& (IsTypePackage<TPackage1> && IsTypePackage<TPackage2>)
 	using AsTypePackageConcat = decltype(
 		[]<auto ... t_index_1, auto ... t_index_2>(
-		std::index_sequence<t_index_1 ...>,
-		std::index_sequence<t_index_2 ...>
-	) -> TypePackage<typename TPackage1::template Element<t_index_1> ..., typename TPackage2::template Element<t_index_2> ...> {
+			std::index_sequence<t_index_1 ...>,
+			std::index_sequence<t_index_2 ...>
+		) -> TypePackage<typename TPackage1::template Element<t_index_1> ..., typename TPackage2::template Element<t_index_2> ...> {
 			return {};
 		}(std::make_index_sequence<TPackage1::size>{}, std::make_index_sequence<TPackage2::size>{})
 	);
@@ -99,8 +99,8 @@ export namespace Twinning::Kernel::Trait {
 		&& (IsTypePackage<TPackage>)
 	using AsTypePackageTransform = decltype([] {
 		return [&]<auto ... t_index>(
-			std::index_sequence<t_index ...>
-		) -> TTransformer<typename TPackage::template Element<t_index> ...> {
+				std::index_sequence<t_index ...>
+			) -> TTransformer<typename TPackage::template Element<t_index> ...> {
 				return declare<TTransformer<typename TPackage::template Element<t_index> ...>>();
 			}(std::make_index_sequence<TPackage::size>{});
 	}());

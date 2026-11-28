@@ -20,7 +20,7 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Fnv {
 			&& (IsSameOf<t_mode, Mode>)
 			&& (IsSameOf<t_length, Size>)
 		inline static auto process_whole_integer(
-			ConstantBinaryView const &      data,
+			ConstantBinaryView const &   data,
 			Parameter<t_length>::Value & value
 		) -> Void {
 			using Parameter = Parameter<t_length>;
@@ -47,7 +47,7 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Fnv {
 			ConstantBinaryView const & data,
 			Binary &                   value,
 			Mode const &               mode,
-			Size const &           length
+			Size const &               length
 		) -> Void {
 			auto value_data = Binary{};
 			do {
@@ -82,7 +82,8 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Fnv {
 					break;
 				}
 				throw UnsupportedException{};
-			} while (false);
+			}
+			while (false);
 			value = as_moveable(value_data);
 			return;
 		}
@@ -93,7 +94,7 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Fnv {
 			ConstantBinaryView const & data,
 			Binary &                   value,
 			Mode const &               mode,
-			Size const &           length
+			Size const &               length
 		) -> Void {
 			restruct(value);
 			return process_whole(data, value, mode, length);

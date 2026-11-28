@@ -1,5 +1,5 @@
 name: assistant
-version: 220.0.0+220
+version: 221.0.0+221
 environment:
   sdk: ^3.14.0
 dependencies:
@@ -10,7 +10,7 @@ dependencies:
   async: 2.13.1
   collection: 1.19.1
   stack_trace: 1.12.2
-  decimal: 3.2.6
+  decimal: 3.2.7
   json5: 0.8.2
   vdf: 1.1.0
   provider: 6.1.5+1

@@ -54,9 +54,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzma1 {
 		// ----------------
 
 		inline static auto estimate_whole(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			ripe_size_bound = 5_sz + cast_box<Size>(Math::ceil(cast_box<Floater>(raw_size) * 1.1_f)) + 1024_sz * 16_sz;
 			return;
@@ -76,9 +76,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzma1 {
 		}
 
 		inline static auto estimate(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			restruct(ripe_size_bound);
 			return estimate_whole(raw_size, ripe_size_bound, container);

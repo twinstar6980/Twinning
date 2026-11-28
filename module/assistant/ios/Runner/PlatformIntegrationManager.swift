@@ -348,9 +348,10 @@ class PlatformIntegrationManager: NSObject, UIDocumentPickerDelegate, UNUserNoti
     picker.directoryURL = URL(fileURLWithPath: location)
     picker.delegate = self
     (try self.getCurrentWindow().rootViewController as! FlutterViewController).present(picker, animated: true)
-    let targetUrl = try await withCheckedThrowingContinuation({ (continuation) in
+    let targetUrl = try await withCheckedThrowingContinuation({ (continuation: CheckedContinuation<Any?, any Error>) in
       guard self.continuation[ObjectIdentifier(picker)] == nil else {
         continuation.resume(throwing: NSError(domain: "unreachable.", code: 0))
+        return
       }
       self.continuation[ObjectIdentifier(picker)] = continuation
     }) as! [URL]
@@ -535,7 +536,7 @@ class PlatformIntegrationManager: NSObject, UIDocumentPickerDelegate, UNUserNoti
   // MARK: - utility
 
   private func executePlatformTask<TResult>(
-    _ fallbackAction: (@escaping () -> TResult)?,
+    _ fallbackAction: (() -> TResult)?,
     _ taskAction: @escaping () throws -> TResult,
   ) throws -> TResult {
     let task: () throws -> TResult = {

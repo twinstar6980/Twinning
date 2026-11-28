@@ -222,7 +222,7 @@ export namespace Twinning::Kernel::Executor::Environment {
 		builder.template set_constructor<
 			&normalized_lambda<
 				[](
-			) -> Script::JavaScript::NativeValueHandler<TClass> {
+				) -> Script::JavaScript::NativeValueHandler<TClass> {
 					throw UnsupportedException{};
 				}
 			>
@@ -243,8 +243,8 @@ export namespace Twinning::Kernel::Executor::Environment {
 			builder.template add_constructor<
 				&normalized_lambda<
 					[](
-					TClass & that
-				) -> Script::JavaScript::NativeValueHandler<TClass> {
+						TClass & that
+					) -> Script::JavaScript::NativeValueHandler<TClass> {
 						return Script::JavaScript::NativeValueHandler<TClass>::new_instance_allocate(that);
 					}
 				>
@@ -255,8 +255,8 @@ export namespace Twinning::Kernel::Executor::Environment {
 			// NOTE: EXPLAIN: get value(): typeof T.Value;
 			constexpr auto & getter = normalized_lambda<
 				[](
-				Script::JavaScript::NativeValueHandler<TClass> & thix
-			) -> TClass & {
+					Script::JavaScript::NativeValueHandler<TClass> & thix
+				) -> TClass & {
 					return thix.value();
 				}
 			>;
@@ -267,9 +267,9 @@ export namespace Twinning::Kernel::Executor::Environment {
 				// NOTE: EXPLAIN: set value(it: typeof T.Value);
 				constexpr auto & setter = normalized_lambda<
 					[](
-					Script::JavaScript::NativeValueHandler<TClass> & thix,
-					TClass &                                         value
-				) -> Void {
+						Script::JavaScript::NativeValueHandler<TClass> & thix,
+						TClass &                                         value
+					) -> Void {
 						value = thix.value();
 						return;
 					}
@@ -289,9 +289,9 @@ export namespace Twinning::Kernel::Executor::Environment {
 		constexpr auto & json_constructor = Script::JavaScript::proxy_native_function_by_handler<
 			&normalized_lambda<
 				[](
-				Notation::Json::Value const & json,
-				TVersion const &              version
-			) -> TClass {
+					Notation::Json::Value const & json,
+					TVersion const &              version
+				) -> TClass {
 					auto it = TClass{};
 					Generalization::match<TVersionPackage>(
 						version,
@@ -307,9 +307,9 @@ export namespace Twinning::Kernel::Executor::Environment {
 		constexpr auto & json_getter = Script::JavaScript::proxy_native_function_by_handler<
 			&normalized_lambda<
 				[](
-				TClass &         thix,
-				TVersion const & version
-			) -> Notation::Json::Value {
+					TClass &         thix,
+					TVersion const & version
+				) -> Notation::Json::Value {
 					auto json = Notation::Json::Value{};
 					Generalization::match<TVersionPackage>(
 						version,
@@ -325,10 +325,10 @@ export namespace Twinning::Kernel::Executor::Environment {
 		constexpr auto & json_setter = Script::JavaScript::proxy_native_function_by_handler<
 			&normalized_lambda<
 				[](
-				TClass &                      thix,
-				TVersion const &              version,
-				Notation::Json::Value const & json
-			) -> Void {
+					TClass &                      thix,
+					TVersion const &              version,
+					Notation::Json::Value const & json
+				) -> Void {
 					Generalization::match<TVersionPackage>(
 						version,
 						[&]<auto t_index, auto t_version>(ValuePackage<t_index>, ValuePackage<t_version>) {

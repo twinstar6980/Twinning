@@ -244,9 +244,9 @@ export {
 					);
 					thiz.m_channel->SetMethodCallHandler(
 						[&](
-						flutter::MethodCall<flutter::EncodableValue> const &            call,
-						std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result
-					) -> void {
+							flutter::MethodCall<flutter::EncodableValue> const &            call,
+							std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result
+						) -> void {
 							thiz.execute_platform_task_switch<void>(
 								false,
 								true,
@@ -664,9 +664,9 @@ export {
 			notification.ExpiresOnReboot(false);
 			notification.Activated(
 				[&](
-				winrt::Windows::UI::Notifications::ToastNotification const & sender,
-				winrt::Windows::Foundation::IInspectable const &             args
-			) -> auto {
+					winrt::Windows::UI::Notifications::ToastNotification const & sender,
+					winrt::Windows::Foundation::IInspectable const &             args
+				) -> auto {
 					return thiz.execute_platform_task<void>(
 						std::function{[] {
 							return;
@@ -957,8 +957,8 @@ export {
 
 			#pragma region constructor
 
-			~NotificationActivationCallback(
-			) = default;
+			virtual ~NotificationActivationCallback(
+			) override = default;
 
 			// ----------------
 
@@ -1016,8 +1016,8 @@ export {
 
 			#pragma region constructor
 
-			~NotificationActivationCallbackFactory(
-			) = default;
+			virtual ~NotificationActivationCallbackFactory(
+			) override = default;
 
 			// ----------------
 
@@ -1119,8 +1119,8 @@ export {
 
 			#pragma region constructor
 
-			~DropTarget(
-			) = default;
+			virtual ~DropTarget(
+			) override = default;
 
 			// ----------------
 

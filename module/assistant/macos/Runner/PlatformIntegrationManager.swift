@@ -61,7 +61,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
           binaryMessenger: (host.contentViewController as! FlutterViewController).engine.binaryMessenger,
         )
         self.channel.setMethodCallHandler({ (call, result) in
-          self.executePlatformTaskSwitch(
+          _ = self.executePlatformTaskSwitch(
             false,
             true,
             {
@@ -83,7 +83,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
           )
           return
         })
-        self.executePlatformTaskSwitch(
+        _ = self.executePlatformTaskSwitch(
           false,
           true,
           {
@@ -106,7 +106,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
         return .init()
       },
       {
-        self.executePlatformTaskSwitch(
+        _ = self.executePlatformTaskSwitch(
           false,
           true,
           {
@@ -132,7 +132,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
         let point = window.contentView!.convert(with_sender.draggingLocation, from: nil)
         let locationX = Int((point.x).rounded())
         let locationY = Int((window.contentView!.bounds.height - point.y).rounded())
-        self.executePlatformTaskSwitch(
+        _ = self.executePlatformTaskSwitch(
           false,
           true,
           {
@@ -154,7 +154,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
         return
       },
       {
-        self.executePlatformTaskSwitch(
+        _ = self.executePlatformTaskSwitch(
           false,
           true,
           {
@@ -181,7 +181,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
           throw NSError(domain: "failed to get url.", code: 0)
         }
         let target = try targetUrl!.map({ (item) in try self.resolveFileUrl(item) })
-        self.executePlatformTaskSwitch(
+        _ = self.executePlatformTaskSwitch(
           false,
           true,
           {
@@ -537,7 +537,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
     _ argument: Dictionary<String, Any?>,
   ) async throws -> Dictionary<String, Any?> {
     let rawResult = try await withCheckedThrowingContinuation({ (rawResultGuard : CheckedContinuation<Any?, Error>) in
-      self.executePlatformTaskSwitch(
+      _ = self.executePlatformTaskSwitch(
         true,
         false,
         { @MainActor in
@@ -644,7 +644,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
   // MARK: - utility
 
   private func executePlatformTask<TResult>(
-    _ fallbackAction: (@escaping () -> TResult)?,
+    _ fallbackAction: (() -> TResult)?,
     _ taskAction: @escaping () throws -> TResult,
   ) throws -> TResult {
     let task: () throws -> TResult = {
@@ -655,7 +655,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
         if fallbackAction == nil {
           throw error
         }
-        self.executePlatformTaskSwitch(
+        _ = self.executePlatformTaskSwitch(
           false,
           false,
           {
@@ -680,7 +680,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
       }
       catch {
         if allowReport {
-          self.executePlatformTaskSwitch(
+          _ = self.executePlatformTaskSwitch(
             false,
             false,
             {
@@ -814,7 +814,7 @@ class PlatformIntegrationManager: NSObject, UNUserNotificationCenterDelegate {
       {
         let link = event.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue
         if link != nil {
-          self.executePlatformTaskSwitch(
+          _ = self.executePlatformTaskSwitch(
             false,
             true,
             {

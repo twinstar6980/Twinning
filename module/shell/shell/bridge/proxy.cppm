@@ -227,10 +227,10 @@ export namespace Twinning::Shell::Bridge {
 			assert_test(instance.invoke != nullptr && instance.clear != nullptr);
 			auto proxy = ExecutorProxy{};
 			proxy.value = [self = &const_cast<Executor &>(instance)](
-				ExecutorProxy const & callback_proxy,
-				MessageProxy const &  argument_proxy,
-				MessageProxy &        result_proxy
-			) -> void {
+					ExecutorProxy const & callback_proxy,
+					MessageProxy const &  argument_proxy,
+					MessageProxy &        result_proxy
+				) -> void {
 					auto exception_proxy = MessageProxy{};
 					auto callback = std::add_pointer_t<Executor>{nullptr};
 					auto argument = std::add_pointer_t<Message>{nullptr};
@@ -284,12 +284,12 @@ export namespace Twinning::Shell::Bridge {
 			auto _ = std::lock_guard{g_mutex};
 			assert_test(g_guard.try_emplace(&instance, proxy).second);
 			instance.invoke = [](
-				std::add_pointer_t<Executor> self,
-				std::add_pointer_t<Executor> callback,
-				std::add_pointer_t<Message>  argument,
-				std::add_pointer_t<Message>  result,
-				std::add_pointer_t<Message>  exception
-			) -> void {
+					std::add_pointer_t<Executor> self,
+					std::add_pointer_t<Executor> callback,
+					std::add_pointer_t<Message>  argument,
+					std::add_pointer_t<Message>  result,
+					std::add_pointer_t<Message>  exception
+				) -> void {
 					auto & guard = [&]() -> auto & {
 						auto _ = std::lock_guard{g_mutex};
 						return g_guard.at(self);
@@ -314,12 +314,12 @@ export namespace Twinning::Shell::Bridge {
 					return;
 				};
 			instance.clear = [](
-				std::add_pointer_t<Executor> self,
-				std::add_pointer_t<Executor> callback,
-				std::add_pointer_t<Message>  argument,
-				std::add_pointer_t<Message>  result,
-				std::add_pointer_t<Message>  exception
-			) -> void {
+					std::add_pointer_t<Executor> self,
+					std::add_pointer_t<Executor> callback,
+					std::add_pointer_t<Message>  argument,
+					std::add_pointer_t<Message>  result,
+					std::add_pointer_t<Message>  exception
+				) -> void {
 					auto & guard = [&]() -> auto & {
 						auto _ = std::lock_guard{g_mutex};
 						return g_guard.at(self);

@@ -151,8 +151,8 @@ export namespace Twinning::Kernel::Math {
 	}
 
 	inline constexpr auto compute_padded_unit_count(
-		Size const& value,
-		Size const& unit
+		Size const & value,
+		Size const & unit
 	) -> Size {
 		assert_test(unit != 0_sz);
 		return is_padded_size(value, unit) ? (value / unit) : (value / unit + 1_sz);

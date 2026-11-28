@@ -43,9 +43,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzo {
 		// ----------------
 
 		inline static auto estimate_whole(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			ripe_size_bound = raw_size + raw_size / 16_sz + 64_sz + 3_sz;
 			return;
@@ -64,9 +64,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzo {
 		}
 
 		inline static auto estimate(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			restruct(ripe_size_bound);
 			return estimate_whole(raw_size, ripe_size_bound, container);

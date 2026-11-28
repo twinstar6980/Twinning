@@ -39,9 +39,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lz4 {
 		// ----------------
 
 		inline static auto estimate_whole(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			assert_test(raw_size <= make_box<Size>(Dependency::lz4::$LZ4_MAX_INPUT_SIZE));
 			ripe_size_bound = make_box<Size>(Dependency::lz4::$LZ4_compressBound(unmake_box<int>(raw_size)));
@@ -61,9 +61,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lz4 {
 		}
 
 		inline static auto estimate(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			restruct(ripe_size_bound);
 			return estimate_whole(raw_size, ripe_size_bound, container);

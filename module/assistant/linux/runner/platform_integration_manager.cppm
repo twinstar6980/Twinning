@@ -147,10 +147,10 @@ export {
 					fl_method_channel_set_method_call_handler(
 						thiz.m_channel,
 						[](
-						FlMethodChannel * channel,
-						FlMethodCall *    method_call,
-						gpointer          user_data
-					) -> void {
+							FlMethodChannel * channel,
+							FlMethodCall *    method_call,
+							gpointer          user_data
+						) -> void {
 							auto & self = *static_cast<PlatformIntegrationManager *>(user_data);
 							self.execute_platform_task_switch<void>(
 								true,
@@ -615,8 +615,8 @@ export {
 							gpointer       user_data
 						) -> void {
 							auto & raw_result_guard = *static_cast<std::promise<FlValue *> *>(user_data);
-							auto error = std::add_pointer_t<GError>{nullptr};
-							auto response = fl_method_channel_invoke_method_finish(FL_METHOD_CHANNEL(object), result, &error);
+							auto   error = std::add_pointer_t<GError>{nullptr};
+							auto   response = fl_method_channel_invoke_method_finish(FL_METHOD_CHANNEL(object), result, &error);
 							if (response == nullptr) {
 								auto _ = make_finalizer(
 									[&] {
@@ -769,13 +769,13 @@ export {
 				"drag-motion",
 				G_CALLBACK(
 					+[](
-					GtkWidget *      widget,
-					GdkDragContext * context,
-					gint             x,
-					gint             y,
-					guint            time,
-					gpointer         user_data
-				) -> gboolean {
+						GtkWidget *      widget,
+						GdkDragContext * context,
+						gint             x,
+						gint             y,
+						guint            time,
+						gpointer         user_data
+					) -> gboolean {
 						auto & self = *static_cast<PlatformIntegrationManager *>(user_data);
 						return self.execute_platform_task<gboolean>(
 							std::function{[] {
@@ -818,11 +818,11 @@ export {
 				"drag-leave",
 				G_CALLBACK(
 					+[](
-					GtkWidget *      widget,
-					GdkDragContext * context,
-					guint            time,
-					gpointer         user_data
-				) -> void {
+						GtkWidget *      widget,
+						GdkDragContext * context,
+						guint            time,
+						gpointer         user_data
+					) -> void {
 						auto & self = *static_cast<PlatformIntegrationManager *>(user_data);
 						return self.execute_platform_task<void>(
 							std::function{[] {
@@ -859,15 +859,15 @@ export {
 				"drag-data-received",
 				G_CALLBACK(
 					+[](
-					GtkWidget *        widget,
-					GdkDragContext *   context,
-					gint               x,
-					gint               y,
-					GtkSelectionData * data,
-					guint              info,
-					guint              time,
-					gpointer           user_data
-				) -> void {
+						GtkWidget *        widget,
+						GdkDragContext *   context,
+						gint               x,
+						gint               y,
+						GtkSelectionData * data,
+						guint              info,
+						guint              time,
+						gpointer           user_data
+					) -> void {
 						auto & self = *static_cast<PlatformIntegrationManager *>(user_data);
 						return self.execute_platform_task<void>(
 							std::function{[] {
@@ -987,8 +987,8 @@ export {
 					g_main_context_invoke(
 						g_main_context_default(),
 						[](
-						gpointer user_data
-					) -> gboolean {
+							gpointer user_data
+						) -> gboolean {
 							auto data = std::unique_ptr<std::function<void ()>>{static_cast<std::function<void ()> *>(user_data)};
 							data->operator()();
 							return G_SOURCE_REMOVE;

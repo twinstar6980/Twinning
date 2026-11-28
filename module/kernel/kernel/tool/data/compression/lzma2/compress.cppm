@@ -29,9 +29,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzma2 {
 		// ----------------
 
 		inline static auto estimate_whole(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			throw UnimplementedException{};
 		}
@@ -50,9 +50,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzma2 {
 		}
 
 		inline static auto estimate(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			restruct(ripe_size_bound);
 			return estimate_whole(raw_size, ripe_size_bound, container);

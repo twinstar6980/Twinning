@@ -226,10 +226,10 @@ export namespace Twinning::Kernel::Interface {
 			assert_test(instance.invoke != nullptr && instance.clear != nullptr);
 			auto proxy = ExecutorProxy{};
 			proxy.value = Function<Void, ExecutorProxy const &, MessageProxy const &, MessageProxy &>{[self = &as_variable(instance)](
-				ExecutorProxy const & callback_proxy,
-				MessageProxy const &  argument_proxy,
-				MessageProxy &        result_proxy
-			) -> Void {
+					ExecutorProxy const & callback_proxy,
+					MessageProxy const &  argument_proxy,
+					MessageProxy &        result_proxy
+				) -> Void {
 					auto exception_proxy = MessageProxy{};
 					auto callback = ZPointer<Executor>{nullptr};
 					auto argument = ZPointer<Message>{nullptr};
@@ -283,12 +283,12 @@ export namespace Twinning::Kernel::Interface {
 			auto _ = std::lock_guard{g_mutex};
 			assert_test(g_guard.try_emplace(&instance, proxy).second);
 			instance.invoke = [](
-				ZPointer<Executor> self,
-				ZPointer<Executor> callback,
-				ZPointer<Message>  argument,
-				ZPointer<Message>  result,
-				ZPointer<Message>  exception
-			) -> Void {
+					ZPointer<Executor> self,
+					ZPointer<Executor> callback,
+					ZPointer<Message>  argument,
+					ZPointer<Message>  result,
+					ZPointer<Message>  exception
+				) -> Void {
 					auto & guard = [&]() -> auto & {
 						auto _ = std::lock_guard{g_mutex};
 						return g_guard.at(self);
@@ -313,12 +313,12 @@ export namespace Twinning::Kernel::Interface {
 					return;
 				};
 			instance.clear = [](
-				ZPointer<Executor> self,
-				ZPointer<Executor> callback,
-				ZPointer<Message>  argument,
-				ZPointer<Message>  result,
-				ZPointer<Message>  exception
-			) -> Void {
+					ZPointer<Executor> self,
+					ZPointer<Executor> callback,
+					ZPointer<Message>  argument,
+					ZPointer<Message>  result,
+					ZPointer<Message>  exception
+				) -> Void {
 					auto & guard = [&]() -> auto & {
 						auto _ = std::lock_guard{g_mutex};
 						return g_guard.at(self);

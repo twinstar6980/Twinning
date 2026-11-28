@@ -40,9 +40,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Zstd {
 		// ----------------
 
 		inline static auto estimate_whole(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			ripe_size_bound = make_box<Size>(Dependency::zstd::$ZSTD_compressBound(unmake_box<std::size_t>(raw_size)));
 			return;
@@ -62,9 +62,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Zstd {
 		}
 
 		inline static auto estimate(
-			Size const & raw_size,
-			Size &       ripe_size_bound,
-			Container const &        container
+			Size const &      raw_size,
+			Size &            ripe_size_bound,
+			Container const & container
 		) -> Void {
 			restruct(ripe_size_bound);
 			return estimate_whole(raw_size, ripe_size_bound, container);

@@ -39,8 +39,8 @@ export namespace Twinning::Kernel::Trait::Generalization {
 			);
 		};
 		[&]<auto ... t_element_index>(
-			ValuePackage<t_element_index ...>
-		) {
+				ValuePackage<t_element_index ...>
+			) {
 				(iterate(ValuePackage<t_element_index>{}), ...);
 			}(AsValuePackageOfIndex<AsSelect<1_ixz, TPackage ..., TypePackage<>>::size>{});
 		return;
@@ -73,8 +73,8 @@ export namespace Twinning::Kernel::Trait::Generalization {
 			);
 		};
 		[&]<auto ... t_element_index>(
-			ValuePackage<t_element_index ...>
-		) {
+				ValuePackage<t_element_index ...>
+			) {
 				(iterate(ValuePackage<t_element_index>{}, as_forward<TArgument>(argument)), ...);
 			}(AsValuePackageOfIndex<sizeof...(TArgument)>{});
 		return;

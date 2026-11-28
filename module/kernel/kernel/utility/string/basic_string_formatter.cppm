@@ -121,9 +121,9 @@ export namespace Twinning::Kernel {
 				assert_test(argument_index < make_box<Size>(sizeof...(TArgument)));
 				Generalization::each_with<>(
 					[&]<auto t_index, typename TCurrentArgument>(
-					ValuePackage<t_index>,
-					TCurrentArgument && current_argument
-				) {
+						ValuePackage<t_index>,
+						TCurrentArgument && current_argument
+					) {
 						if (make_box<Size>(t_index) == argument_index) {
 							segment.append(as_forward<TCurrentArgument>(current_argument));
 						}
