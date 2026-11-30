@@ -307,7 +307,7 @@ export namespace Twinning::Kernel::Tool {
 			auto value_size = Size{};
 			if constexpr (t_mode == StreamMode::Constant::input()) {
 				size_exchanger(data, value_size);
-				value.allocate_full(value_size);
+				value.resize(value_size);
 			}
 			if constexpr (t_mode == StreamMode::Constant::output()) {
 				value_size = value.size();
@@ -363,7 +363,7 @@ export namespace Twinning::Kernel::Tool {
 			auto value_size = Size{};
 			if constexpr (t_mode == StreamMode::Constant::input()) {
 				size_exchanger(data, value_size);
-				value.allocate_full(value_size);
+				value.resize(value_size);
 			}
 			if constexpr (t_mode == StreamMode::Constant::output()) {
 				value_size = value.size();
@@ -419,7 +419,7 @@ export namespace Twinning::Kernel::Tool {
 			auto value_size = Size{};
 			if constexpr (t_mode == StreamMode::Constant::input()) {
 				size_exchanger(data, value_size);
-				value.allocate(value_size);
+				value.resize(value_size);
 				data.read(value);
 			}
 			if constexpr (t_mode == StreamMode::Constant::output()) {

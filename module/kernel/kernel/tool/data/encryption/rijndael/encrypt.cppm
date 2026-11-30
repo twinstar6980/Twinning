@@ -24,16 +24,16 @@ export namespace Twinning::Kernel::Tool::Data::Encryption::Rijndael {
 			ConstantBinaryView const & key,
 			ConstantBinaryView const & initialization_vector
 		) -> Void {
-			assert_test(Math::is_padded_size(raw.reserve(), cast_box<Size>(block_size)));
+			assert_test(Math::is_padded_size(raw.rest(), cast_box<Size>(block_size)));
 			assert_test(is_valid_block_size(block_size));
 			assert_test(is_valid_block_size(cast_box<Integer>(key.size())));
 			assert_test(Math::is_padded_size(binary_size_of(initialization_vector) * type_bit_size_of<Character>(), cast_box<Size>(block_size)));
 			auto initialization_vector_view = mode == Mode::Constant::ecb() ? (ConstantBinaryView{k_empty_initialization_vector.data(), cast_box<Size>(block_size)}) : (initialization_vector);
-			auto raw_size = raw.reserve();
+			auto raw_size = raw.rest();
 			if (raw_size != 0_sz) {
 				auto rijndael = Dependency::Rijndael::CRijndael{};
 				rijndael.MakeKey(unmake_pointer_unsafe<char>(key.data()), unmake_pointer_unsafe<char>(initialization_vector_view.data()), unmake_box<int>(key.size()), unmake_box<int>(block_size));
-				rijndael.Encrypt(unmake_pointer_unsafe<char>(raw.current()), unmake_pointer_unsafe<char>(ripe.current()), unmake_box<std::size_t>(raw.reserve()), unmake_box<int>(mode));
+				rijndael.Encrypt(unmake_pointer_unsafe<char>(raw.current()), unmake_pointer_unsafe<char>(ripe.current()), unmake_box<std::size_t>(raw.rest()), unmake_box<int>(mode));
 			}
 			raw.forward(raw_size);
 			ripe.forward(raw_size);

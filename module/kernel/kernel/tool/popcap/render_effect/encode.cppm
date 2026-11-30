@@ -203,7 +203,7 @@ export namespace Twinning::Kernel::Tool::Popcap::RenderEffect {
 			}
 			data.set_position(section_list_data.position());
 			exchange_size_fixed<IntegerU32>(string_chunk_offset_data, data.position());
-			auto string_chunk_data = data.split_reserve();
+			auto string_chunk_data = data.split_rest();
 			if constexpr (check_version(t_version, {}, {1})) {
 				section_information_data.set_position(section_information_offset_3);
 				section_list_data.set_position(section_list_offset_3);

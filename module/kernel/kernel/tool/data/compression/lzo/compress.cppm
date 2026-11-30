@@ -23,10 +23,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzo {
 		) -> Void {
 			auto lzo_state = Dependency::lzo::$lzo_init();
 			assert_test(lzo_state == Dependency::lzo::$LZO_E_OK);
-			auto z_work = Binary{};
-			z_work.allocate_full(make_box<Size>(Dependency::lzo::$LZO1X_1_MEM_COMPRESS));
-			auto z_raw_size = unmake_box<Dependency::lzo::$lzo_uint>(raw.reserve());
-			auto z_ripe_size = unmake_box<Dependency::lzo::$lzo_uint>(ripe.reserve());
+			auto z_work = Binary{make_box<Size>(Dependency::lzo::$LZO1X_1_MEM_COMPRESS)};
+			auto z_raw_size = unmake_box<Dependency::lzo::$lzo_uint>(raw.rest());
+			auto z_ripe_size = unmake_box<Dependency::lzo::$lzo_uint>(ripe.rest());
 			lzo_state = Dependency::lzo::$lzo1x_1_compress(
 				unmake_pointer_unsafe<Dependency::lzo::$lzo_byte>(raw.current()),
 				z_raw_size,

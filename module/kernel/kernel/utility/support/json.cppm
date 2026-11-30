@@ -400,7 +400,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_object = thix.set_object();
-			thix_object.allocate(2_sz);
+			thix_object.reserve(2_sz);
 			auto variant_index = that.index();
 			thix_object("type"_sv).from(variant_index);
 			thix_object("value"_sv).from(that, variant_index);
@@ -468,7 +468,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_object = thix.set_object();
-			thix_object.allocate(2_sz);
+			thix_object.reserve(2_sz);
 			auto variant_type = that.type();
 			thix_object("type"_sv).from(variant_type);
 			thix_object("value"_sv).from(that, variant_type);
@@ -506,7 +506,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_array = thix.set_array();
-			thix_array.allocate_full(make_box<Size>(sizeof...(TValue)));
+			thix_array.resize(make_box<Size>(sizeof...(TValue)));
 			Generalization::each<AsValuePackageOfIndex<sizeof...(TValue)>>(
 				[&]<auto t_index>(ValuePackage<t_index>, auto) {
 					thix_array.at(make_box<Size>(t_index)).from(that.template get<make_box<Size>(t_index)>());
@@ -643,7 +643,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_array = thix.set_array();
-			thix_array.allocate_full(make_box<Size>(FieldPackage::size));
+			thix_array.resize(make_box<Size>(FieldPackage::size));
 			Generalization::each<FieldPackage>(
 				[&]<auto t_index, typename TField>(ValuePackage<t_index>, TypePackage<TField>) {
 					thix_array.at(make_box<Size>(t_index)).from(TField::value_of(that));
@@ -686,7 +686,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_object = thix.set_object();
-			thix_object.allocate_full(make_box<Size>(FieldPackage::size));
+			thix_object.resize(make_box<Size>(FieldPackage::size));
 			Generalization::each<FieldPackage>(
 				[&]<auto t_index, typename TField>(ValuePackage<t_index>, TypePackage<TField>) {
 					thix_object.at(make_box<Size>(t_index)).key = make_string_view_from_reflection(TField::name);
@@ -860,7 +860,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_array = thix.set_array();
-			thix_array.allocate(1_sz);
+			thix_array.reserve(1_sz);
 			thix_array(1_ix).from(that.x);
 			return;
 		}
@@ -892,7 +892,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_array = thix.set_array();
-			thix_array.allocate(2_sz);
+			thix_array.reserve(2_sz);
 			thix_array(1_ix).from(that.x);
 			thix_array(2_ix).from(that.y);
 			return;
@@ -926,7 +926,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_array = thix.set_array();
-			thix_array.allocate(3_sz);
+			thix_array.reserve(3_sz);
 			thix_array(1_ix).from(that.x);
 			thix_array(2_ix).from(that.y);
 			thix_array(3_ix).from(that.z);
@@ -962,7 +962,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_array = thix.set_array();
-			thix_array.allocate(1_sz);
+			thix_array.reserve(1_sz);
 			thix_array(1_ix).from(that.width);
 			return;
 		}
@@ -994,7 +994,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_array = thix.set_array();
-			thix_array.allocate(2_sz);
+			thix_array.reserve(2_sz);
 			thix_array(1_ix).from(that.width);
 			thix_array(2_ix).from(that.height);
 			return;
@@ -1028,7 +1028,7 @@ export namespace Twinning::Kernel::Notation::Json {
 			That const & that
 		) -> Void {
 			auto & thix_array = thix.set_array();
-			thix_array.allocate(3_sz);
+			thix_array.reserve(3_sz);
 			thix_array(1_ix).from(that.width);
 			thix_array(2_ix).from(that.height);
 			thix_array(3_ix).from(that.depth);

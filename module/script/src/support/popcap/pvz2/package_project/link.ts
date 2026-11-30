@@ -9,7 +9,7 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Link {
 		buffer_size: bigint,
 	): void {
 		check_version_file(project_directory);
-		let buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size));
+		let buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size));
 		let project_setting = JsonHelper.decode_file(make_scope_setting_path(project_directory)) as ProjectSetting;
 		for (let package_setting of project_setting.package) {
 			if (target_package !== null && !target_package.includes(package_setting.name)) {
@@ -120,9 +120,9 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Link {
 						manifest_resource_path += '.rton';
 						let manifest = RegularResourceManifest.Convert.to_official(package_manifest, package_setting.manifest.type === 'external_rton_with_array_path');
 						let version_c = Kernel.Tool.Popcap.ReflectionObjectNotation.Version.value({number: 1n, native_string_encoding_use_utf8: true});
-						let stream = Kernel.BinaryStreamView.watch(buffer.view());
+						let stream = Kernel.BinaryStreamView.build(buffer.view());
 						Kernel.Tool.Popcap.ReflectionObjectNotation.Encode.process(stream, Kernel.Notation.Json.Value.value(manifest as any), Kernel.Boolean.value(true), Kernel.Boolean.value(true), version_c);
-						StorageHelper.write_file_data(package_bundle_directory.join('resource').push(new StoragePath(manifest_resource_path)), stream.split_stream().view());
+						StorageHelper.write_file_data(package_bundle_directory.join('resource').push(new StoragePath(manifest_resource_path)), stream.split_taken().view());
 					}
 					if (package_setting.manifest.type === 'external_newton') {
 						manifest_resource_path += '.newton';

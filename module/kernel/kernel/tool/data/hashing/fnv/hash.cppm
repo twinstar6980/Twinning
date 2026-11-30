@@ -52,32 +52,32 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Fnv {
 			auto value_data = Binary{};
 			do {
 				if (mode == Mode::Constant::v0() && length == 32_sz) {
-					value_data.allocate_full(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
+					value_data.resize(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
 					process_whole_integer<Mode::Constant::v0(), 32_sz>(data, *cast_pointer<Parameter<32_sz>::Value>(value_data.data()));
 					break;
 				}
 				if (mode == Mode::Constant::v0() && length == 64_sz) {
-					value_data.allocate_full(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
+					value_data.resize(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
 					process_whole_integer<Mode::Constant::v0(), 64_sz>(data, *cast_pointer<Parameter<64_sz>::Value>(value_data.data()));
 					break;
 				}
 				if (mode == Mode::Constant::v1() && length == 32_sz) {
-					value_data.allocate_full(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
+					value_data.resize(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
 					process_whole_integer<Mode::Constant::v1(), 32_sz>(data, *cast_pointer<Parameter<32_sz>::Value>(value_data.data()));
 					break;
 				}
 				if (mode == Mode::Constant::v1() && length == 64_sz) {
-					value_data.allocate_full(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
+					value_data.resize(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
 					process_whole_integer<Mode::Constant::v1(), 64_sz>(data, *cast_pointer<Parameter<64_sz>::Value>(value_data.data()));
 					break;
 				}
 				if (mode == Mode::Constant::v1a() && length == 32_sz) {
-					value_data.allocate_full(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
+					value_data.resize(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
 					process_whole_integer<Mode::Constant::v1a(), 32_sz>(data, *cast_pointer<Parameter<32_sz>::Value>(value_data.data()));
 					break;
 				}
 				if (mode == Mode::Constant::v1a() && length == 64_sz) {
-					value_data.allocate_full(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
+					value_data.resize(Math::compute_padded_unit_count(length, type_bit_size_of<Byte>()));
 					process_whole_integer<Mode::Constant::v1a(), 64_sz>(data, *cast_pointer<Parameter<64_sz>::Value>(value_data.data()));
 					break;
 				}

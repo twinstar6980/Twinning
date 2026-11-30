@@ -166,7 +166,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle::Shared {
 			Map<String, TValue> const & map,
 			OutputBinaryStreamView &    data
 		) -> Void {
-			auto stream = unsafe_cast<AccessBinaryStreamView>(data.split_reserve());
+			auto stream = unsafe_cast<AccessBinaryStreamView>(data.split_rest());
 			struct WorkOption {
 				Size inherit_length{};
 				Size parent_offset{};
@@ -226,12 +226,12 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle::Shared {
 			Map<String, TValue> &   map,
 			InputBinaryStreamView & data
 		) -> Void {
-			auto stream = data.split_reserve();
-			map.allocate(stream.reserve() / k_block_size);
-			auto parent_string_list = List<Optional<ConstantStringView>>{stream.reserve() / k_block_size};
+			map.reset();
+			auto stream = data.split_rest();
+			map.reserve(stream.rest() / k_block_size);
+			auto parent_string_list = List<Optional<ConstantStringView>>{stream.rest() / k_block_size};
 			while (!stream.full()) {
-				map.append();
-				auto & element = map.last();
+				auto & element = map.append();
 				auto   string_length_in_next_stream = 0_sz;
 				{
 					auto string_begin_position = stream.position();
@@ -242,12 +242,12 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle::Shared {
 				}
 				auto & parent_string_if = parent_string_list[stream.position() / k_block_size];
 				if (parent_string_if.has()) {
-					element.key.allocate(parent_string_if.get().size() + string_length_in_next_stream);
+					element.key.reserve(parent_string_if.get().size() + string_length_in_next_stream);
 					element.key.append_range(parent_string_if.get());
 					parent_string_if.reset();
 				}
 				else {
-					element.key.allocate(string_length_in_next_stream);
+					element.key.reserve(string_length_in_next_stream);
 				}
 				while (k_true) {
 					auto composite_value = stream.read_of<IntegerU32>();
@@ -263,7 +263,6 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle::Shared {
 				}
 				stream.read(element.value);
 			}
-			map.reallocate(map.size());
 			data.forward(stream.position());
 			return;
 		}

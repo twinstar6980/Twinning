@@ -197,7 +197,7 @@ export namespace Twinning::Kernel {
 		TValue &&      value,
 		TOption && ... option
 	) -> String & {
-		string.allocate_full(BasicStringStreamAdapter<Character, AsPure<TValue>>::capacity(as_forward<TValue>(value), as_forward<TOption>(option) ...));
+		string.resize(BasicStringStreamAdapter<Character, AsPure<TValue>>::capacity(as_forward<TValue>(value), as_forward<TOption>(option) ...));
 		auto stream = OutputStringStreamView{string};
 		stream.write(as_forward<TValue>(value), as_forward<TOption>(option) ...);
 		string.resize(stream.position());

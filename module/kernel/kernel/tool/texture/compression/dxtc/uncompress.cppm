@@ -39,7 +39,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Dxtc {
 			};
 			if (generation == Generation::Constant::v1()) {
 				auto ripe_data_size = block_count * k_block_bit_count_1 / type_bit_size_of<Byte>();
-				assert_test(ripe_data_size <= data.reserve());
+				assert_test(ripe_data_size <= data.rest());
 				auto raw_data = Binary{image.size().area() * Encoding::Common::get_pixel_byte_count(raw_format)};
 				Dependency::libsquish::DecompressImage(
 					unmake_pointer_unsafe<Dependency::libsquish::u8>(raw_data.data()),
@@ -53,7 +53,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Dxtc {
 			}
 			if (generation == Generation::Constant::v3()) {
 				auto ripe_data_size = block_count * k_block_bit_count_3_5 / type_bit_size_of<Byte>();
-				assert_test(ripe_data_size <= data.reserve());
+				assert_test(ripe_data_size <= data.rest());
 				auto raw_data = Binary{image.size().area() * Encoding::Common::get_pixel_byte_count(raw_format)};
 				Dependency::libsquish::DecompressImage(
 					unmake_pointer_unsafe<Dependency::libsquish::u8>(raw_data.data()),
@@ -67,7 +67,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Dxtc {
 			}
 			if (generation == Generation::Constant::v5()) {
 				auto ripe_data_size = block_count * k_block_bit_count_3_5 / type_bit_size_of<Byte>();
-				assert_test(ripe_data_size <= data.reserve());
+				assert_test(ripe_data_size <= data.rest());
 				auto raw_data = Binary{image.size().area() * Encoding::Common::get_pixel_byte_count(raw_format)};
 				Dependency::libsquish::DecompressImage(
 					unmake_pointer_unsafe<Dependency::libsquish::u8>(raw_data.data()),

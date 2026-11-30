@@ -64,7 +64,7 @@ namespace Twinning.Script.Executor.Implementation.Popcap.ReflectionObjectNotatio
 				],
 				worker: ({definition_file, data_file, version_number, version_native_string_encoding_use_utf8, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Popcap.ReflectionObjectNotation.encode_fs(data_file, definition_file, true, true, {number: version_number as any, native_string_encoding_use_utf8: version_native_string_encoding_use_utf8}, store.buffer.view());
 					return;
@@ -289,7 +289,7 @@ namespace Twinning.Script.Executor.Implementation.Popcap.ReflectionObjectNotatio
 				],
 				worker: ({definition_file, data_file, version_number, version_native_string_encoding_use_utf8, key, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Popcap.ReflectionObjectNotation.encode_cipher_fs(data_file, definition_file, true, true, {number: version_number as any, native_string_encoding_use_utf8: version_native_string_encoding_use_utf8}, key, store.buffer.view());
 					return;

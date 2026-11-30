@@ -260,7 +260,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ReflectionObjectNotation {
 					auto & array = value.set_array();
 					data.read_constant(TypeIdentifier::Constant::array_size());
 					auto size = cast_box<Size>(ProtocolBufferVariableLengthInteger::decode_u32(data));
-					array.allocate(size);
+					array.reserve(size);
 					while (k_true) {
 						auto value_type_identifier = data.read_of<TypeIdentifier>();
 						if (value_type_identifier == TypeIdentifier::Constant::array_end()) {
@@ -313,7 +313,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ReflectionObjectNotation {
 			data.read_constant(cast_box<VersionNumber>(t_version.number));
 			auto native_string_upper_bound = 0_sz;
 			auto unicode_string_upper_bound = 0_sz;
-			for (auto & element : data.split_reserve().view()) {
+			for (auto & element : data.split_rest().view()) {
 				switch (unsafe_cast<TypeIdentifier>(element).value) {
 					case TypeIdentifier::Constant::string_native_indexing().value: {
 						++native_string_upper_bound;
@@ -329,9 +329,9 @@ export namespace Twinning::Kernel::Tool::Popcap::ReflectionObjectNotation {
 				}
 			}
 			auto native_string_index_list = List<ConstantStringView>{};
-			native_string_index_list.allocate(native_string_upper_bound);
+			native_string_index_list.reserve(native_string_upper_bound);
 			auto unicode_string_index_list = List<ConstantStringView>{};
-			unicode_string_index_list.allocate(unicode_string_upper_bound);
+			unicode_string_index_list.reserve(unicode_string_upper_bound);
 			process_value(data, definition, native_string_index_list, unicode_string_index_list, TypeIdentifier::Constant::object_begin());
 			data.read_constant(k_done_marker);
 			return;

@@ -42,10 +42,10 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Deflate {
 			}
 			auto z_stream = Dependency::zlib::$z_stream{
 				.next_in = unmake_pointer_unsafe<Dependency::zlib::$Bytef>(ripe.current()),
-				.avail_in = unmake_box<unsigned>(ripe.reserve()),
+				.avail_in = unmake_box<unsigned>(ripe.rest()),
 				.total_in = 0,
 				.next_out = unmake_pointer_unsafe<Dependency::zlib::$Bytef>(raw.current()),
-				.avail_out = unmake_box<unsigned>(raw.reserve()),
+				.avail_out = unmake_box<unsigned>(raw.rest()),
 				.total_out = 0,
 				.msg = nullptr,
 				.state = nullptr,

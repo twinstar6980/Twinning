@@ -171,7 +171,7 @@ namespace Twinning.Script {
 			name: string,
 		): any {
 			let script_path = Kernel.Path.value(path);
-			let script_data = Kernel.Binary.allocate(Kernel.Storage.size_file(script_path));
+			let script_data = Kernel.Binary.build(Kernel.Storage.size_file(script_path));
 			Kernel.Storage.read_file(script_path, Kernel.Size.value(0n), script_data.view());
 			return Kernel.Miscellaneous.g_context.evaluate(Kernel.Miscellaneous.cast_BinaryView_to_StringView(script_data.view()), Kernel.String.value(name), Kernel.Boolean.value(false));
 		}

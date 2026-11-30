@@ -36,7 +36,7 @@ export namespace Twinning::Kernel::Tool::Marmalade::Dzip {
 			auto information_structure = Structure::Information<t_version>{};
 			{
 				data.read(information_structure.archive_setting);
-				information_structure.resource_file.allocate_full(cast_box<Size>(information_structure.archive_setting.resource_file_count));
+				information_structure.resource_file.resize(cast_box<Size>(information_structure.archive_setting.resource_file_count));
 				assert_test(information_structure.archive_setting.version == cast_box<Structure::VersionNumber>(t_version.number));
 				for (auto & element : information_structure.resource_file) {
 					auto string = ConstantStringView{};
@@ -44,7 +44,7 @@ export namespace Twinning::Kernel::Tool::Marmalade::Dzip {
 					unsafe_cast<InputStringStreamView>(data).read_constant(StringUtility::k_null_character);
 					element = string;
 				}
-				information_structure.resource_directory.allocate_full(cast_box<Size>(information_structure.archive_setting.resource_directory_count));
+				information_structure.resource_directory.resize(cast_box<Size>(information_structure.archive_setting.resource_directory_count));
 				information_structure.resource_directory[1_ix] = ""_sv;
 				for (auto & element : Range::slice_tail(information_structure.resource_directory, information_structure.resource_directory.size() - 1_sz)) {
 					auto string = ConstantStringView{};
@@ -57,21 +57,21 @@ export namespace Twinning::Kernel::Tool::Marmalade::Dzip {
 				data.read(information_structure.chunk_information, cast_box<Size>(information_structure.chunk_setting.chunk_count));
 				data.read(information_structure.archive_resource_information, cast_box<Size>(information_structure.chunk_setting.archive_resource_count) - 1_sz);
 			}
-			definition.resource.allocate_full(information_structure.resource_information.size());
+			definition.resource.resize(information_structure.resource_information.size());
 			auto package_data_end_position = data.position();
 			for (auto & resource_index : SizeRange{information_structure.resource_information.size()}) {
 				auto & resource_information_structure = information_structure.resource_information[resource_index];
 				auto & resource_definition = definition.resource[resource_index];
 				resource_definition.path = Path{information_structure.resource_directory[cast_box<Size>(resource_information_structure.directory_index)]}.push(Path{information_structure.resource_file[resource_index]});
 				assert_test(resource_definition.path.type() == Storage::PathType::Constant::detached());
-				resource_definition.chunk.allocate_full(resource_information_structure.chunk_index.size());
+				resource_definition.chunk.resize(resource_information_structure.chunk_index.size());
 				auto chunk_data_list = List<Binary>{resource_information_structure.chunk_index.size()};
 				for (auto & chunk_index : SizeRange{resource_information_structure.chunk_index.size()}) {
 					auto & chunk_information_structure = information_structure.chunk_information[cast_box<Size>(resource_information_structure.chunk_index[chunk_index])];
 					auto & chunk_definition = resource_definition.chunk[chunk_index];
 					auto & chunk_data = chunk_data_list[chunk_index];
 					data.set_position(cast_box<Size>(chunk_information_structure.offset));
-					chunk_data.allocate_full(cast_box<Size>(chunk_information_structure.size_uncompressed));
+					chunk_data.resize(cast_box<Size>(chunk_information_structure.size_uncompressed));
 					auto chunk_size_compressed = cast_box<Size>(chunk_information_structure.size_compressed);
 					auto chunk_flag = BitSet<Structure::ChunkFlag<t_version>::k_count>{};
 					chunk_flag.from_integer(cast_box<typename BitSet<Structure::ChunkFlag<t_version>::k_count>::BoundedInteger>(chunk_information_structure.flag));

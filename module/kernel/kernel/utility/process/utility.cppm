@@ -48,7 +48,7 @@ export namespace Twinning::Kernel::Process {
 		);
 		assert_test(state_d != 0);
 		auto buffer = BasicString<CharacterW>{};
-		buffer.allocate(make_box<Size>(state_d));
+		buffer.resize(make_box<Size>(state_d));
 		state_d = Dependency::system::win32::$GetCurrentDirectoryW(
 			unmake_box<Dependency::system::win32::$DWORD>(buffer.capacity()),
 			unmake_pointer_unsafe<Dependency::system::win32::$WCHAR>(buffer.data())
@@ -60,7 +60,7 @@ export namespace Twinning::Kernel::Process {
 		#endif
 		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
 		auto buffer = BasicString<CharacterN>{};
-		buffer.allocate(256_sz);
+		buffer.resize(256_sz);
 		while (k_true) {
 			auto current_result = Dependency::system::posix::$getcwd(
 				unmake_pointer_unsafe<char>(buffer.data()),
@@ -70,7 +70,7 @@ export namespace Twinning::Kernel::Process {
 				break;
 			}
 			assert_test(Dependency::system::posix::$errno == Dependency::system::posix::$ERANGE);
-			buffer.allocate(buffer.capacity() * 2_sz);
+			buffer.resize(buffer.capacity() * 2_sz);
 		}
 		buffer.resize(compute_null_terminated_string_length(buffer.data(), buffer.capacity()));
 		target.parse(SystemNativeString::from_native(buffer));
@@ -146,14 +146,13 @@ export namespace Twinning::Kernel::Process {
 		auto state_b = Dependency::system::win32::$BOOL{};
 		auto state_d = Dependency::system::win32::$DWORD{};
 		auto environment_string = String{};
-		environment_string.allocate(
-			Range::accumulate(
+		environment_string.reserve(
+			Range::accumulate<Size>(
 				environment,
 				[](auto & element) {
 					return element.key.size() + 1_sz + element.value.size() + 1_sz;
-				},
-				1_sz
-			)
+				}
+			) + 1_sz
 		);
 		for (auto & element : environment) {
 			environment_string.append_range(element.key + "="_sv + element.value);
@@ -246,7 +245,7 @@ export namespace Twinning::Kernel::Process {
 		auto state_i = int{};
 		auto program_string = SystemNativeString::to_native(program.emit_native(), true);
 		auto argument_string = List<BasicString<CharacterN>>{};
-		argument_string.allocate(argument.size());
+		argument_string.reserve(argument.size());
 		for (auto & element : argument) {
 			argument_string.append(SystemNativeString::to_native(element, true));
 		}
@@ -256,7 +255,7 @@ export namespace Twinning::Kernel::Process {
 		}
 		argument_string_pointer[argument_string.size()] = nullptr;
 		auto environment_string = List<BasicString<CharacterN>>{};
-		environment_string.allocate(environment.size());
+		environment_string.reserve(environment.size());
 		for (auto & element : environment) {
 			environment_string.append(SystemNativeString::to_native(element.key + "="_sv + element.value, true));
 		}

@@ -107,7 +107,7 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				],
 				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Deflate.uncompress_fs(raw_file, ripe_file, container as any, 15n, store.buffer.view());
 					return;
@@ -215,7 +215,7 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				],
 				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Bzip2.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
 					return;
@@ -323,7 +323,7 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				],
 				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Lzma1.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
 					return;
@@ -431,7 +431,7 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				],
 				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Lzma2.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
 					return;
@@ -539,7 +539,7 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				],
 				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Lz4.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
 					return;
@@ -647,7 +647,7 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				],
 				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Lzo.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
 					return;
@@ -755,7 +755,7 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				],
 				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Brotli.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
 					return;
@@ -863,7 +863,7 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				],
 				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Snappy.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
 					return;
@@ -971,7 +971,7 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				],
 				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Zstd.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
 					return;

@@ -176,7 +176,7 @@ namespace Twinning.Script.Support.Popcap.Pvz2.RemoteProject {
 					}
 					case 'content_delivery': {
 						Console.information(los('support.popcap.pvz2.remote_project.execute:encode'), []);
-						let rton_encode_buffer = Kernel.Binary.allocate(Kernel.Size.value(rton_encode_buffer_size));
+						let rton_encode_buffer = Kernel.Binary.build(Kernel.Size.value(rton_encode_buffer_size));
 						for (let sub_file of StorageHelper.list_directory(local.content_delivery, null, true, false, true, false)) {
 							if (ConvertHelper.check_path_extension(sub_file, ['json'], true)) {
 								let real_name = sub_file.name()!;
@@ -192,7 +192,7 @@ namespace Twinning.Script.Support.Popcap.Pvz2.RemoteProject {
 					}
 					case 'local_profile': {
 						Console.information(los('support.popcap.pvz2.remote_project.execute:encode'), []);
-						let rton_encode_buffer = Kernel.Binary.allocate(Kernel.Size.value(rton_encode_buffer_size));
+						let rton_encode_buffer = Kernel.Binary.build(Kernel.Size.value(rton_encode_buffer_size));
 						KernelX.Tool.Popcap.ReflectionObjectNotation.encode_fs(local_temporary.local_profile, local.local_profile, true, true, rton_version, rton_encode_buffer.view());
 						Console.information(los('support.popcap.pvz2.remote_project.execute:push'), []);
 						AndroidHelper.push(local_temporary.local_profile, remote.local_profile, application.user);
@@ -200,7 +200,7 @@ namespace Twinning.Script.Support.Popcap.Pvz2.RemoteProject {
 					}
 					case 'player_profile': {
 						Console.information(los('support.popcap.pvz2.remote_project.execute:encode'), []);
-						let rton_encode_buffer = Kernel.Binary.allocate(Kernel.Size.value(rton_encode_buffer_size));
+						let rton_encode_buffer = Kernel.Binary.build(Kernel.Size.value(rton_encode_buffer_size));
 						KernelX.Tool.Popcap.ReflectionObjectNotation.encode_fs(local_temporary.player_profile, local.player_profile, true, true, rton_version, rton_encode_buffer.view());
 						Console.information(los('support.popcap.pvz2.remote_project.execute:push'), []);
 						AndroidHelper.push(local_temporary.player_profile, remote.player_profile, application.user);

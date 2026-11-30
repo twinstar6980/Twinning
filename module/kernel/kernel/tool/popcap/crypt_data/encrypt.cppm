@@ -31,14 +31,14 @@ export namespace Twinning::Kernel::Tool::Popcap::CryptData {
 			Size const &             limit,
 			String const &           key
 		) -> Void {
-			if (raw.reserve() >= limit) {
+			if (raw.rest() >= limit) {
 				ripe.write_constant(k_magic_marker);
 				auto header = Header{};
-				header.raw_size = cast_box<IntegerU64>(raw.reserve());
+				header.raw_size = cast_box<IntegerU64>(raw.rest());
 				ripe.write(header);
 				Data::Encryption::Exor::Encrypt::process(as_left(raw.split_forward(limit)), ripe, to_binary_view(key.as_view()));
 			}
-			ripe.write(raw.split_forward(raw.reserve()).view());
+			ripe.write(raw.split_forward(raw.rest()).view());
 			return;
 		}
 

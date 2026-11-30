@@ -103,12 +103,11 @@ export namespace Twinning::Kernel::Tool::Popcap::SexyTexture {
 				assert_test(compress_texture_data_size == 0_sz);
 			}
 			else {
-				texture_data_container.allocate_full(texture_data_size);
-				texture_data_stream = like_binary_stream<StreamMode::Constant::input()>(data, texture_data_container);
+				texture_data_stream = like_binary_stream<StreamMode::Constant::input()>(data, use_binary_buffer(texture_data_container, texture_data_size));
 			}
 			if (compress_texture_data) {
 				auto raw_texture_data_stream = unsafe_cast<OutputBinaryStreamView>(texture_data_stream.split_all());
-				auto ripe_texture_data_stream = data.split_reserve();
+				auto ripe_texture_data_stream = data.split_rest();
 				Data::Compression::Deflate::Uncompress::process(raw_texture_data_stream, ripe_texture_data_stream, Data::Compression::Deflate::Container::Constant::zlib(), 15_i);
 				assert_test(ripe_texture_data_stream.position() == compress_texture_data_size);
 				assert_test(raw_texture_data_stream.full());

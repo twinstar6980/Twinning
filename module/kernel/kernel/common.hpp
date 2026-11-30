@@ -342,7 +342,7 @@
 #pragma region stream
 
 #define M_use_split_stream(_name, _source)\
-	auto _name = _source.split_reserve();\
+	auto _name = _source.split_rest();\
 	auto finalize_forward_##_name = make_finalizer([&] { _source.forward(_name.position()); });\
 	static_assert(true)
 

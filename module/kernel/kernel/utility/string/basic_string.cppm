@@ -72,7 +72,7 @@ export namespace Twinning::Kernel {
 			Size const & size
 		) :
 			BasicString{} {
-			thiz.allocate_full(size);
+			thiz.resize(size);
 			return;
 		}
 
@@ -345,14 +345,9 @@ export namespace Twinning::Kernel {
 			return thiz.m_container.capacity();
 		}
 
-		auto reserve(
+		auto spare(
 		) const -> Size {
-			return thiz.m_container.reserve();
-		}
-
-		auto full(
-		) const -> Boolean {
-			return thiz.m_container.full();
+			return thiz.m_container.spare();
 		}
 
 		#pragma endregion
@@ -387,21 +382,11 @@ export namespace Twinning::Kernel {
 			return thiz.m_container.allocate(capacity);
 		}
 
-		auto allocate_full(
+		auto reserve(
 			Size const & capacity
 		) -> Void {
-			return thiz.m_container.allocate_full(capacity);
+			return thiz.m_container.reserve(capacity);
 		}
-
-		auto reallocate(
-			Size const & capacity
-		) -> Void {
-			return thiz.m_container.reallocate(capacity);
-		}
-
-		#pragma endregion
-
-		#pragma region resize
 
 		auto resize(
 			Size const & size
@@ -555,7 +540,7 @@ export namespace Twinning::Kernel {
 			ConstantView const & that
 		) -> BasicString {
 			auto result = BasicString{};
-			result.allocate(thix.size() + that.size());
+			result.reserve(thix.size() + that.size());
 			result.append_range(thix);
 			result.append_range(that);
 			return result;

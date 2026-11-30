@@ -27,7 +27,7 @@ export namespace Twinning::Kernel::SystemNativeString {
 			assert_test(is_safe_null_terminated_string(generic));
 		}
 		auto result = BasicString<Character>{};
-		result.allocate(generic.size() + 1_sz);
+		result.resize(generic.size() + 1_sz);
 		result.resize(generic.size());
 		Range::assign_from(result, generic);
 		return result;
@@ -67,8 +67,7 @@ export namespace Twinning::Kernel::SystemNativeString {
 				)
 			);
 			assert_test(size != 0_sz);
-			wide.allocate(size + 1_sz);
-			wide.resize(size);
+			wide.resize(size + 1_sz);
 			size = make_box<Size>(
 				Dependency::system::win32::$MultiByteToWideChar(
 					Dependency::system::win32::$CP_UTF8,
@@ -79,7 +78,8 @@ export namespace Twinning::Kernel::SystemNativeString {
 					unmake_box<int>(wide.size())
 				)
 			);
-			assert_test(size == wide.size());
+			assert_test(size == wide.size() - 1_sz);
+			wide.resize(size);
 		}
 		return wide;
 	}
@@ -104,7 +104,6 @@ export namespace Twinning::Kernel::SystemNativeString {
 				)
 			);
 			assert_test(size != 0_sz);
-			generic.allocate(size);
 			generic.resize(size);
 			size = make_box<Size>(
 				Dependency::system::win32::$WideCharToMultiByte(
@@ -150,8 +149,7 @@ export namespace Twinning::Kernel::SystemNativeString {
 				)
 			);
 			assert_test(size != 0_sz);
-			narrow.allocate(size + 1_sz);
-			narrow.resize(size);
+			narrow.resize(size + 1_sz);
 			size = make_box<Size>(
 				Dependency::system::win32::$WideCharToMultiByte(
 					Dependency::system::win32::$CP_ACP,
@@ -164,7 +162,8 @@ export namespace Twinning::Kernel::SystemNativeString {
 					nullptr
 				)
 			);
-			assert_test(size == narrow.size());
+			assert_test(size == narrow.size() - 1_sz);
+			narrow.resize(size);
 		}
 		return narrow;
 	}
@@ -187,7 +186,6 @@ export namespace Twinning::Kernel::SystemNativeString {
 				)
 			);
 			assert_test(size != 0_sz);
-			wide.allocate(size);
 			wide.resize(size);
 			size = make_box<Size>(
 				Dependency::system::win32::$MultiByteToWideChar(
@@ -231,7 +229,7 @@ export namespace Twinning::Kernel::SystemNativeString {
 			assert_test(is_safe_null_terminated_string(generic));
 		}
 		auto narrow = BasicString<CharacterN>{};
-		narrow.allocate(generic.size() + 1_sz);
+		narrow.resize(generic.size() + 1_sz);
 		narrow.resize(generic.size());
 		Range::assign_from(narrow, unsafe_cast<ConstantBasicStringView<CharacterN>>(generic));
 		return narrow;

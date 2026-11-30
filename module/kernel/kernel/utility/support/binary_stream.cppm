@@ -60,7 +60,7 @@ export namespace Twinning::Kernel {
 			That const & that
 		) -> Void {
 			constexpr auto size = type_byte_size_of<TValue>();
-			assert_test(thix.reserve() >= size);
+			assert_test(thix.rest() >= size);
 			auto data = Memory::to_data(that, cast_box<Memory::Endian>(thix.flag()));
 			auto current = thix.current();
 			for (auto & index : SizeRange{size}) {
@@ -75,7 +75,7 @@ export namespace Twinning::Kernel {
 			That &      that
 		) -> Void {
 			constexpr auto size = type_byte_size_of<TValue>();
-			assert_test(thix.reserve() >= size);
+			assert_test(thix.rest() >= size);
 			auto data = StaticArray<Byte, size>{};
 			auto current = thix.current();
 			for (auto & index : SizeRange{size}) {
@@ -404,7 +404,7 @@ export namespace Twinning::Kernel {
 			That &       that,
 			Size const & size
 		) -> Void {
-			that.allocate_full(size);
+			that.resize(size);
 			for (auto & element : that) {
 				thix.read(element);
 			}
@@ -469,7 +469,7 @@ export namespace Twinning::Kernel {
 			That &       that,
 			Size const & size
 		) -> Void {
-			that.allocate_full(size);
+			that.resize(size);
 			thix.read(that.as_view());
 			return;
 		}
@@ -576,7 +576,7 @@ export namespace Twinning::Kernel {
 			That &       that,
 			Size const & size
 		) -> Void {
-			that.allocate_full(size);
+			that.resize(size);
 			thix.read(that.as_view());
 			return;
 		}

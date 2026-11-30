@@ -134,20 +134,20 @@ export namespace Twinning::Kernel {
 		constexpr auto split_next(
 			Size const & count
 		) -> BasicBinaryStreamView {
-			assert_test(count <= thiz.reserve());
+			assert_test(count <= thiz.rest());
 			return thiz.split_sub(thiz.position(), count);
 		}
 
 		// ----------------
 
-		constexpr auto split_stream(
+		constexpr auto split_taken(
 		) -> BasicBinaryStreamView {
 			return thiz.split_sub(0_sz, thiz.position());
 		}
 
-		constexpr auto split_reserve(
+		constexpr auto split_rest(
 		) -> BasicBinaryStreamView {
-			return thiz.split_sub(thiz.position(), thiz.size() - thiz.position());
+			return thiz.split_sub(thiz.position(), thiz.rest());
 		}
 
 		// ----------------

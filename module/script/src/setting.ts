@@ -33,7 +33,8 @@ namespace Twinning.Script {
 				KernelX.g_binary_stream_endian = value === null ? query_endian() : value as Endian;
 			},
 			common_buffer_size: (value) => {
-				KernelX.g_common_buffer.allocate(Kernel.Size.value(new StorageSize(value).value()));
+				KernelX.g_common_buffer.reset();
+				KernelX.g_common_buffer.resize(Kernel.Size.value(new StorageSize(value).value()));
 			},
 			json_format_disable_array_trailing_comma: (value) => {
 				KernelX.Tool.Data.Serialization.Json.g_format.disable_array_trailing_comma = value;

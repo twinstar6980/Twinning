@@ -198,7 +198,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundlePatch {
 			List<ResourceStreamBundle::Structure::SubgroupInformation<package_version>> const & list
 		) -> Map<String, Size> {
 			auto index_map = Map<String, Size>{};
-			index_map.allocate(list.size());
+			index_map.reserve(list.size());
 			for (auto & index : SizeRange{list.size()}) {
 				auto & item = list[index];
 				index_map.append(make_string_view_from_indeterminate(item.identifier.data(), item.identifier.size()), index);

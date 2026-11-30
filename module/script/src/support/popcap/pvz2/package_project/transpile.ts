@@ -94,8 +94,8 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Transpile {
 					let new_source_data_directory = make_scope_child_path(resource_directory, 'source.sprite');
 					let new_sprite_property_list: Array<SpecialPtxResourcePropertySpriteProperty> = [];
 					let data = StorageHelper.read_file_data(source_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
-					let image = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(resource_property.size));
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
+					let image = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(resource_property.size));
 					let image_view = image.view();
 					Support.Popcap.Texture.Encoding.decode(data_stream, image_view, conversion_setting.format, true);
 					for (let source_sprite of resource_property.sprite) {
@@ -161,7 +161,7 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Transpile {
 					let sprite_item_map = ConvertHelper.record_transform(sprite_list, (key, value) => ([key, {width: Number(value[0].size().value[0]), height: Number(value[0].size().value[1])}]));
 					let [atlas_box, sprite_rect_list] = Support.Atlas.PackAutomatic.pack_automatic_best(sprite_item_map, Support.Atlas.PackAutomatic.expander_power_of_two_generator(false));
 					let atlas_size = Popcap.Texture.Encoding.compute_padded_image_size([BigInt(atlas_box.width), BigInt(atlas_box.height)], conversion_setting.format);
-					let atlas = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(atlas_size));
+					let atlas = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(atlas_size));
 					let atlas_view = atlas.view();
 					for (let sprite_resource_property of resource_property.sprite) {
 						let sprite_rect = sprite_rect_list[sprite_resource_property.source];
@@ -187,11 +187,11 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Transpile {
 					}
 					let resource_data_size = Support.Popcap.Texture.Encoding.compute_data_size(atlas_size, conversion_setting.format, texture_encode_option);
 					if (buffer.size().value < resource_data_size) {
-						buffer.allocate(Kernel.Size.value(resource_data_size));
+						buffer.resize(Kernel.Size.value(resource_data_size));
 					}
-					let resource_data = Kernel.BinaryStreamView.watch(buffer.view());
+					let resource_data = Kernel.BinaryStreamView.build(buffer.view());
 					Support.Popcap.Texture.Encoding.encode(resource_data, atlas_view, conversion_setting.format, texture_encode_option);
-					StorageHelper.write_file_data(new_source_file, resource_data.split_stream().view());
+					StorageHelper.write_file_data(new_source_file, resource_data.split_taken().view());
 					resource_setting.type = 'texture';
 					resource_setting.property = {
 						path: resource_property.path + '',
@@ -302,7 +302,7 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Transpile {
 		buffer_size: bigint,
 	): void {
 		check_version_file(project_directory);
-		let buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size));
+		let buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size));
 		let project_setting = JsonHelper.decode_file(make_scope_setting_path(project_directory)) as ProjectSetting;
 		if (target_scope === null) {
 			target_scope = [[]];

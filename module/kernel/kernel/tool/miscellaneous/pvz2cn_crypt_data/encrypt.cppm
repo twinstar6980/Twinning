@@ -24,14 +24,14 @@ export namespace Twinning::Kernel::Tool::Miscellaneous::Pvz2cnCryptData {
 		) -> Void {
 			auto rijndael_raw_container = Binary{};
 			auto rijndael_raw = InputBinaryStreamView{};
-			auto rijndael_data_size = Math::compute_padded_size(raw.reserve(), cast_box<Size>(k_rijndael_block_size));
-			if (raw.reserve() == rijndael_data_size) {
-				rijndael_raw = raw.split_reserve();
+			auto rijndael_data_size = Math::compute_padded_size(raw.rest(), cast_box<Size>(k_rijndael_block_size));
+			if (raw.rest() == rijndael_data_size) {
+				rijndael_raw = raw.split_rest();
 			}
 			else {
-				rijndael_raw_container.allocate_full(rijndael_data_size);
-				Range::assign_from(rijndael_raw_container.head(raw.reserve()), raw.split_forward(raw.reserve()).view());
-				rijndael_raw = like_binary_stream<StreamMode::Constant::input()>(raw, rijndael_raw_container);
+				rijndael_raw = like_binary_stream<StreamMode::Constant::input()>(raw, use_binary_buffer(rijndael_raw_container, rijndael_data_size));
+				unsafe_cast<OutputBinaryStreamView>(rijndael_raw).write(raw.split_forward(raw.rest()).view());
+				rijndael_raw.backward_to_begin();
 			}
 			ripe.write_constant(k_magic_marker);
 			auto rijndael_ripe = ripe.split_forward(rijndael_data_size);

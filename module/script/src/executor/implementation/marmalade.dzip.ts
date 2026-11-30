@@ -58,7 +58,7 @@ namespace Twinning.Script.Executor.Implementation.Marmalade.Dzip {
 				],
 				worker: ({bundle_directory, data_file, version_number, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					let definition_file = bundle_directory.join('definition.json');
 					let resource_directory = bundle_directory.join('resource');

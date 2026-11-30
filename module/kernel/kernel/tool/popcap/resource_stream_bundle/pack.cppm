@@ -78,7 +78,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 				return cast_box<IntegerU32>(result);
 			};
 			set_string(""_s);
-			group_manifest_information_structure_list.allocate_full(manifest.group.size());
+			group_manifest_information_structure_list.resize(manifest.group.size());
 			constexpr auto image_property_key_list = make_static_array<ConstantStringView>("type"_sv, "flag"_sv, "x"_sv, "y"_sv, "ax"_sv, "ay"_sv, "aw"_sv, "ah"_sv, "rows"_sv, "cols"_sv, "parent"_sv);
 			for (auto & group_index : SizeRange{manifest.group.size()}) {
 				auto & group_manifest = manifest.group[group_index];
@@ -86,7 +86,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 				group_manifest_information_structure.identifier_offset = set_string(make_standard_group_identifier(group_manifest.identifier, group_manifest.composite));
 				group_manifest_information_structure.subgroup_count = cast_box<IntegerU32>(group_manifest.subgroup.size());
 				group_manifest_information_structure.subgroup_information_size = cast_box<IntegerU32>(binary_static_size_of<Structure::SubgroupBasicManifestInformation<t_version>>());
-				group_manifest_information_structure.subgroup_information.allocate_full(group_manifest.subgroup.size());
+				group_manifest_information_structure.subgroup_information.resize(group_manifest.subgroup.size());
 				for (auto & subgroup_index : SizeRange{group_manifest.subgroup.size()}) {
 					auto & subgroup_manifest = group_manifest.subgroup[subgroup_index];
 					auto & subgroup_manifest_information_structure = group_manifest_information_structure.subgroup_information[subgroup_index];
@@ -108,7 +108,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 					}
 					subgroup_manifest_information_structure.identifier_offset = set_string(subgroup_manifest.identifier);
 					subgroup_manifest_information_structure.resource_count = cast_box<IntegerU32>(subgroup_manifest.resource.size());
-					subgroup_manifest_information_structure.resource_information.allocate_full(subgroup_manifest.resource.size());
+					subgroup_manifest_information_structure.resource_information.resize(subgroup_manifest.resource.size());
 					for (auto & resource_index : SizeRange{subgroup_manifest.resource.size()}) {
 						auto & resource_manifest = subgroup_manifest.resource[resource_index];
 						auto & resource_manifest_information_structure = subgroup_manifest_information_structure.resource_information[resource_index];
@@ -136,7 +136,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 						else {
 							resource_detail_manifest_information_structure.image_property_information.reset();
 						}
-						resource_detail_manifest_information_structure.property_information.allocate(resource_manifest.property.size());
+						resource_detail_manifest_information_structure.property_information.reserve(resource_manifest.property.size());
 						for (auto & resource_property_index : SizeRange{resource_manifest.property.size()}) {
 							auto & resource_property_manifest = resource_manifest.property.at(resource_property_index);
 							if (!(resource_detail_manifest_information_structure.type == 0_iu16 && Range::has(image_property_key_list, resource_property_manifest.key))) {
@@ -226,13 +226,13 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 						}
 					}
 				}
-				information_structure.group_identifier.allocate_full(global_group_count);
-				information_structure.group_information.allocate_full(global_group_count);
-				information_structure.subgroup_identifier.allocate_full(global_subgroup_count);
-				information_structure.subgroup_information.allocate_full(global_subgroup_count);
-				information_structure.pool_information.allocate_full(global_subgroup_count);
-				information_structure.resource_path.allocate_full(global_resource_count);
-				information_structure.texture_resource_information.allocate_full(global_texture_resource_count);
+				information_structure.group_identifier.resize(global_group_count);
+				information_structure.group_information.resize(global_group_count);
+				information_structure.subgroup_identifier.resize(global_subgroup_count);
+				information_structure.subgroup_information.resize(global_subgroup_count);
+				information_structure.pool_information.resize(global_subgroup_count);
+				information_structure.resource_path.resize(global_resource_count);
+				information_structure.texture_resource_information.resize(global_texture_resource_count);
 				auto global_group_index = 0_sz;
 				auto global_subgroup_index = 0_sz;
 				auto global_resource_index = 0_sz;
@@ -355,13 +355,13 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 			}
 			data.write_space(Math::compute_padding_size(data.position(), k_padding_unit_size), k_null_byte);
 			information_structure.header.information_section_size = cast_box<IntegerU32>(data.position());
-			information_structure.group_identifier.allocate_full(global_group_count);
-			information_structure.group_information.allocate_full(global_group_count);
-			information_structure.subgroup_identifier.allocate_full(global_subgroup_count);
-			information_structure.subgroup_information.allocate_full(global_subgroup_count);
-			information_structure.pool_information.allocate_full(global_subgroup_count);
-			information_structure.resource_path.allocate_full(global_resource_count);
-			information_structure.texture_resource_information.allocate_full(global_texture_resource_count);
+			information_structure.group_identifier.resize(global_group_count);
+			information_structure.group_information.resize(global_group_count);
+			information_structure.subgroup_identifier.resize(global_subgroup_count);
+			information_structure.subgroup_information.resize(global_subgroup_count);
+			information_structure.pool_information.resize(global_subgroup_count);
+			information_structure.resource_path.resize(global_resource_count);
+			information_structure.texture_resource_information.resize(global_texture_resource_count);
 			auto global_group_index = 0_sz;
 			auto global_subgroup_index = 0_sz;
 			auto global_resource_index = 0_sz;
@@ -408,7 +408,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 					pool_information_structure.instance_count = 1_iu32;
 					pool_information_structure.flag = 0_iu32;
 					packet_package_definition.compression = subgroup_definition.compression;
-					packet_package_definition.resource.allocate_full(subgroup_definition.resource.size());
+					packet_package_definition.resource.resize(subgroup_definition.resource.size());
 					auto make_formatted_path = [&](
 						Path const & path_format
 					) -> Path {
@@ -455,7 +455,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 						}
 						++global_resource_index;
 					}
-					auto packet_data = data.split_reserve();
+					auto packet_data = data.split_rest();
 					auto packet_header_structure = ResourceStreamGroup::Structure::Header<packet_version>{};
 					auto use_legacy_packet = k_false;
 					if (packet_file.has()) {
@@ -472,7 +472,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 					}
 					if (!use_legacy_packet) {
 						ResourceStreamGroup::Pack<packet_version>::process(packet_data, packet_package_definition, make_formatted_path(resource_directory));
-						auto actual_packet_data = unsafe_cast<AccessBinaryStreamView>(packet_data.split_stream());
+						auto actual_packet_data = unsafe_cast<AccessBinaryStreamView>(packet_data.split_taken());
 						if (new_packet_file.has()) {
 							auto packet_path = make_formatted_path(new_packet_file.get());
 							if (!Storage::exist_file(packet_path)) {

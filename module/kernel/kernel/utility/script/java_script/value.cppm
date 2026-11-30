@@ -1037,7 +1037,7 @@ export namespace Twinning::Kernel::Script::JavaScript {
 			auto property_count = std::uint32_t{};
 			Dependency::quickjs_ng::$JS_GetOwnPropertyNames(thiz._context(), &property_enum, &property_count, thiz._value(), Dependency::quickjs_ng::$JS_GPN_STRING_MASK);
 			auto result = Map<String, Value>{};
-			result.allocate(make_box<Size>(property_count));
+			result.reserve(make_box<Size>(property_count));
 			for (auto & element : Range::make_range_n(make_pointer(property_enum), make_box<Size>(property_count))) {
 				auto name = Dependency::quickjs_ng::$JS_AtomToCString(thiz._context(), element.atom);
 				result.append(from_std_string(name), thiz.new_instance(thiz._context(), Dependency::quickjs_ng::$JS_GetProperty(thiz._context(), thiz._value(), element.atom)));
@@ -1062,10 +1062,10 @@ export namespace Twinning::Kernel::Script::JavaScript {
 			auto map = thiz.collect_object_own_property();
 			auto list = List<Value>{};
 			auto length = cast_box<Size>(map["length"_sv].get_number());
-			list.allocate_full(length);
+			list.reserve(length);
 			for (auto & index : SizeRange{length}) {
 				assert_test(cast_box<Size>(string_to_of<Integer>(map.at(index).key)) == index);
-				list[index] = as_moveable(map.at(index).value);
+				list.append(as_moveable(map.at(index).value));
 			}
 			return list;
 		}
@@ -1250,9 +1250,9 @@ export namespace Twinning::Kernel::Script::JavaScript {
 				auto context = Context::new_reference(ctx);
 				auto object = Value::new_reference(ctx, this_val);
 				auto argument = List<Value>{};
-				argument.allocate_full(make_box<Size>(argc));
+				argument.reserve(make_box<Size>(argc));
 				for (auto index = 0; index < argc; ++index) {
-					argument[make_box<Size>(index)] = Value::new_reference(ctx, argv[index]);
+					argument.append(Value::new_reference(ctx, argv[index]));
 				}
 				auto result = Value::new_instance(ctx);
 				t_function(context, object, argument, result);

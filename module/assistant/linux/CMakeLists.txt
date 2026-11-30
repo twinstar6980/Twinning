@@ -142,7 +142,7 @@ install(
   COMPONENT Runtime
 )
 install(
-  FILES "${CMAKE_CURRENT_SOURCE_DIR}/package/application.svg"
+  FILES "${CMAKE_CURRENT_SOURCE_DIR}/package/application.png"
   DESTINATION "${CMAKE_INSTALL_PREFIX}"
   COMPONENT Runtime
 )

@@ -40,7 +40,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Etc {
 			};
 			if (generation == Generation::Constant::v1()) {
 				auto ripe_data_size = block_count * k_block_bit_count / type_bit_size_of<Byte>();
-				assert_test(ripe_data_size <= data.reserve());
+				assert_test(ripe_data_size <= data.rest());
 				auto raw_data = Binary{image.size().area() * Encoding::Common::get_pixel_byte_count(raw_format)};
 				Dependency::etcpak::DecodeRGB(
 					unmake_pointer_unsafe<std::uint64_t>(data.current()),
@@ -54,7 +54,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Etc {
 			if (generation == Generation::Constant::v2()) {
 				if (!with_alpha_eac) {
 					auto ripe_data_size = block_count * k_block_bit_count / type_bit_size_of<Byte>();
-					assert_test(ripe_data_size <= data.reserve());
+					assert_test(ripe_data_size <= data.rest());
 					auto raw_data = Binary{image.size().area() * Encoding::Common::get_pixel_byte_count(raw_format)};
 					Dependency::etcpak::DecodeRGB(
 						unmake_pointer_unsafe<std::uint64_t>(data.current()),
@@ -67,7 +67,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Etc {
 				}
 				else {
 					auto ripe_data_size = block_count * k_block_bit_count * 2_sz / type_bit_size_of<Byte>();
-					assert_test(ripe_data_size <= data.reserve());
+					assert_test(ripe_data_size <= data.rest());
 					auto raw_data = Binary{image.size().area() * Encoding::Common::get_pixel_byte_count(raw_format)};
 					Dependency::etcpak::DecodeRGBA(
 						unmake_pointer_unsafe<std::uint64_t>(data.current()),
@@ -82,7 +82,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Etc {
 			if (generation == Generation::Constant::eac()) {
 				if (!with_green_eac) {
 					auto ripe_data_size = block_count * k_block_bit_count / type_bit_size_of<Byte>();
-					assert_test(ripe_data_size <= data.reserve());
+					assert_test(ripe_data_size <= data.rest());
 					auto raw_data = Binary{image.size().area() * Encoding::Common::get_pixel_byte_count(raw_format)};
 					Dependency::etcpak::DecodeR(
 						unmake_pointer_unsafe<std::uint64_t>(data.current()),
@@ -95,7 +95,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Etc {
 				}
 				else {
 					auto ripe_data_size = block_count * k_block_bit_count * 2_sz / type_bit_size_of<Byte>();
-					assert_test(ripe_data_size <= data.reserve());
+					assert_test(ripe_data_size <= data.rest());
 					auto raw_data = Binary{image.size().area() * Encoding::Common::get_pixel_byte_count(raw_format)};
 					Dependency::etcpak::DecodeRG(
 						unmake_pointer_unsafe<std::uint64_t>(data.current()),

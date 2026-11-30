@@ -38,7 +38,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Pvrtc {
 				else {
 					if (!with_alpha) {
 						auto ripe_data_size = block_count * k_block_bit_count_4 / type_bit_size_of<Byte>();
-						assert_test(ripe_data_size <= data.reserve());
+						assert_test(ripe_data_size <= data.rest());
 						auto pvrtc_image = Dependency::PVRTCCompressor::RgbBitmap{unmake_box<int>(image.size().width), unmake_box<int>(image.size().height)};
 						auto raw_format = Encoding::Format{
 							.endian = k_false,
@@ -58,7 +58,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Pvrtc {
 					}
 					else {
 						auto ripe_data_size = block_count * k_block_bit_count_4 / type_bit_size_of<Byte>();
-						assert_test(ripe_data_size <= data.reserve());
+						assert_test(ripe_data_size <= data.rest());
 						auto pvrtc_image = Dependency::PVRTCCompressor::RgbaBitmap{unmake_box<int>(image.size().width), unmake_box<int>(image.size().height)};
 						auto raw_format = Encoding::Format{
 							.endian = k_false,

@@ -4909,7 +4909,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 						auto type = Enumerated{};
 						auto type_data = data.split_forward(binary_static_size_of<IntegerU8>());
 						auto size_data = data.split_forward(binary_static_size_of<IntegerU32>());
-						auto item_data = data.split_reserve();
+						auto item_data = data.split_rest();
 						auto has_case = k_false;
 						Generalization::each<typename EnumerationAttribute<typename Definition::HierarchyType>::Index>(
 							[&]<auto t_index, auto t_value_index>(ValuePackage<t_index>, ValuePackage<t_value_index>) {
@@ -5080,7 +5080,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			if constexpr (check_version(t_version, {72})) {
 				{
 					auto sign_data = data.split_forward(binary_static_size_of<ChunkSign>());
-					auto chunk = data.split_reserve();
+					auto chunk = data.split_rest();
 					exchange_chunk_bkhd(chunk, value);
 					sign_data.write(
 						ChunkSign{
@@ -5097,7 +5097,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 					auto didx_sign_data = data.split_forward(binary_static_size_of<ChunkSign>());
 					auto didx_chunk = data.split_forward(didx_item_structure_size * value.embedded_media.size());
 					auto data_sign_data = data.split_forward(binary_static_size_of<ChunkSign>());
-					auto data_chunk = data.split_reserve();
+					auto data_chunk = data.split_rest();
 					exchange_chunk_didx_data(didx_chunk, data_chunk, value.embedded_media, embedded_media_directory, data.position());
 					didx_sign_data.write(
 						ChunkSign{
@@ -5117,7 +5117,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			if constexpr (check_version(t_version, {118})) {
 				if (value.setting.has()) {
 					auto sign_data = data.split_forward(binary_static_size_of<ChunkSign>());
-					auto chunk = data.split_reserve();
+					auto chunk = data.split_rest();
 					exchange_chunk_init(chunk, value.setting.get());
 					sign_data.write(
 						ChunkSign{
@@ -5132,7 +5132,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 				if (value.setting.has()) {
 					assert_test(value.game_synchronization.has());
 					auto sign_data = data.split_forward(binary_static_size_of<ChunkSign>());
-					auto chunk = data.split_reserve();
+					auto chunk = data.split_rest();
 					exchange_chunk_stmg(chunk, value.setting.get(), value.game_synchronization.get());
 					sign_data.write(
 						ChunkSign{
@@ -5146,7 +5146,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			if constexpr (check_version(t_version, {72})) {
 				if (!value.hierarchy.empty()) {
 					auto sign_data = data.split_forward(binary_static_size_of<ChunkSign>());
-					auto chunk = data.split_reserve();
+					auto chunk = data.split_rest();
 					exchange_chunk_hirc(chunk, value.hierarchy);
 					sign_data.write(
 						ChunkSign{
@@ -5160,7 +5160,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			if constexpr (check_version(t_version, {72})) {
 				if (!value.reference.empty()) {
 					auto sign_data = data.split_forward(binary_static_size_of<ChunkSign>());
-					auto chunk = data.split_reserve();
+					auto chunk = data.split_rest();
 					exchange_chunk_stid(chunk, value.reference);
 					sign_data.write(
 						ChunkSign{
@@ -5174,7 +5174,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			if constexpr (check_version(t_version, {72})) {
 				if (value.setting.has()) {
 					auto sign_data = data.split_forward(binary_static_size_of<ChunkSign>());
-					auto chunk = data.split_reserve();
+					auto chunk = data.split_rest();
 					exchange_chunk_envs(chunk, value.setting.get());
 					sign_data.write(
 						ChunkSign{
@@ -5188,7 +5188,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			if constexpr (check_version(t_version, {113})) {
 				if (value.setting.has()) {
 					auto sign_data = data.split_forward(binary_static_size_of<ChunkSign>());
-					auto chunk = data.split_reserve();
+					auto chunk = data.split_rest();
 					exchange_chunk_plat(chunk, value.setting.get());
 					sign_data.write(
 						ChunkSign{

@@ -84,7 +84,7 @@ export namespace Twinning::Kernel::Tool::Data::Serialization::Json {
 						buffer.backward_to_begin();
 						StringUtility::read_escape_utf8_string_until(data, buffer, '"'_c);
 						data.forward();
-						value.get_string() = String{buffer.split_stream().view()};
+						value.get_string() = String{buffer.split_taken().view()};
 						break;
 					}
 					case '[': {
@@ -186,7 +186,7 @@ export namespace Twinning::Kernel::Tool::Data::Serialization::Json {
 									buffer.backward_to_begin();
 									StringUtility::read_escape_utf8_string_until(data, buffer, '"'_c);
 									data.forward();
-									item_list.back().key = String{buffer.split_stream().view()};
+									item_list.back().key = String{buffer.split_taken().view()};
 									for (auto need_more_space = k_true; need_more_space;) {
 										switch (data.read_of().value) {
 											case ':': {

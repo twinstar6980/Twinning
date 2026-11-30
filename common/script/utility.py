@@ -682,12 +682,12 @@ def project_fetch_cpp_dependency(
 ) -> None:
 	with rs_create_finalizer_scope() as finalizer:
 		temporary = finalizer.enter_context(fs_temporary())
-		print(f'fetch \'{fs_path_name(location)}\' ...')
+		print(f'fetch \'{fs_path_name(location)}\' ...', flush=True)
 		origin_directory = f'{location}/origin'
 		manifest_file = f'{location}/manifest.json'
 		patch_file = f'{location}/patch.diff'
 		if fs_exist_directory(origin_directory):
-			print(f'pass')
+			print(f'pass', flush=True)
 			return
 		if not fs_exist_file(manifest_file):
 			raise RuntimeError(f'could not found package manifest')
@@ -718,7 +718,7 @@ def project_fetch_cpp_dependency(
 			f'{patch_file}',
 		])
 		fs_copy(temporary, origin_directory)
-		print(f'done')
+		print(f'done', flush=True)
 	return
 
 def project_fetch_cpp_dependency_directory(
@@ -788,7 +788,7 @@ def project_build_module(
 			distribution[1],
 			distribution_file,
 		)
-		print(f'>> BUILD MODULE >> {distribution_file}')
+		print(f'>> BUILD MODULE >> {distribution_file}', flush=True)
 	return
 
 def project_build_bundle(
@@ -813,5 +813,5 @@ def project_build_bundle(
 			distribution[1],
 			distribution_file,
 		)
-		print(f'>> BUILD BUNDLE >> {distribution_file}')
+		print(f'>> BUILD BUNDLE >> {distribution_file}', flush=True)
 	return

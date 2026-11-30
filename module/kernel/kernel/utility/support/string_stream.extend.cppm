@@ -99,7 +99,7 @@ export namespace Twinning::Kernel {
 			ThisInput & thix,
 			That &      that
 		) -> Void {
-			that.allocate_full(thix.reserve());
+			that.resize(thix.rest());
 			for (auto & element : that) {
 				thix.read(element);
 			}
@@ -284,8 +284,8 @@ export namespace Twinning::Kernel {
 			if (that > 0_i && !disable_sign_when_positive) {
 				thix.write('+'_c);
 			}
-			auto valid_begin = thix.split_reserve().view().begin();
-			auto valid_end = thix.split_reserve().view().end();
+			auto valid_begin = thix.split_rest().view().begin();
+			auto valid_end = thix.split_rest().view().end();
 			auto convert_result = Dependency::mscharconv::to_chars(
 				unmake_pointer_unsafe<char>(valid_begin),
 				unmake_pointer_unsafe<char>(valid_end),
@@ -429,8 +429,8 @@ export namespace Twinning::Kernel {
 				if (that > 0.0_f && !disable_sign_when_positive) {
 					thix.write('+'_c);
 				}
-				auto valid_begin = thix.split_reserve().view().begin();
-				auto valid_end = thix.split_reserve().view().end();
+				auto valid_begin = thix.split_rest().view().begin();
+				auto valid_end = thix.split_rest().view().end();
 				auto convert_result = Dependency::mscharconv::to_chars(
 					unmake_pointer_unsafe<char>(valid_begin),
 					unmake_pointer_unsafe<char>(valid_end),
@@ -741,7 +741,7 @@ export namespace Twinning::Kernel {
 			That &      that
 		) -> Void {
 			assert_test(thix.size() == 0_sz || thix.size() % 3_sz == 2_sz);
-			that.allocate_full((thix.size() + 1_sz) / 3_sz);
+			that.resize((thix.size() + 1_sz) / 3_sz);
 			if (!that.empty()) {
 				thix.read(that.first());
 				for (auto & element : that.tail(that.size() - 1_sz)) {
@@ -807,7 +807,7 @@ export namespace Twinning::Kernel {
 			ThisInput & thix,
 			That &      that
 		) -> Void {
-			auto thix_hash = thix.split_forward(thix.reserve()).view().hash();
+			auto thix_hash = thix.split_forward(thix.rest()).view().hash();
 			Generalization::match_if<typename That::Reflection::EnumerationValue>(
 				[&]<auto t_index, typename TField>(ValuePackage<t_index>, TypePackage<TField>) {
 					return make_string_view_from_reflection(TField::name).hash() == thix_hash;
@@ -900,7 +900,7 @@ export namespace Twinning::Kernel {
 			ThisInput & thix,
 			That &      that
 		) -> Void {
-			auto thix_view = thix.split_forward(thix.reserve()).view();
+			auto thix_view = thix.split_forward(thix.rest()).view();
 			that.parse(String{thix_view});
 			return;
 		}

@@ -352,7 +352,7 @@ namespace Twinning.Script.Support.Popcap.Texture.Encoding {
 			case 'rgba_4444_tiled':
 			case 'rgb_565_tiled':
 			case 'rgba_5551_tiled': {
-				let tiled_image = Kernel.Image.Image.allocate(image.size());
+				let tiled_image = Kernel.Image.Image.build(image.size());
 				let tiled_image_view = tiled_image.view();
 				KernelX.Tool.Texture.Transformation.Tiling.encode(image, tiled_image_view, get_block_size(format));
 				let standard_format = get_standard_format(format.slice(0, -6) as Format);
@@ -411,7 +411,7 @@ namespace Twinning.Script.Support.Popcap.Texture.Encoding {
 			case 'rgba_4444_tiled':
 			case 'rgb_565_tiled':
 			case 'rgba_5551_tiled': {
-				let original_image = Kernel.Image.Image.allocate(image.size());
+				let original_image = Kernel.Image.Image.build(image.size());
 				let original_image_view = original_image.view();
 				let standard_format = get_standard_format(format.slice(0, -6) as Format);
 				assert_test(standard_format !== null);
@@ -475,10 +475,10 @@ namespace Twinning.Script.Support.Popcap.Texture.Encoding {
 			};
 		}
 		let data_size = compute_data_size(image_size, format, option);
-		let data = Kernel.Binary.allocate(Kernel.Size.value(data_size));
-		let data_stream = Kernel.BinaryStreamView.watch(data.view());
+		let data = Kernel.Binary.build(Kernel.Size.value(data_size));
+		let data_stream = Kernel.BinaryStreamView.build(data.view());
 		encode(data_stream, image_view, format, option);
-		StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+		StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 		return;
 	}
 
@@ -489,9 +489,9 @@ namespace Twinning.Script.Support.Popcap.Texture.Encoding {
 		format: Format,
 	): void {
 		let data = StorageHelper.read_file_data(data_file);
-		let data_stream = Kernel.BinaryStreamView.watch(data.view());
+		let data_stream = Kernel.BinaryStreamView.build(data.view());
 		let image_size_padded = compute_padded_image_size(image_size, format);
-		let image = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(image_size_padded));
+		let image = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(image_size_padded));
 		let image_view = image.view();
 		decode(data_stream, image_view, format, true);
 		KernelX.Tool.Texture.Conversion.Png.encode_fs(image_file, image_view.sub(Kernel.Image.ImagePosition.value([0n, 0n]), Kernel.Image.ImageSize.value(image_size)));

@@ -31,7 +31,7 @@ export namespace Twinning::Kernel::Tool::Popcap::CryptData {
 			Size const &             limit,
 			String const &           key
 		) -> Void {
-			if (ripe.reserve() >= limit + binary_static_size_of<MagicMarker>() + binary_static_size_of<Header>()) {
+			if (ripe.rest() >= limit + binary_static_size_of<MagicMarker>() + binary_static_size_of<Header>()) {
 				ripe.read_constant(k_magic_marker);
 				auto header = Header{};
 				ripe.read(header);
@@ -41,7 +41,7 @@ export namespace Twinning::Kernel::Tool::Popcap::CryptData {
 				raw.write(ripe.split_forward(raw_data_size - limit).view());
 			}
 			else {
-				raw.write(ripe.split_forward(ripe.reserve()).view());
+				raw.write(ripe.split_forward(ripe.rest()).view());
 			}
 			return;
 		}

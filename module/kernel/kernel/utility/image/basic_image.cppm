@@ -262,7 +262,8 @@ export namespace Twinning::Kernel::Image {
 		auto allocate(
 			ImageSize const & size
 		) -> Void {
-			thiz.m_data.allocate_full(size.width * size.height);
+			thiz.reset();
+			thiz.m_data.resize(size.width * size.height);
 			thiz.m_position = ImagePosition{};
 			thiz.m_size = size;
 			thiz.m_area = size;

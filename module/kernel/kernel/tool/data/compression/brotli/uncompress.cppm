@@ -21,8 +21,8 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Brotli {
 			InputBinaryStreamView &  ripe,
 			Container const &        container
 		) -> Void {
-			auto z_ripe_size = unmake_box<std::size_t>(ripe.reserve());
-			auto z_raw_size = unmake_box<std::size_t>(raw.reserve());
+			auto z_ripe_size = unmake_box<std::size_t>(ripe.rest());
+			auto z_raw_size = unmake_box<std::size_t>(raw.rest());
 			auto z_state = Dependency::brotli::$BrotliDecoderDecompress(
 				z_ripe_size,
 				unmake_pointer_unsafe<Dependency::brotli::$byte>(ripe.current()),

@@ -4772,7 +4772,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			}
 			if constexpr (check_version(t_version, {72})) {
 				// NOTE: HERE
-				value.header_expand = data.split_forward(data.reserve()).view();
+				value.header_expand = data.split_forward(data.rest()).view();
 			}
 			return;
 		}
@@ -4786,8 +4786,8 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			if constexpr (check_version(t_version, {72})) {
 				// NOTE: HERE
 				constexpr auto didx_item_structure_size = binary_static_size_of<IntegerU32>() + binary_static_size_of<IntegerU32>() + binary_static_size_of<IntegerU32>();
-				assert_test(Math::is_padded_size(didx_data.reserve(), didx_item_structure_size));
-				value.allocate_full(didx_data.reserve() / didx_item_structure_size);
+				assert_test(Math::is_padded_size(didx_data.rest(), didx_item_structure_size));
+				value.resize(didx_data.rest() / didx_item_structure_size);
 				exchange_list_element(
 					didx_data,
 					value,
@@ -4942,7 +4942,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 						if (!has_case) {
 							auto & unknown_value = value.template set_of_type<Definition::HierarchyType::Constant::unknown()>();
 							unknown_value.type = cast_box<Integer>(type);
-							unknown_value.data = item_data.split_forward(item_data.reserve()).view();
+							unknown_value.data = item_data.split_forward(item_data.rest()).view();
 							// NOTE: DEBUG
 							// M_log(to_std_string("warning: unknown hierarchy type '{}'"_sf(type)));
 						}
@@ -5115,10 +5115,10 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			}
 			if constexpr (check_version(t_version, {72})) {
 				if (state && sign.identifier == ChunkSignFlag::didx) {
-					auto didx_data = chunk.split_forward(chunk.reserve());
+					auto didx_data = chunk.split_forward(chunk.rest());
 					next_chunk();
 					assert_test(state && sign.identifier == ChunkSignFlag::data);
-					auto data_data = chunk.split_forward(chunk.reserve());
+					auto data_data = chunk.split_forward(chunk.rest());
 					next_chunk();
 					exchange_chunk_didx_data(didx_data, data_data, value.embedded_media, embedded_media_directory);
 				}

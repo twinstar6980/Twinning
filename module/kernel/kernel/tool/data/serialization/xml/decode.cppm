@@ -23,15 +23,14 @@ export namespace Twinning::Kernel::Tool::Data::Serialization::Xml {
 			Notation::Xml::Node &                                 node
 		) -> Void {
 			if (auto raw_element = raw_node->ToElement()) {
-				node.set_element();
-				auto & node_value = node.get_element();
+				auto & node_value = node.set_element();
 				node_value.name = from_std_string_view(raw_element->Name());
 				{
 					auto attribute_count = 0_sz;
 					for (auto raw_attribute = raw_element->FirstAttribute(); raw_attribute; raw_attribute = raw_attribute->Next()) {
 						++attribute_count;
 					}
-					node_value.attribute.allocate(attribute_count);
+					node_value.attribute.reserve(attribute_count);
 					for (auto raw_attribute = raw_element->FirstAttribute(); raw_attribute; raw_attribute = raw_attribute->Next()) {
 						node_value.attribute.append(from_std_string(raw_attribute->Name()), from_std_string(raw_attribute->Value()));
 					}
@@ -41,7 +40,7 @@ export namespace Twinning::Kernel::Tool::Data::Serialization::Xml {
 					for (auto raw_child = raw_element->FirstChild(); raw_child; raw_child = raw_child->NextSibling()) {
 						++child_count;
 					}
-					node_value.child.allocate(child_count);
+					node_value.child.reserve(child_count);
 					for (auto raw_child = raw_element->FirstChild(); raw_child; raw_child = raw_child->NextSibling()) {
 						node_value.child.append();
 						convert_node(raw_child, node_value.child.last());
@@ -49,14 +48,12 @@ export namespace Twinning::Kernel::Tool::Data::Serialization::Xml {
 				}
 			}
 			else if (auto raw_text = raw_node->ToText()) {
-				node.set_text();
-				auto & node_value = node.get_text();
+				auto & node_value = node.set_text();
 				node_value.value = from_std_string_view(raw_text->Value());
 				node_value.cdata = make_box<Boolean>(raw_text->CData());
 			}
 			else if (auto raw_comment = raw_node->ToComment()) {
-				node.set_comment();
-				auto & node_value = node.get_comment();
+				auto & node_value = node.set_comment();
 				node_value.value = from_std_string_view(raw_comment->Value());
 			}
 			else {

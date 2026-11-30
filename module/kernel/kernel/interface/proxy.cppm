@@ -84,14 +84,14 @@ export namespace Twinning::Kernel::Interface {
 				auto data_size = type_byte_size_of<ZCharacter8>() * size;
 				assert_test(data_position <= data_position + data_size && data_position + data_size <= make_box<Size>(instance.size));
 				auto value = String{};
-				value.allocate_full(size);
+				value.resize(size);
 				Memory::copy(value.data(), make_pointer(instance.data) + data_position, data_size);
 				data_position += data_size;
 				return value;
 			};
 			auto & value = proxy.value;
 			auto   value_size = next_integer();
-			value.allocate(value_size);
+			value.reserve(value_size);
 			for (auto & value_index : SizeRange{value_size}) {
 				auto value_item_size = next_integer();
 				auto value_item = next_string(value_item_size);

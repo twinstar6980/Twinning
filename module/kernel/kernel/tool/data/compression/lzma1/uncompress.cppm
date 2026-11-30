@@ -24,8 +24,8 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzma1 {
 			auto property = ripe.split_forward(make_box<Size>(Dependency::lzma::$LZMA_PROPS_SIZE)).view();
 			auto raw_size_recorded = ripe.read_of<IntegerU64>();
 			assert_test(raw_size_recorded != ~0_iu64);
-			assert_test(raw.reserve() >= cast_box<Size>(raw_size_recorded));
-			auto z_ripe_size = unmake_box<std::size_t>(ripe.reserve());
+			assert_test(raw.rest() >= cast_box<Size>(raw_size_recorded));
+			auto z_ripe_size = unmake_box<std::size_t>(ripe.rest());
 			auto z_raw_size = unmake_box<std::size_t>(raw_size_recorded);
 			auto z_property_size = unmake_box<std::size_t>(property.size());
 			auto z_state = int{};

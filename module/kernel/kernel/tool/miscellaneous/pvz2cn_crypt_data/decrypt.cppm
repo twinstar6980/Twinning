@@ -23,7 +23,7 @@ export namespace Twinning::Kernel::Tool::Miscellaneous::Pvz2cnCryptData {
 			String const &           key
 		) -> Void {
 			auto rijndael_data_size = Size{};
-			estimate_whole(rijndael_data_size, ripe.reserve());
+			estimate_whole(rijndael_data_size, ripe.rest());
 			ripe.read_constant(k_magic_marker);
 			auto rijndael_ripe = ripe.split_forward(rijndael_data_size);
 			auto rijndael_raw = raw.split_forward(rijndael_data_size);

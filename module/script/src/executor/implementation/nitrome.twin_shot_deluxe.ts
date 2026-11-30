@@ -51,7 +51,7 @@ namespace Twinning.Script.Executor.Implementation.Nitrome.TwinShotDeluxe {
 				],
 				worker: ({definition_file, data_file, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					Support.Nitrome.TwinShotDeluxe.Record.Encode.process_fs(data_file, definition_file, store.buffer);
 					return;

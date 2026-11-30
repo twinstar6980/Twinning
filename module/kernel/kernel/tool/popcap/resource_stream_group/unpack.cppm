@@ -43,7 +43,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamGroup {
 				CompiledMapData::decode(information_structure.resource_information, as_left(data.split_sub(cast_box<Size>(information_structure.header.resource_information_section_offset), cast_box<Size>(information_structure.header.resource_information_section_size))));
 			}
 			definition.compression = packet_compression_from_data(information_structure.header.resource_data_section_compression);
-			definition.resource.allocate_full(information_structure.resource_information.size());
+			definition.resource.resize(information_structure.resource_information.size());
 			auto resource_data_section_container = Binary{};
 			for (auto & current_resource_type : make_static_array<ResourceType>(ResourceType::Constant::general(), ResourceType::Constant::texture())) {
 				auto resource_data_section_view = ConstantBinaryView{};

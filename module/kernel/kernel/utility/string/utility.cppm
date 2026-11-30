@@ -38,24 +38,22 @@ export namespace Twinning::Kernel::StringUtility {
 	) -> List<TResult> {
 		auto result = List<TResult>{};
 		if (!source.empty()) {
-			result.allocate_full(Range::count_many(source, separator) + 1_sz);
-			auto sub_count = 0_sz;
+			result.reserve(Range::count_many(source, separator) + 1_sz);
 			auto sub_begin = 0_sz;
 			auto sub_end = 0_sz;
-			auto get_next_sub_range = [&](
+			auto get_next = [&](
 			) -> Void {
-				result[sub_count] = source.sub(sub_begin, sub_end - sub_begin);
+				result.append(source.sub(sub_begin, sub_end - sub_begin));
 				sub_begin = sub_end + 1_sz;
-				++sub_count;
 				return;
 			};
 			for (auto & element : source) {
 				if (Range::has(separator, element)) {
-					get_next_sub_range();
+					get_next();
 				}
 				++sub_end;
 			}
-			get_next_sub_range();
+			get_next();
 		}
 		return result;
 	}
@@ -72,7 +70,7 @@ export namespace Twinning::Kernel::StringUtility {
 			size += element.size();
 		}
 		auto result = TResult{};
-		result.allocate(size);
+		result.reserve(size);
 		for (auto & element : source) {
 			result.append_range(element);
 		}
@@ -87,7 +85,7 @@ export namespace Twinning::Kernel::StringUtility {
 		Size const &               size
 	) -> String {
 		auto result = String{};
-		result.allocate(size);
+		result.reserve(size);
 		auto original_size = Math::minimum(view.size(), size);
 		auto padding_size = size - original_size;
 		for (auto & index : SizeRange{padding_size}) {
@@ -673,8 +671,8 @@ export namespace Twinning::Kernel::StringUtility {
 		String &                value,
 		Size const &            length
 	) -> Void {
-		value.allocate_full(length * 2_sz);
-		auto value_stream = stream.split_reserve();
+		value.resize(length * 2_sz);
+		auto value_stream = stream.split_rest();
 		auto output_stream = OutputStringStreamView{value};
 		for (auto & index : SizeRange{length}) {
 			auto current = unsafe_cast<Character8>(value_stream.read_of());
@@ -717,7 +715,7 @@ export namespace Twinning::Kernel::StringUtility {
 		ConstantStringView &    value,
 		Size const &            length
 	) -> Void {
-		auto value_stream = stream.split_reserve();
+		auto value_stream = stream.split_rest();
 		for (auto & index : SizeRange{length}) {
 			auto current = unsafe_cast<Character8>(value_stream.read_of());
 			auto extra_size = compute_utf8_character_extra_size(current);
@@ -729,7 +727,7 @@ export namespace Twinning::Kernel::StringUtility {
 				}
 			}
 		}
-		value = value_stream.split_stream().view();
+		value = value_stream.split_taken().view();
 		stream.forward(value_stream.position());
 		return;
 	}
@@ -754,7 +752,7 @@ export namespace Twinning::Kernel::StringUtility {
 			}
 			++length;
 		}
-		value = value_stream.split_stream().view();
+		value = value_stream.split_taken().view();
 		stream.forward(value_stream.position());
 		return;
 	}
@@ -788,7 +786,7 @@ export namespace Twinning::Kernel::StringUtility {
 		ConstantStringView &    value,
 		Character const &       end_marker
 	) -> Void {
-		auto value_stream = stream.split_reserve();
+		auto value_stream = stream.split_rest();
 		while (k_true) {
 			auto current = value_stream.read_of();
 			if (current == end_marker) {
@@ -796,7 +794,7 @@ export namespace Twinning::Kernel::StringUtility {
 				break;
 			}
 		}
-		value = value_stream.split_stream().view();
+		value = value_stream.split_taken().view();
 		stream.forward(value_stream.position());
 		return;
 	}

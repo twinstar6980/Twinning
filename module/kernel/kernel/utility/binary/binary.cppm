@@ -62,7 +62,7 @@ export namespace Twinning::Kernel {
 		Size const & size
 	) -> VariableBinaryView {
 		if (container.size() < size) {
-			container.allocate_full(size);
+			container.allocate(size);
 		}
 		return container.head(size);
 	}

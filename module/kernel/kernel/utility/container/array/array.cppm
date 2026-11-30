@@ -87,7 +87,7 @@ export namespace Twinning::Kernel {
 			Size const & size
 		) :
 			Array{} {
-			thiz.allocate_full(size);
+			thiz.resize(size);
 			return;
 		}
 
@@ -352,14 +352,9 @@ export namespace Twinning::Kernel {
 			return thiz.m_capacity;
 		}
 
-		auto reserve(
+		auto spare(
 		) const -> Size {
 			return thiz.capacity() - thiz.size();
-		}
-
-		auto full(
-		) const -> Boolean {
-			return thiz.size() == thiz.capacity();
 		}
 
 		#pragma endregion
@@ -411,34 +406,28 @@ export namespace Twinning::Kernel {
 			return;
 		}
 
-		auto allocate_full(
+		auto reserve(
 			Size const & capacity
 		) -> Void {
-			thiz.allocate(capacity);
-			thiz.resize(capacity);
+			if (capacity > thiz.capacity()) {
+				auto old = as_moveable(thiz);
+				thiz.allocate(capacity);
+				thiz.m_size = old.size();
+				Range::assign_from(thiz, Range::make_moveable_range_of(old));
+				old.reset();
+			}
 			return;
 		}
-
-		auto reallocate(
-			Size const & capacity
-		) -> Void {
-			auto old = as_moveable(thiz);
-			auto old_size = Math::minimum(capacity, old.size());
-			thiz.allocate(capacity);
-			thiz.resize(old_size);
-			Range::assign_from(thiz, Range::make_moveable_range_of(old.head(old_size)));
-			old.reset();
-			return;
-		}
-
-		#pragma endregion
-
-		#pragma region resize
 
 		auto resize(
 			Size const & size
 		) -> Void {
-			assert_test(size <= thiz.capacity());
+			if (size > thiz.capacity()) {
+				thiz.reserve(size);
+			}
+			else {
+				// TODO: destruct
+			}
 			thiz.m_size = size;
 			return;
 		}
@@ -454,7 +443,9 @@ export namespace Twinning::Kernel {
 			TRange && range
 		) -> Void {
 			auto _ = as_moveable(thiz);
-			thiz.allocate_full(Range::size(as_forward<TRange>(range)));
+			auto size = Range::size(as_forward<TRange>(range));
+			thiz.allocate(size);
+			thiz.m_size = size;
 			Range::assign_from(thiz, as_forward<TRange>(range));
 			return;
 		}
@@ -468,7 +459,9 @@ export namespace Twinning::Kernel {
 			TTransformer const & transformer
 		) -> Void {
 			auto _ = as_moveable(thiz);
-			thiz.allocate_full(Range::size(as_forward<TRange>(range)));
+			auto size = Range::size(as_forward<TRange>(range));
+			thiz.allocate(size);
+			thiz.m_size = size;
 			Range::assign_from(thiz, as_forward<TRange>(range), transformer);
 			return;
 		}
@@ -482,7 +475,9 @@ export namespace Twinning::Kernel {
 			TConverter const & converter
 		) -> Void {
 			auto _ = as_moveable(thiz);
-			thiz.allocate_full(Range::size(as_forward<TRange>(range)));
+			auto size = Range::size(as_forward<TRange>(range));
+			thiz.allocate(size);
+			thiz.m_size = size;
 			Range::convert_from(thiz, as_forward<TRange>(range), converter);
 			return;
 		}
@@ -569,7 +564,7 @@ export namespace Twinning::Kernel {
 			assert_test(begin + count <= thiz.end_index());
 			auto move_count = thiz.size() - (begin + count);
 			Range::assign_from(thiz.sub(begin, move_count), Range::make_moveable_range_of(thiz.sub(begin + count, move_count)));
-			Range::restruct(thiz.tail(count));
+			Range::restruct(thiz.tail(count)); // TODO: destruct
 			thiz.m_size -= count;
 			return;
 		}
@@ -604,8 +599,8 @@ export namespace Twinning::Kernel {
 			Size const & count
 		) -> Void {
 			assert_test(position <= thiz.end_index());
-			if (count > thiz.reserve()) {
-				thiz.reallocate((thiz.size() + count) * 2_sz);
+			if (thiz.size() + count > thiz.capacity()) {
+				thiz.reserve((thiz.size() + count) * 2_sz);
 			}
 			auto shift_begin = thiz.end_index();
 			auto shift_count = thiz.end_index() - position;

@@ -34,8 +34,8 @@ export namespace Twinning::Kernel::Tool::Data::Encoding::Base {
 			Mode const &             mode
 		) -> Void {
 			auto raw_size = Size{};
-			estimate_whole(raw_size, ripe.reserve(), mode);
-			assert_test(raw.reserve() >= raw_size);
+			estimate_whole(raw_size, ripe.rest(), mode);
+			assert_test(raw.rest() >= raw_size);
 			auto parameter = Dependency::cryptopp::AlgorithmParameters{};
 			do {
 				if (mode == Mode::Constant::v16_std()) {
@@ -66,8 +66,8 @@ export namespace Twinning::Kernel::Tool::Data::Encoding::Base {
 				throw UnsupportedException{};
 			}
 			while (false);
-			auto source = Dependency::cryptopp::ArraySource{unmake_pointer_unsafe<Dependency::cryptopp::byte>(ripe.current()), unmake_box<std::size_t>(ripe.reserve()), false, nullptr};
-			auto sink = Dependency::cryptopp::ArraySink{unmake_pointer_unsafe<Dependency::cryptopp::byte>(raw.current()), unmake_box<std::size_t>(raw.reserve())};
+			auto source = Dependency::cryptopp::ArraySource{unmake_pointer_unsafe<Dependency::cryptopp::byte>(ripe.current()), unmake_box<std::size_t>(ripe.rest()), false, nullptr};
+			auto sink = Dependency::cryptopp::ArraySink{unmake_pointer_unsafe<Dependency::cryptopp::byte>(raw.current()), unmake_box<std::size_t>(raw.rest())};
 			auto transformer = Dependency::cryptopp::BaseN_Decoder{};
 			transformer.IsolatedInitialize(parameter);
 			transformer.Attach(new Dependency::cryptopp::Redirector{sink});
@@ -75,7 +75,7 @@ export namespace Twinning::Kernel::Tool::Data::Encoding::Base {
 			source.PumpAll();
 			assert_test(make_box<Size>(source.TotalBytesRetrievable()) == 0_sz);
 			assert_test(make_box<Size>(sink.TotalPutLength()) <= raw_size);
-			ripe.forward(ripe.reserve());
+			ripe.forward(ripe.rest());
 			raw.forward(make_box<Size>(sink.TotalPutLength()));
 			return;
 		}

@@ -1,6 +1,6 @@
 /**
  * JavaScript interface of Kernel
- * @version 154
+ * @version 156
  */
 declare namespace Twinning.Kernel {
 
@@ -363,30 +363,30 @@ declare namespace Twinning.Kernel {
 		// ----------------
 
 		/**
-		 * 根据所给尺寸构造数组
-		 * @param size 数组尺寸
+		 * 根据所给尺寸构造
+		 * @param size 尺寸
 		 * @returns 对象
 		 */
-		static allocate(
+		static build(
 			size: Size,
 		): Binary;
 
 		// ----------------
 
 		/**
-		 * 分配新数组
-		 * @param size 新数组的尺寸
-		 * @returns 无
-		 */
-		allocate(
-			size: Size,
-		): Void;
-
-		/**
 		 * 重置数组
 		 * @returns 无
 		 */
 		reset(
+		): Void;
+
+		/**
+		 * 设置尺寸
+		 * @param size 尺寸
+		 * @returns 无
+		 */
+		resize(
+			size: Size,
 		): Void;
 
 		// ----------------
@@ -491,7 +491,7 @@ declare namespace Twinning.Kernel {
 		 * @param list 观测对象
 		 * @returns 对象
 		 */
-		static watch(
+		static build(
 			list: BinaryView,
 		): BinaryStreamView;
 
@@ -535,7 +535,7 @@ declare namespace Twinning.Kernel {
 		 * 获取包含已流经序列的流，即 [ 0, position() )
 		 * @returns 观测包含已流经序列的流
 		 */
-		split_stream(
+		split_taken(
 		): BinaryStreamView;
 
 	}
@@ -609,7 +609,7 @@ declare namespace Twinning.Kernel {
 		 * @param list 观测对象
 		 * @returns 对象
 		 */
-		static watch(
+		static build(
 			list: StringView,
 		): StringStreamView;
 
@@ -653,7 +653,7 @@ declare namespace Twinning.Kernel {
 		 * 获取包含已流经序列的流，即 [ 0, position() )
 		 * @returns 观测包含已流经序列的流
 		 */
-		split_stream(
+		split_taken(
 		): StringStreamView;
 
 	}
@@ -1002,11 +1002,18 @@ declare namespace Twinning.Kernel {
 			 * @param size 图像尺寸
 			 * @returns 对象
 			 */
-			static allocate(
+			static build(
 				size: ImageSize,
 			): Image;
 
 			// ----------------
+
+			/**
+			 * 重置图像
+			 * @returns 无
+			 */
+			reset(
+			): Void;
 
 			/**
 			 * 分配新图像
@@ -1015,13 +1022,6 @@ declare namespace Twinning.Kernel {
 			 */
 			allocate(
 				size: ImageSize,
-			): Void;
-
-			/**
-			 * 重置图像
-			 * @returns 无
-			 */
-			reset(
 			): Void;
 
 			// ----------------

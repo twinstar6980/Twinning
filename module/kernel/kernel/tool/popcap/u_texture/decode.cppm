@@ -73,8 +73,7 @@ export namespace Twinning::Kernel::Tool::Popcap::UTexture {
 				texture_data_stream = data.split_forward(texture_data_size);
 			}
 			if constexpr (check_version(t_version, {true})) {
-				texture_data_container.allocate_full(texture_data_size);
-				texture_data_stream = like_binary_stream<StreamMode::Constant::input()>(data, texture_data_container);
+				texture_data_stream = like_binary_stream<StreamMode::Constant::input()>(data, use_binary_buffer(texture_data_container, texture_data_size));
 			}
 			if constexpr (check_version(t_version, {true})) {
 				auto raw_texture_data_stream = unsafe_cast<OutputBinaryStreamView>(texture_data_stream.split_all());

@@ -38,7 +38,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamGroup {
 			} information_data = {};
 			{
 				auto information_structure = Structure::Information<t_version>{};
-				information_structure.resource_information.allocate_full(definition.resource.size());
+				information_structure.resource_information.resize(definition.resource.size());
 				for (auto & resource_index : SizeRange{definition.resource.size()}) {
 					auto & resource_definition = definition.resource[resource_index];
 					auto & resource_information_structure = information_structure.resource_information.at(resource_index);
@@ -73,7 +73,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamGroup {
 			}
 			information_structure.header.information_section_size = cast_box<IntegerU32>(data.position());
 			information_structure.header.resource_data_section_compression = packet_compression_to_data(definition.compression);
-			information_structure.resource_information.allocate_full(definition.resource.size());
+			information_structure.resource_information.resize(definition.resource.size());
 			auto resource_data_section_container = Binary{};
 			for (auto & current_resource_type : make_static_array<ResourceType>(ResourceType::Constant::general(), ResourceType::Constant::texture())) {
 				auto resource_data_section_stream = OutputBinaryStreamView{};

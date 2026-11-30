@@ -649,7 +649,7 @@ export namespace Twinning::Kernel::Storage {
 				return;
 			}(target, 0_sz);
 		auto result = List<Path>{};
-		result.allocate(result_count);
+		result.reserve(result_count);
 		[&](
 				this auto && self,
 				Path const & current_target,

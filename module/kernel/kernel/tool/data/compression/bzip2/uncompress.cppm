@@ -25,11 +25,11 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Bzip2 {
 			auto z_state = int{};
 			auto z_stream = Dependency::bzip2::$bz_stream{
 				.next_in = unmake_pointer_unsafe<char>(as_variable_pointer(ripe.current())),
-				.avail_in = unmake_box<unsigned int>(ripe.reserve()),
+				.avail_in = unmake_box<unsigned int>(ripe.rest()),
 				.total_in_lo32 = 0,
 				.total_in_hi32 = 0,
 				.next_out = unmake_pointer_unsafe<char>(raw.current()),
-				.avail_out = unmake_box<unsigned int>(raw.reserve()),
+				.avail_out = unmake_box<unsigned int>(raw.rest()),
 				.total_out_lo32 = 0,
 				.total_out_hi32 = 0,
 				.state = nullptr,

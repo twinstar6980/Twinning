@@ -55,7 +55,7 @@ namespace Twinning.Script.Support.Atlas.Pack {
 			size: [BigInt(atlas_box.width), BigInt(atlas_box.height)],
 			sprite: [],
 		};
-		let atlas = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(definition.size));
+		let atlas = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(definition.size));
 		let atlas_view = atlas.view();
 		for (let sprite_file in sprite_rect) {
 			let rect = sprite_rect[sprite_file];
@@ -81,7 +81,7 @@ namespace Twinning.Script.Support.Atlas.Pack {
 		sprite_directory: StoragePath,
 	): void {
 		let definition = JsonHelper.decode_file(definition_file) as AtlasDefinition;
-		let atlas = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(definition.size));
+		let atlas = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(definition.size));
 		let atlas_view = atlas.view();
 		pack_fsh(definition, atlas_view, sprite_directory);
 		KernelX.Tool.Texture.Conversion.Png.encode_fs(atlas_file, atlas_view);

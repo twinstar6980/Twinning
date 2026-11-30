@@ -189,7 +189,7 @@ export namespace Twinning::Kernel::Storage {
 			auto result = Path{};
 			result.m_type = thiz.m_type;
 			result.m_root = thiz.m_root;
-			result.m_segment.allocate(thiz.m_segment.size() + 1_sz);
+			result.m_segment.reserve(thiz.m_segment.size() + 1_sz);
 			result.m_segment.append_range(thiz.m_segment);
 			result.m_segment.append(as_moveable(other));
 			return result;
@@ -208,7 +208,7 @@ export namespace Twinning::Kernel::Storage {
 			auto result = Path{};
 			result.m_type = thiz.m_type;
 			result.m_root = thiz.m_root;
-			result.m_segment.allocate(thiz.m_segment.size() + other.m_segment.size());
+			result.m_segment.reserve(thiz.m_segment.size() + other.m_segment.size());
 			result.m_segment.append_range(thiz.m_segment);
 			result.m_segment.append_range(Range::make_moveable_range_of(other.m_segment));
 			return result;

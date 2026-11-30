@@ -68,6 +68,7 @@ export namespace Twinning::Kernel::Tool::Data::Serialization::Xml {
 				result.assign(make_string_view(buffer_data, buffer_size - 1_sz));
 			}
 			else {
+				// TODO: steal data is danger
 				result.bind(buffer_data, buffer_size - 1_sz, buffer_capacity);
 				printer_imitator._buffer._mem = printer_imitator._buffer._pool;
 				printer_imitator._buffer._size = 0;

@@ -46,7 +46,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ParticleEffect {
 			Size const &            size,
 			Size const &            actual_size
 		) -> Void {
-			value.allocate_full(actual_size);
+			value.resize(actual_size);
 			for (auto & element : Range::slice_head(value, size)) {
 				element_parser(data, element);
 			}

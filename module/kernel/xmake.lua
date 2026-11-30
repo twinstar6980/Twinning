@@ -1,7 +1,7 @@
 add_moduledirs('../..')
 includes('../../common/xmake/utility.lua')
 
-define_project('kernel', '155')
+define_project('kernel', '156')
 
 includes('dependency/mscharconv')
 includes('dependency/tinyxml2')

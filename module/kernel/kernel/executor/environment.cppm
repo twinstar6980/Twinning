@@ -502,10 +502,11 @@ export namespace Twinning::Kernel::Executor::Environment {
 		define_generic_class<List<Path>>(s_Kernel, "PathList"_s);
 		// Binary
 		define_generic_class<Binary>(s_Kernel, "Binary"_s)
-			.add_constructor_allocate_proxy<Size const &>("allocate"_s)
-			.add_member_function_proxy<&proxy_member_function_with_promotion<Binary, &Binary::allocate_full>>("allocate"_s)
+			.add_constructor_allocate_proxy<Size const &>("build"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<Binary, &Binary::reset>>("reset"_s)
-			.add_member_function_proxy<&proxy_member_function_with_promotion<Binary, &Binary::size>>("size"_s).add_member_function_proxy<
+			.add_member_function_proxy<&proxy_member_function_with_promotion<Binary, &Binary::resize>>("resize"_s)
+			.add_member_function_proxy<&proxy_member_function_with_promotion<Binary, &Binary::size>>("size"_s)
+			.add_member_function_proxy<
 					&normalized_lambda<
 						[](
 						Binary & target
@@ -529,24 +530,24 @@ export namespace Twinning::Kernel::Executor::Environment {
 			.add_member_function_proxy<&proxy_member_function_with_promotion<VariableBinaryView, AsConstantMemberFunction<VariableBinaryView, VariableBinaryView, Size const &, Size const &>{&VariableBinaryView::sub}>>("sub"_s);
 		// BinaryStreamView
 		define_generic_class<AccessBinaryStreamView, GenericClassDefinitionFlag::Constant::generic_mask()>(s_Kernel, "BinaryStreamView"_s)
-			.add_constructor_allocate_proxy<VariableBinaryView const &>("watch"_s)
+			.add_constructor_allocate_proxy<VariableBinaryView const &>("build"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessBinaryStreamView, &AccessBinaryStreamView::size>>("size"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessBinaryStreamView, &AccessBinaryStreamView::position>>("position"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessBinaryStreamView, &AccessBinaryStreamView::set_position>>("set_position"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessBinaryStreamView, &AccessBinaryStreamView::view>>("view"_s)
-			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessBinaryStreamView, &AccessBinaryStreamView::split_stream>>("split_stream"_s);
+			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessBinaryStreamView, &AccessBinaryStreamView::split_taken>>("split_taken"_s);
 		// StringView
 		define_generic_class<VariableStringView, GenericClassDefinitionFlag::Constant::generic_mask()>(s_Kernel, "StringView"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<VariableStringView, &VariableStringView::size>>("size"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<VariableStringView, AsConstantMemberFunction<VariableStringView, VariableStringView, Size const &, Size const &>{&VariableStringView::sub}>>("sub"_s);
 		// StringStreamView
 		define_generic_class<AccessStringStreamView, GenericClassDefinitionFlag::Constant::generic_mask()>(s_Kernel, "StringStreamView"_s)
-			.add_constructor_allocate_proxy<VariableStringView const &>("watch"_s)
+			.add_constructor_allocate_proxy<VariableStringView const &>("build"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessStringStreamView, &AccessStringStreamView::size>>("size"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessStringStreamView, &AccessStringStreamView::position>>("position"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessStringStreamView, &AccessStringStreamView::set_position>>("set_position"_s)
 			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessStringStreamView, &AccessStringStreamView::view>>("view"_s)
-			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessStringStreamView, &AccessStringStreamView::split_stream>>("split_stream"_s);
+			.add_member_function_proxy<&proxy_member_function_with_promotion<AccessStringStreamView, &AccessStringStreamView::split_taken>>("split_taken"_s);
 		// Notation
 		{
 			auto s_Notation = s_Kernel.add_space("Notation"_s);
@@ -576,9 +577,9 @@ export namespace Twinning::Kernel::Executor::Environment {
 				.add_member_function_proxy<&proxy_member_function_with_promotion<Image::VariableImageView, &Image::VariableImageView::draw>>("draw"_s)
 				.add_member_function_proxy<&proxy_member_function_with_promotion<Image::VariableImageView, &Image::VariableImageView::sub>>("sub"_s);
 			define_generic_class<Image::Image, GenericClassDefinitionFlag::Constant::generic_mask()>(s_Image, "Image"_s)
-				.add_constructor_allocate_proxy<Image::ImageSize const &>("allocate"_s)
-				.add_member_function_proxy<&proxy_member_function_with_promotion<Image::Image, &Image::Image::allocate>>("allocate"_s)
+				.add_constructor_allocate_proxy<Image::ImageSize const &>("build"_s)
 				.add_member_function_proxy<&proxy_member_function_with_promotion<Image::Image, &Image::Image::reset>>("reset"_s)
+				.add_member_function_proxy<&proxy_member_function_with_promotion<Image::Image, &Image::Image::allocate>>("allocate"_s)
 				.add_member_function_proxy<&proxy_member_function_with_promotion<Image::Image, &Image::Image::size>>("size"_s)
 				.add_member_function_proxy<
 					&normalized_lambda<

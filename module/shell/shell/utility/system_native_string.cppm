@@ -54,7 +54,6 @@ export namespace Twinning::Shell::SystemNativeString {
 				)
 			);
 			assert_test(size != 0zu);
-			wide.reserve(size + 1zu);
 			wide.resize(size);
 			size = static_cast<std::size_t>(
 				Dependency::system::win32::$MultiByteToWideChar(
@@ -91,7 +90,6 @@ export namespace Twinning::Shell::SystemNativeString {
 				)
 			);
 			assert_test(size != 0zu);
-			generic.reserve(size + 1zu);
 			generic.resize(size);
 			size = static_cast<std::size_t>(
 				Dependency::system::win32::$WideCharToMultiByte(
@@ -137,7 +135,6 @@ export namespace Twinning::Shell::SystemNativeString {
 				)
 			);
 			assert_test(size != 0zu);
-			narrow.reserve(size + 1zu);
 			narrow.resize(size);
 			size = static_cast<std::size_t>(
 				Dependency::system::win32::$WideCharToMultiByte(
@@ -174,7 +171,6 @@ export namespace Twinning::Shell::SystemNativeString {
 				)
 			);
 			assert_test(size != 0zu);
-			wide.reserve(size + 1zu);
 			wide.resize(size);
 			size = static_cast<std::size_t>(
 				Dependency::system::win32::$MultiByteToWideChar(

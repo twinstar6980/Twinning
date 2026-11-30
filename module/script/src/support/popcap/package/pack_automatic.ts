@@ -27,8 +27,8 @@ namespace Twinning.Script.Support.Popcap.Package.PackAutomatic {
 		Console.information(los('support.popcap.package.pack_automatic:start'), [
 			los('support.popcap.package.pack_automatic:total', resource_list.length),
 		]);
-		let data = Kernel.Binary.allocate(Kernel.Size.value(BigInt(data_size_bound)));
-		let stream = Kernel.BinaryStreamView.watch(data.view());
+		let data = Kernel.Binary.build(Kernel.Size.value(BigInt(data_size_bound)));
+		let stream = Kernel.BinaryStreamView.build(data.view());
 		let definition = Kernel.Tool.Popcap.Package.Definition.Package.json(Kernel.Notation.Json.Value.value(definition_js), version_c);
 		Kernel.Tool.Popcap.Package.Pack.process(stream, definition, Kernel.Path.value(resource_directory.emit()), version_c);
 		Console.success(los('support.popcap.package.pack_automatic:finish'), [

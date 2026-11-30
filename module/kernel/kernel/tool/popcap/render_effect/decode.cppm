@@ -155,7 +155,7 @@ export namespace Twinning::Kernel::Tool::Popcap::RenderEffect {
 			exchange_size_fixed<IntegerU32>(section_information_data, block_size);
 			assert_test(block_size == block_size_constant);
 			section_data.set_position(offset);
-			section_value.allocate_full(block_count);
+			section_value.resize(block_count);
 			for (auto & value : section_value) {
 				exchange_block(section_data, value, as_forward<TExtraArgument>(extra_argument) ...);
 			}
@@ -177,8 +177,8 @@ export namespace Twinning::Kernel::Tool::Popcap::RenderEffect {
 			auto string_chunk_offset = Size{};
 			exchange_size_fixed<IntegerU32>(data, string_chunk_offset);
 			data.set_position(string_chunk_offset);
-			auto section_list_data = data.split_stream();
-			auto string_chunk_data = data.split_reserve();
+			auto section_list_data = data.split_taken();
+			auto string_chunk_data = data.split_rest();
 			auto string_chunk_size = Size{};
 			if constexpr (check_version(t_version, {}, {1})) {
 				exchange_section(section_information_data, section_list_data, value.block_1, 1_ix, binary_static_size_of<List<IntegerU32>>(6_sz));

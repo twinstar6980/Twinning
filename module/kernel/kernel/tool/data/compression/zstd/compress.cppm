@@ -23,10 +23,10 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Zstd {
 			Integer const &          level
 		) -> Void {
 			assert_test(Math::between(level, make_box<Integer>(Dependency::zstd::$ZSTD_minCLevel()), make_box<Integer>(Dependency::zstd::$ZSTD_maxCLevel())));
-			auto z_raw_size = unmake_box<std::size_t>(raw.reserve());
+			auto z_raw_size = unmake_box<std::size_t>(raw.rest());
 			auto z_ripe_size = Dependency::zstd::$ZSTD_compress(
 				unmake_pointer_unsafe<char>(ripe.current()),
-				unmake_box<std::size_t>(ripe.reserve()),
+				unmake_box<std::size_t>(ripe.rest()),
 				unmake_pointer_unsafe<char>(raw.current()),
 				z_raw_size,
 				unmake_box<int>(level)

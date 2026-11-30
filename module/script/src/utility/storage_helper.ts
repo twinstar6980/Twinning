@@ -132,7 +132,7 @@ namespace Twinning.Script.StorageHelper {
 		target: StoragePath,
 	): Kernel.Binary {
 		let size = size_file(target);
-		let data = Kernel.Binary.allocate(Kernel.Size.value(size));
+		let data = Kernel.Binary.build(Kernel.Size.value(size));
 		read_file(target, 0n, data.view());
 		return data;
 	}

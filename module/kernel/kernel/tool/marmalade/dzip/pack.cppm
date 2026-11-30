@@ -44,11 +44,11 @@ export namespace Twinning::Kernel::Tool::Marmalade::Dzip {
 			} information_data = {};
 			{
 				auto information_structure = Structure::Information<t_version>{};
-				information_structure.resource_file.allocate(definition.resource.size());
-				information_structure.resource_directory.allocate(definition.resource.size() + 1_sz);
-				information_structure.resource_information.allocate_full(definition.resource.size());
-				information_structure.chunk_information.allocate_full(0_sz);
-				information_structure.archive_resource_information.allocate_full(0_sz);
+				information_structure.resource_file.reserve(definition.resource.size());
+				information_structure.resource_directory.reserve(definition.resource.size() + 1_sz);
+				information_structure.resource_information.resize(definition.resource.size());
+				information_structure.chunk_information.reserve(0_sz);
+				information_structure.archive_resource_information.reserve(0_sz);
 				information_structure.resource_directory.append(""_sv);
 				auto global_chunk_index = 0_sz;
 				for (auto & resource_index : SizeRange{definition.resource.size()}) {
@@ -63,7 +63,7 @@ export namespace Twinning::Kernel::Tool::Marmalade::Dzip {
 					else {
 						information_structure.resource_directory.append(resource_directory_string);
 					}
-					resource_information_structure.chunk_index.allocate_full(cast_box<Size>(resource_definition.chunk.size()));
+					resource_information_structure.chunk_index.resize(cast_box<Size>(resource_definition.chunk.size()));
 					for (auto & chunk_index : SizeRange{resource_definition.chunk.size()}) {
 						information_structure.chunk_information.append();
 						++global_chunk_index;
@@ -97,11 +97,11 @@ export namespace Twinning::Kernel::Tool::Marmalade::Dzip {
 			}
 			auto information_structure = Structure::Information<t_version>{};
 			information_structure.archive_setting.version = cast_box<Structure::VersionNumber>(t_version.number);
-			information_structure.resource_file.allocate(definition.resource.size());
-			information_structure.resource_directory.allocate(definition.resource.size() + 1_sz);
-			information_structure.resource_information.allocate_full(definition.resource.size());
-			information_structure.chunk_information.allocate_full(0_sz);
-			information_structure.archive_resource_information.allocate_full(0_sz);
+			information_structure.resource_file.reserve(definition.resource.size());
+			information_structure.resource_directory.reserve(definition.resource.size() + 1_sz);
+			information_structure.resource_information.resize(definition.resource.size());
+			information_structure.chunk_information.reserve(0_sz);
+			information_structure.archive_resource_information.reserve(0_sz);
 			information_structure.resource_directory.append(""_sv);
 			auto global_chunk_index = 0_sz;
 			auto chunk_data_container = Binary{};
@@ -119,7 +119,7 @@ export namespace Twinning::Kernel::Tool::Marmalade::Dzip {
 					information_structure.resource_directory.append(resource_directory_string);
 					resource_information_structure.directory_index = cast_box<IntegerU16>(information_structure.resource_directory.last_index());
 				}
-				resource_information_structure.chunk_index.allocate_full(cast_box<Size>(resource_definition.chunk.size()));
+				resource_information_structure.chunk_index.resize(cast_box<Size>(resource_definition.chunk.size()));
 				for (auto & chunk_index : SizeRange{resource_definition.chunk.size()}) {
 					resource_information_structure.chunk_index[chunk_index] = cast_box<IntegerU16>(global_chunk_index);
 					auto & chunk_definition = resource_definition.chunk[chunk_index];

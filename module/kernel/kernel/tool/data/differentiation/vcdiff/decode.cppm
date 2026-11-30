@@ -28,13 +28,13 @@ export namespace Twinning::Kernel::Tool::Data::Differentiation::Vcdiff {
 			decoder.SetAllowVcdTarget(true);
 			decoder.SetMaximumTargetFileSize(unmake_box<std::size_t>(maximum_number_of<IntegerS32>()));
 			decoder.SetMaximumTargetWindowSize(unmake_box<std::size_t>(maximum_window_size));
-			decoder.StartDecoding(unmake_pointer_unsafe<char>(before.current()), unmake_box<std::size_t>(before.reserve()));
-			v_state = decoder.DecodeChunk(unmake_pointer_unsafe<char>(patch.current()), unmake_box<std::size_t>(patch.reserve()), &after_container);
+			decoder.StartDecoding(unmake_pointer_unsafe<char>(before.current()), unmake_box<std::size_t>(before.rest()));
+			v_state = decoder.DecodeChunk(unmake_pointer_unsafe<char>(patch.current()), unmake_box<std::size_t>(patch.rest()), &after_container);
 			assert_test(v_state);
 			v_state = decoder.FinishDecoding();
 			assert_test(v_state);
-			before.forward(before.reserve());
-			patch.forward(patch.reserve());
+			before.forward(before.rest());
+			patch.forward(patch.rest());
 			for (auto & element : after_container) {
 				after.write(unsafe_cast<Byte>(element));
 			}

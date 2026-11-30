@@ -100,9 +100,9 @@ export namespace Twinning::Kernel {
 		) const -> BasicString<Element> {
 			auto format_stream = InputBasicStringStreamView<Element>{thiz.m_format};
 			auto segment = List<BasicString<Element>>{};
-			segment.allocate(thiz.m_format.size() / 2_sz);
+			segment.reserve(thiz.m_format.size() / 2_sz);
 			segment.append();
-			segment.last().allocate(thiz.m_format.size());
+			segment.last().reserve(thiz.m_format.size());
 			auto argument_index = 0_sz;
 			while (!format_stream.full()) {
 				auto first_character = format_stream.template read_of<Element>();
@@ -132,14 +132,14 @@ export namespace Twinning::Kernel {
 				);
 				++argument_index;
 				segment.append();
-				segment.last().allocate(thiz.m_format.size());
+				segment.last().reserve(thiz.m_format.size());
 			}
 			auto size = 0_sz;
 			for (auto & element : segment) {
 				size += element.size();
 			}
 			auto result = BasicString<Element>{};
-			result.allocate(size);
+			result.reserve(size);
 			for (auto & element : segment) {
 				result.append_range(element);
 			}

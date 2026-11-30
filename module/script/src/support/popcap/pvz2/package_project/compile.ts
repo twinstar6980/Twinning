@@ -221,7 +221,7 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Compile {
 								BigInt(Math.ceil(Number(sprite_view.size().value[0]) * scale_rate)),
 								BigInt(Math.ceil(Number(sprite_view.size().value[1]) * scale_rate)),
 							];
-							let current_sprite = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(current_sprite_size));
+							let current_sprite = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(current_sprite_size));
 							let current_sprite_view = current_sprite.view();
 							Kernel.Tool.Texture.Transformation.Scaling.Encode.process(sprite_view, current_sprite_view);
 							sprite_list[sprite_name] = [current_sprite, current_sprite_view];
@@ -230,7 +230,7 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Compile {
 					let sprite_item_map = ConvertHelper.record_transform(sprite_list, (key, value) => ([key, {width: Number(value[1].size().value[0]), height: Number(value[1].size().value[1])}]));
 					let [atlas_box, sprite_rect_list] = Support.Atlas.PackAutomatic.pack_automatic_best(sprite_item_map, Support.Atlas.PackAutomatic.expander_power_of_two_generator(false));
 					let atlas_size = Popcap.Texture.Encoding.compute_padded_image_size([BigInt(atlas_box.width), BigInt(atlas_box.height)], conversion_setting.format);
-					let atlas = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(atlas_size));
+					let atlas = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(atlas_size));
 					let atlas_view = atlas.view();
 					for (let sprite_resource_property of resource_property.sprite) {
 						let sprite_rect = sprite_rect_list[sprite_resource_property.source];
@@ -256,11 +256,11 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Compile {
 					}
 					let resource_data_size = Support.Popcap.Texture.Encoding.compute_data_size(atlas_size, conversion_setting.format, texture_encode_option);
 					if (buffer.size().value < resource_data_size) {
-						buffer.allocate(Kernel.Size.value(resource_data_size));
+						buffer.resize(Kernel.Size.value(resource_data_size));
 					}
-					let resource_data = Kernel.BinaryStreamView.watch(buffer.view());
+					let resource_data = Kernel.BinaryStreamView.build(buffer.view());
 					Support.Popcap.Texture.Encoding.encode(resource_data, atlas_view, conversion_setting.format, texture_encode_option);
-					StorageHelper.write_file_data(package_resource_file, resource_data.split_stream().view());
+					StorageHelper.write_file_data(package_resource_file, resource_data.split_taken().view());
 					resource_state.push({
 						category: resource_category,
 						definition: {
@@ -431,7 +431,7 @@ namespace Twinning.Script.Support.Popcap.Pvz2.PackageProject.Compile {
 		buffer_size: bigint,
 	): void {
 		check_version_file(project_directory);
-		let buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size));
+		let buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size));
 		let project_setting = JsonHelper.decode_file(make_scope_setting_path(project_directory)) as ProjectSetting;
 		if (target_scope === null) {
 			target_scope = [[]];

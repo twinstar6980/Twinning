@@ -21,9 +21,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lz4 {
 			OutputBinaryStreamView & ripe,
 			Container const &        container
 		) -> Void {
-			assert_test(raw.reserve() <= make_box<Size>(Dependency::lz4::$LZ4_MAX_INPUT_SIZE));
-			auto z_raw_size = unmake_box<int>(raw.reserve());
-			auto z_ripe_size = unmake_box<int>(ripe.reserve());
+			assert_test(raw.rest() <= make_box<Size>(Dependency::lz4::$LZ4_MAX_INPUT_SIZE));
+			auto z_raw_size = unmake_box<int>(raw.rest());
+			auto z_ripe_size = unmake_box<int>(ripe.rest());
 			auto z_size = Dependency::lz4::$LZ4_compress_default(
 				unmake_pointer_unsafe<char>(raw.current()),
 				unmake_pointer_unsafe<char>(ripe.current()),

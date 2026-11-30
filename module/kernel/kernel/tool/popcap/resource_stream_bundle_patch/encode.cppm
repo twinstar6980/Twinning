@@ -123,7 +123,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundlePatch {
 						auto packet_before_raw = like_binary_stream<StreamMode::Constant::output()>(before, use_binary_buffer(packet_before_raw_container, packet_before_raw_size));
 						uncompress_packet(packet_before_ripe, packet_before_raw);
 						assert_test(packet_before_ripe.full());
-						packet_before = unsafe_cast<InputBinaryStreamView>(packet_before_raw.split_stream());
+						packet_before = unsafe_cast<InputBinaryStreamView>(packet_before_raw.split_taken());
 					}
 					before_end_position = Math::maximum(before_end_position, cast_box<Size>(packet_before_subgroup_information.offset + packet_before_subgroup_information.size));
 				}
@@ -139,7 +139,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundlePatch {
 						auto packet_after_raw = like_binary_stream<StreamMode::Constant::output()>(after, use_binary_buffer(packet_after_raw_container, packet_after_raw_size));
 						uncompress_packet(packet_after_ripe, packet_after_raw);
 						assert_test(packet_after_ripe.full());
-						packet_after = unsafe_cast<InputBinaryStreamView>(packet_after_raw.split_stream());
+						packet_after = unsafe_cast<InputBinaryStreamView>(packet_after_raw.split_taken());
 					}
 					after_end_position = Math::maximum(after_end_position, cast_box<Size>(packet_after_subgroup_information.offset + packet_after_subgroup_information.size));
 				}

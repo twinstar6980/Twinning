@@ -58,7 +58,7 @@ namespace Twinning.Script.Executor.Implementation.Popcap.Animation {
 				],
 				worker: ({definition_file, data_file, version_number, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Popcap.Animation.encode_fs(data_file, definition_file, {number: version_number as any}, store.buffer.view());
 					return;

@@ -52,8 +52,8 @@ namespace Twinning.Script.Support.Popcap.ResourceStreamBundle.UnpackLenient {
 		else {
 			raw = new BinaryStreamView(new DataView(new ArrayBuffer(size)));
 			if (size !== 0) {
-				let ripe_stream = Kernel.BinaryStreamView.watch(Kernel.BinaryView.value(ripe.sub_buffer(0, ripe.size())));
-				let raw_stream = Kernel.BinaryStreamView.watch(Kernel.BinaryView.value(raw.sub_buffer(0, raw.size())));
+				let ripe_stream = Kernel.BinaryStreamView.build(Kernel.BinaryView.value(ripe.sub_buffer(0, ripe.size())));
+				let raw_stream = Kernel.BinaryStreamView.build(Kernel.BinaryView.value(raw.sub_buffer(0, raw.size())));
 				Kernel.Tool.Data.Compression.Deflate.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Deflate.Container.value('zlib'), Kernel.Integer.value(15n));
 			}
 		}

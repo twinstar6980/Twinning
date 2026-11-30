@@ -40,7 +40,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Astc {
 			};
 			if (generation == Generation::Constant::v0()) {
 				auto ripe_data_size = block_count * k_block_bit_count / type_bit_size_of<Byte>();
-				assert_test(ripe_data_size <= data.reserve());
+				assert_test(ripe_data_size <= data.rest());
 				auto raw_data = Binary{image.size().area() * Encoding::Common::get_pixel_byte_count(raw_format)};
 				Encoding::Encode::process(as_left(OutputBinaryStreamView{raw_data.as_view()}), image, raw_format);
 				auto astc_error = Dependency::astc_encoder::astcenc_error{};

@@ -21,8 +21,8 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Snappy {
 			OutputBinaryStreamView & ripe,
 			Container const &        container
 		) -> Void {
-			auto z_raw_size = unmake_box<std::size_t>(raw.reserve());
-			auto z_ripe_size = unmake_box<std::size_t>(ripe.reserve());
+			auto z_raw_size = unmake_box<std::size_t>(raw.rest());
+			auto z_ripe_size = unmake_box<std::size_t>(ripe.rest());
 			auto z_state = Dependency::snappy::$snappy_compress(
 				unmake_pointer_unsafe<char>(raw.current()),
 				z_raw_size,

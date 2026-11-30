@@ -32,7 +32,7 @@ export namespace Twinning::Kernel::Tool::Popcap::Package {
 			data.read_constant(cast_box<Structure::VersionNumber>(t_version.number));
 			auto information_structure = Structure::Information<t_version>{};
 			{
-				information_structure.resource_information.allocate(0_sz);
+				information_structure.resource_information.reserve(0_sz);
 				while (k_true) {
 					auto flag = data.read_of<IntegerU8>();
 					if (flag == Structure::ResourceInformationListStateFlag<t_version>::done) {
@@ -46,7 +46,7 @@ export namespace Twinning::Kernel::Tool::Popcap::Package {
 					assert_fail(R"(flag == /* valid */)");
 				}
 			}
-			definition.resource.allocate_full(information_structure.resource_information.size());
+			definition.resource.resize(information_structure.resource_information.size());
 			auto resource_data_container = Binary{};
 			for (auto & resource_index : SizeRange{information_structure.resource_information.size()}) {
 				auto & resource_information_structure = information_structure.resource_information[resource_index];

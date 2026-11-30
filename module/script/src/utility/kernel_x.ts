@@ -24,7 +24,7 @@ namespace Twinning.Script.KernelX {
 
 	export let g_common_buffer: Kernel.Binary = Kernel.Binary.default();
 
-	export let g_common_buffer_for_string: Kernel.Binary = Kernel.Binary.allocate(Kernel.Size.value(0x2000n));
+	export let g_common_buffer_for_string: Kernel.Binary = Kernel.Binary.build(Kernel.Size.value(0x2000n));
 
 	// #endregion
 
@@ -406,11 +406,11 @@ namespace Twinning.Script.KernelX {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size = Kernel.Size.default();
 						Kernel.Tool.Data.Encoding.Base.Encode.estimate(raw.size(), ripe_size, Kernel.Tool.Data.Encoding.Base.Mode.value(mode));
-						let ripe = Kernel.Binary.allocate(ripe_size);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Encoding.Base.Encode.process(raw_stream, ripe_stream, Kernel.Tool.Data.Encoding.Base.Mode.value(mode));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -420,13 +420,13 @@ namespace Twinning.Script.KernelX {
 						mode: Mode,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						let raw_size = Kernel.Size.default();
 						Kernel.Tool.Data.Encoding.Base.Decode.estimate(raw_size, ripe_stream.size(), Kernel.Tool.Data.Encoding.Base.Mode.value(mode));
-						let raw = Kernel.Binary.allocate(raw_size);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+						let raw = Kernel.Binary.build(raw_size);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						Kernel.Tool.Data.Encoding.Base.Decode.process(raw_stream, ripe_stream, Kernel.Tool.Data.Encoding.Base.Mode.value(mode));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -444,13 +444,13 @@ namespace Twinning.Script.KernelX {
 						key: Array<bigint>,
 					): void {
 						let raw = StorageHelper.read_file_data(raw_file);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe = Kernel.Binary.allocate(raw.size());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let key_c = Kernel.Binary.allocate(Kernel.Size.value(BigInt(key.length)));
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe = Kernel.Binary.build(raw.size());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let key_c = Kernel.Binary.build(Kernel.Size.value(BigInt(key.length)));
 						new Uint8Array(key_c.view().value).set(key.map(Number));
 						Kernel.Tool.Data.Encryption.Exor.Encrypt.process(raw_stream, ripe_stream, key_c.view());
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -481,11 +481,11 @@ namespace Twinning.Script.KernelX {
 						initialization_vector: Kernel.BinaryView,
 					): void {
 						let raw = StorageHelper.read_file_data(raw_file);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe = Kernel.Binary.allocate(raw.size());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe = Kernel.Binary.build(raw.size());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Encryption.Rijndael.Encrypt.process(raw_stream, ripe_stream, Kernel.Tool.Data.Encryption.Rijndael.Mode.value(mode), Kernel.Integer.value(block_size), key, initialization_vector);
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -498,11 +498,11 @@ namespace Twinning.Script.KernelX {
 						initialization_vector: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw = Kernel.Binary.allocate(ripe.size());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw = Kernel.Binary.build(ripe.size());
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						Kernel.Tool.Data.Encryption.Rijndael.Decrypt.process(raw_stream, ripe_stream, Kernel.Tool.Data.Encryption.Rijndael.Mode.value(mode), Kernel.Integer.value(block_size), key, initialization_vector);
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -556,13 +556,13 @@ namespace Twinning.Script.KernelX {
 						strategy_mode: StrategyMode,
 					): void {
 						let raw = StorageHelper.read_file_data(raw_file);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						let ripe_size_bound = Kernel.Size.default();
 						Kernel.Tool.Data.Compression.Deflate.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Deflate.Container.value(container), Kernel.Integer.value(window_exponent), Kernel.Integer.value(memory_level));
-						let ripe = Kernel.Binary.allocate(ripe_size_bound);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Deflate.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Deflate.Container.value(container), Kernel.Integer.value(level), Kernel.Integer.value(window_exponent), Kernel.Integer.value(memory_level), Kernel.Tool.Data.Compression.Deflate.StrategyMode.value(strategy_mode));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -574,10 +574,10 @@ namespace Twinning.Script.KernelX {
 						raw_buffer: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw_buffer);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
 						Kernel.Tool.Data.Compression.Deflate.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Deflate.Container.value(container), Kernel.Integer.value(window_exponent));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -606,13 +606,13 @@ namespace Twinning.Script.KernelX {
 						block_size: BlockSize,
 					): void {
 						let raw = StorageHelper.read_file_data(raw_file);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						let ripe_size_bound = Kernel.Size.default();
 						Kernel.Tool.Data.Compression.Bzip2.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Bzip2.Container.value(container));
-						let ripe = Kernel.Binary.allocate(ripe_size_bound);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Bzip2.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Bzip2.Container.value(container), Kernel.Integer.value(block_size), Kernel.Integer.value(0n));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -623,10 +623,10 @@ namespace Twinning.Script.KernelX {
 						raw_buffer: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw_buffer);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
 						Kernel.Tool.Data.Compression.Bzip2.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Bzip2.Container.value(container), Kernel.Boolean.value(false));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -657,11 +657,11 @@ namespace Twinning.Script.KernelX {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
 						Kernel.Tool.Data.Compression.Lzma1.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Lzma1.Container.value(container));
-						let ripe = Kernel.Binary.allocate(ripe_size_bound);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Lzma1.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzma1.Container.value(container), Kernel.Integer.value(level));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -672,10 +672,10 @@ namespace Twinning.Script.KernelX {
 						raw_buffer: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw_buffer);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
 						Kernel.Tool.Data.Compression.Lzma1.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzma1.Container.value(container));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -706,11 +706,11 @@ namespace Twinning.Script.KernelX {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
 						Kernel.Tool.Data.Compression.Lzma2.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Lzma2.Container.value(container));
-						let ripe = Kernel.Binary.allocate(ripe_size_bound);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Lzma2.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzma2.Container.value(container), Kernel.Integer.value(level));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -721,10 +721,10 @@ namespace Twinning.Script.KernelX {
 						raw_buffer: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw_buffer);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
 						Kernel.Tool.Data.Compression.Lzma2.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzma2.Container.value(container));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -748,11 +748,11 @@ namespace Twinning.Script.KernelX {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
 						Kernel.Tool.Data.Compression.Lz4.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Lz4.Container.value(container));
-						let ripe = Kernel.Binary.allocate(ripe_size_bound);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Lz4.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lz4.Container.value(container));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -763,10 +763,10 @@ namespace Twinning.Script.KernelX {
 						raw_buffer: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw_buffer);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
 						Kernel.Tool.Data.Compression.Lz4.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lz4.Container.value(container));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -790,11 +790,11 @@ namespace Twinning.Script.KernelX {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
 						Kernel.Tool.Data.Compression.Lzo.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Lzo.Container.value(container));
-						let ripe = Kernel.Binary.allocate(ripe_size_bound);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Lzo.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzo.Container.value(container));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -805,10 +805,10 @@ namespace Twinning.Script.KernelX {
 						raw_buffer: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw_buffer);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
 						Kernel.Tool.Data.Compression.Lzo.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzo.Container.value(container));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -832,11 +832,11 @@ namespace Twinning.Script.KernelX {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
 						Kernel.Tool.Data.Compression.Brotli.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Brotli.Container.value(container));
-						let ripe = Kernel.Binary.allocate(ripe_size_bound);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Brotli.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Brotli.Container.value(container));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -847,10 +847,10 @@ namespace Twinning.Script.KernelX {
 						raw_buffer: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw_buffer);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
 						Kernel.Tool.Data.Compression.Brotli.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Brotli.Container.value(container));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -874,11 +874,11 @@ namespace Twinning.Script.KernelX {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
 						Kernel.Tool.Data.Compression.Snappy.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Snappy.Container.value(container));
-						let ripe = Kernel.Binary.allocate(ripe_size_bound);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Snappy.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Snappy.Container.value(container));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -889,10 +889,10 @@ namespace Twinning.Script.KernelX {
 						raw_buffer: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw_buffer);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
 						Kernel.Tool.Data.Compression.Snappy.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Snappy.Container.value(container));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -916,11 +916,11 @@ namespace Twinning.Script.KernelX {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
 						Kernel.Tool.Data.Compression.Zstd.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Zstd.Container.value(container));
-						let ripe = Kernel.Binary.allocate(ripe_size_bound);
-						let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Zstd.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Zstd.Container.value(container));
-						StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
 
@@ -931,10 +931,10 @@ namespace Twinning.Script.KernelX {
 						raw_buffer: Kernel.BinaryView,
 					): void {
 						let ripe = StorageHelper.read_file_data(ripe_file);
-						let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
-						let raw_stream = Kernel.BinaryStreamView.watch(raw_buffer);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
 						Kernel.Tool.Data.Compression.Zstd.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Zstd.Container.value(container));
-						StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
 
@@ -954,13 +954,13 @@ namespace Twinning.Script.KernelX {
 						patch_size_bound: bigint,
 					): void {
 						let before = StorageHelper.read_file_data(before_file);
-						let before_stream = Kernel.BinaryStreamView.watch(before.view());
+						let before_stream = Kernel.BinaryStreamView.build(before.view());
 						let after = StorageHelper.read_file_data(after_file);
-						let after_stream = Kernel.BinaryStreamView.watch(after.view());
-						let patch = Kernel.Binary.allocate(Kernel.Size.value(patch_size_bound));
-						let patch_stream = Kernel.BinaryStreamView.watch(patch.view());
+						let after_stream = Kernel.BinaryStreamView.build(after.view());
+						let patch = Kernel.Binary.build(Kernel.Size.value(patch_size_bound));
+						let patch_stream = Kernel.BinaryStreamView.build(patch.view());
 						Kernel.Tool.Data.Differentiation.Vcdiff.Encode.process(before_stream, after_stream, patch_stream, Kernel.Boolean.value(interleaved));
-						StorageHelper.write_file_data(patch_file, patch_stream.split_stream().view());
+						StorageHelper.write_file_data(patch_file, patch_stream.split_taken().view());
 						return;
 					}
 
@@ -972,13 +972,13 @@ namespace Twinning.Script.KernelX {
 						after_size_bound: bigint,
 					): void {
 						let before = StorageHelper.read_file_data(before_file);
-						let before_stream = Kernel.BinaryStreamView.watch(before.view());
-						let after = Kernel.Binary.allocate(Kernel.Size.value(after_size_bound));
-						let after_stream = Kernel.BinaryStreamView.watch(after.view());
+						let before_stream = Kernel.BinaryStreamView.build(before.view());
+						let after = Kernel.Binary.build(Kernel.Size.value(after_size_bound));
+						let after_stream = Kernel.BinaryStreamView.build(after.view());
 						let patch = StorageHelper.read_file_data(patch_file);
-						let patch_stream = Kernel.BinaryStreamView.watch(patch.view());
+						let patch_stream = Kernel.BinaryStreamView.build(patch.view());
 						Kernel.Tool.Data.Differentiation.Vcdiff.Decode.process(before_stream, after_stream, patch_stream, Kernel.Integer.value(maximum_window_size));
-						StorageHelper.write_file_data(after_file, after_stream.split_stream().view());
+						StorageHelper.write_file_data(after_file, after_stream.split_taken().view());
 						return;
 					}
 
@@ -1013,17 +1013,17 @@ namespace Twinning.Script.KernelX {
 						disable_object_line_breaking: boolean = g_format.disable_object_line_breaking,
 						data_buffer: Kernel.StringView = Kernel.Miscellaneous.cast_BinaryView_to_StringView(g_common_buffer.view()),
 					): ArrayBuffer {
-						let data_stream = Kernel.StringStreamView.watch(data_buffer);
+						let data_stream = Kernel.StringStreamView.build(data_buffer);
 						Kernel.Tool.Data.Serialization.Json.Encode.process(data_stream, value, Kernel.Boolean.value(disable_array_trailing_comma), Kernel.Boolean.value(disable_array_line_breaking), Kernel.Boolean.value(disable_object_trailing_comma), Kernel.Boolean.value(disable_object_line_breaking));
-						return Kernel.Miscellaneous.cast_StringView_to_BinaryView(data_stream.split_stream().view()).value;
+						return Kernel.Miscellaneous.cast_StringView_to_BinaryView(data_stream.split_taken().view()).value;
 					}
 
 					export function decode<TConstraint extends Kernel.Notation.Json.JS_Value>(
 						data: ArrayBuffer,
 					): Kernel.Notation.Json.Value<TConstraint> {
-						let data_stream = Kernel.StringStreamView.watch(Kernel.Miscellaneous.cast_BinaryView_to_StringView(Kernel.BinaryView.value(data)));
+						let data_stream = Kernel.StringStreamView.build(Kernel.Miscellaneous.cast_BinaryView_to_StringView(Kernel.BinaryView.value(data)));
 						let value = Kernel.Notation.Json.Value.default<TConstraint>();
-						let buffer_stream = Kernel.StringStreamView.watch(Kernel.Miscellaneous.cast_BinaryView_to_StringView(g_common_buffer_for_string.view()));
+						let buffer_stream = Kernel.StringStreamView.build(Kernel.Miscellaneous.cast_BinaryView_to_StringView(g_common_buffer_for_string.view()));
 						Kernel.Tool.Data.Serialization.Json.Decode.process(data_stream, value, buffer_stream);
 						return value;
 					}
@@ -1132,7 +1132,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let raw = Conversion.Png.decode_fs_of(raw_file);
 						let raw_view = raw.view();
-						let ripe = Kernel.Image.Image.allocate(raw_view.size());
+						let ripe = Kernel.Image.Image.build(raw_view.size());
 						let ripe_view = ripe.view();
 						encode(raw_view, ripe_view, fill_red, fill_green, fill_blue, fill_alpha);
 						Conversion.Png.encode_fs(ripe_file, ripe_view);
@@ -1162,7 +1162,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let raw = Conversion.Png.decode_fs_of(raw_file);
 						let raw_view = raw.view();
-						let ripe = Kernel.Image.Image.allocate(raw_view.size());
+						let ripe = Kernel.Image.Image.build(raw_view.size());
 						let ripe_view = ripe.view();
 						encode(raw_view, ripe_view, flip_horizontal, flip_vertical);
 						Conversion.Png.encode_fs(ripe_file, ripe_view);
@@ -1192,7 +1192,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let raw = Conversion.Png.decode_fs_of(raw_file);
 						let raw_view = raw.view();
-						let ripe = Kernel.Image.Image.allocate(!rotate_90 ? raw_view.size() : Kernel.Image.ImageSize.value([raw_view.size().value[1], raw_view.size().value[0]]));
+						let ripe = Kernel.Image.Image.build(!rotate_90 ? raw_view.size() : Kernel.Image.ImageSize.value([raw_view.size().value[1], raw_view.size().value[0]]));
 						let ripe_view = ripe.view();
 						encode(raw_view, ripe_view, rotate_90, rotate_180);
 						Conversion.Png.encode_fs(ripe_file, ripe_view);
@@ -1219,7 +1219,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let raw = Conversion.Png.decode_fs_of(raw_file);
 						let raw_view = raw.view();
-						let ripe = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(target_size));
+						let ripe = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(target_size));
 						let ripe_view = ripe.view();
 						encode(raw_view, ripe_view);
 						Conversion.Png.encode_fs(ripe_file, ripe_view);
@@ -1234,7 +1234,7 @@ namespace Twinning.Script.KernelX {
 						let raw = Conversion.Png.decode_fs_of(raw_file);
 						let raw_view = raw.view();
 						let target_size = Kernel.Image.ImageSize.value([BigInt(Math.max(1, Math.round(Number(raw.size().value[0]) * target_rate))), BigInt(Math.max(1, Math.round(Number(raw.size().value[1]) * target_rate)))]);
-						let ripe = Kernel.Image.Image.allocate(target_size);
+						let ripe = Kernel.Image.Image.build(target_size);
 						let ripe_view = ripe.view();
 						encode(raw_view, ripe_view);
 						Conversion.Png.encode_fs(ripe_file, ripe_view);
@@ -1270,7 +1270,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let raw = Conversion.Png.decode_fs_of(raw_file, [false, 'block', tile_size]);
 						let raw_view = raw.view();
-						let ripe = Kernel.Image.Image.allocate(raw.size());
+						let ripe = Kernel.Image.Image.build(raw.size());
 						let ripe_view = ripe.view();
 						encode(raw_view, ripe_view, tile_size);
 						Conversion.Png.encode_fs(ripe_file, ripe_view);
@@ -1284,7 +1284,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let ripe = Conversion.Png.decode_fs_of(ripe_file, [true, 'block', tile_size]);
 						let ripe_view = ripe.view();
-						let raw = Kernel.Image.Image.allocate(ripe.size());
+						let raw = Kernel.Image.Image.build(ripe.size());
 						let raw_view = raw.view();
 						decode(raw_view, ripe_view, tile_size);
 						Conversion.Png.encode_fs(raw_file, raw_view);
@@ -1317,7 +1317,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let raw = Conversion.Png.decode_fs_of(raw_file, [false, 'power_of_two', true]);
 						let raw_view = raw.view();
-						let ripe = Kernel.Image.Image.allocate(raw.size());
+						let ripe = Kernel.Image.Image.build(raw.size());
 						let ripe_view = ripe.view();
 						encode(raw_view, ripe_view);
 						Conversion.Png.encode_fs(ripe_file, ripe_view);
@@ -1330,7 +1330,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let ripe = Conversion.Png.decode_fs_of(ripe_file, [true, 'power_of_two', true]);
 						let ripe_view = ripe.view();
-						let raw = Kernel.Image.Image.allocate(ripe.size());
+						let raw = Kernel.Image.Image.build(ripe.size());
 						let raw_view = raw.view();
 						decode(raw_view, ripe_view);
 						Conversion.Png.encode_fs(raw_file, raw_view);
@@ -1363,7 +1363,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let raw = Conversion.Png.decode_fs_of(raw_file);
 						let raw_view = raw.view();
-						let ripe = Kernel.Image.Image.allocate(raw.size());
+						let ripe = Kernel.Image.Image.build(raw.size());
 						let ripe_view = ripe.view();
 						encode(raw_view, ripe_view);
 						Conversion.Png.encode_fs(ripe_file, ripe_view);
@@ -1376,7 +1376,7 @@ namespace Twinning.Script.KernelX {
 					): void {
 						let ripe = Conversion.Png.decode_fs_of(ripe_file);
 						let ripe_view = ripe.view();
-						let raw = Kernel.Image.Image.allocate(ripe.size());
+						let raw = Kernel.Image.Image.build(ripe.size());
 						let raw_view = raw.view();
 						decode(raw_view, ripe_view);
 						Conversion.Png.encode_fs(raw_file, raw_view);
@@ -1507,10 +1507,10 @@ namespace Twinning.Script.KernelX {
 					let image_view = image.view();
 					let image_size = image_view.size().value;
 					let data_size = compute_data_size(image_size, format);
-					let data = Kernel.Binary.allocate(Kernel.Size.value(data_size));
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data = Kernel.Binary.build(Kernel.Size.value(data_size));
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					encode(data_stream, image_view, format);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -1521,8 +1521,8 @@ namespace Twinning.Script.KernelX {
 					format: Format,
 				): void {
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
-					let image = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(image_size));
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
+					let image = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(image_size));
 					let image_view = image.view();
 					decode(data_stream, image_view, format, true);
 					Conversion.Png.encode_fs(image_file, image_view.sub(Kernel.Image.ImagePosition.value([0n, 0n]), Kernel.Image.ImageSize.value(image_size)));
@@ -1789,7 +1789,7 @@ namespace Twinning.Script.KernelX {
 								);
 							}
 							else {
-								let premultiplying_image = Kernel.Image.Image.allocate(image.size());
+								let premultiplying_image = Kernel.Image.Image.build(image.size());
 								let premultiplying_image_view = premultiplying_image.view();
 								Kernel.Tool.Texture.Transformation.Premultiplying.Encode.process(
 									image,
@@ -1906,7 +1906,7 @@ namespace Twinning.Script.KernelX {
 								);
 							}
 							else {
-								let premultiplying_image = Kernel.Image.Image.allocate(image.size());
+								let premultiplying_image = Kernel.Image.Image.build(image.size());
 								let premultiplying_image_view = premultiplying_image.view();
 								Kernel.Tool.Texture.Compression.Dxtc.Uncompress.process(
 									data,
@@ -2007,10 +2007,10 @@ namespace Twinning.Script.KernelX {
 					let image_view = image.view();
 					let image_size = image_view.size().value;
 					let data_size = compute_data_size(image_size, format);
-					let data = Kernel.Binary.allocate(Kernel.Size.value(data_size));
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data = Kernel.Binary.build(Kernel.Size.value(data_size));
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					compress(data_stream, image_view, format);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2021,9 +2021,9 @@ namespace Twinning.Script.KernelX {
 					format: Format,
 				): void {
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let image_size_padded = compute_padded_image_size(image_size, format);
-					let image = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(image_size_padded));
+					let image = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(image_size_padded));
 					let image_view = image.view();
 					uncompress(data_stream, image_view, format, true);
 					Conversion.Png.encode_fs(image_file, image_view.sub(Kernel.Image.ImagePosition.value([0n, 0n]), Kernel.Image.ImageSize.value(image_size)));
@@ -2064,7 +2064,7 @@ namespace Twinning.Script.KernelX {
 						data_file: StoragePath,
 					): Image.ImageSize {
 						let data = StorageHelper.read_file_data(data_file);
-						let data_stream = Kernel.BinaryStreamView.watch(data.view());
+						let data_stream = Kernel.BinaryStreamView.build(data.view());
 						let image_size = size(data_stream);
 						return image_size;
 					}
@@ -2074,9 +2074,9 @@ namespace Twinning.Script.KernelX {
 						image: Kernel.Image.ConstantImageView,
 						data_buffer: Kernel.BinaryView = g_common_buffer.view(),
 					): void {
-						let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+						let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 						encode(data_stream, image);
-						StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+						StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 						return;
 					}
 
@@ -2085,7 +2085,7 @@ namespace Twinning.Script.KernelX {
 						image: Kernel.Image.VariableImageView,
 					): void {
 						let data = StorageHelper.read_file_data(data_file);
-						let data_stream = Kernel.BinaryStreamView.watch(data.view());
+						let data_stream = Kernel.BinaryStreamView.build(data.view());
 						decode(data_stream, image);
 						return;
 					}
@@ -2097,7 +2097,7 @@ namespace Twinning.Script.KernelX {
 						padding_mode: null | [boolean, 'block', Image.ImageSize] | [boolean, 'power_of_two', boolean] | [boolean, 'dynamic', (size: Image.ImageSize) => Image.ImageSize] = null,
 					): Kernel.Image.Image {
 						let data = StorageHelper.read_file_data(data_file);
-						let data_stream = Kernel.BinaryStreamView.watch(data.view());
+						let data_stream = Kernel.BinaryStreamView.build(data.view());
 						let image_size = size(Kernel.BinaryStreamView.copy(data_stream));
 						let image_size_padded = image_size;
 						if (padding_mode !== null) {
@@ -2124,7 +2124,7 @@ namespace Twinning.Script.KernelX {
 								assert_test(image_size[0] === image_size_padded[0] && image_size[1] === image_size_padded[1]);
 							}
 						}
-						let raw = Kernel.Image.Image.allocate(Kernel.Image.ImageSize.value(image_size_padded));
+						let raw = Kernel.Image.Image.build(Kernel.Image.ImageSize.value(image_size_padded));
 						let raw_view = raw.view();
 						let raw_view_actual = raw_view.sub(Kernel.Image.ImagePosition.value([0n, 0n]), Kernel.Image.ImageSize.value(image_size));
 						decode(data_stream, raw_view_actual);
@@ -2156,9 +2156,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Wwise.SoundBank.Version.value(version);
 					let definition = Kernel.Tool.Wwise.SoundBank.Definition.SoundBank.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Wwise.SoundBank.Encode.process(data_stream, definition, Kernel.Path.value(embedded_media_directory.emit()), version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2170,7 +2170,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Wwise.SoundBank.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Wwise.SoundBank.Definition.SoundBank.default();
 					Kernel.Tool.Wwise.SoundBank.Decode.process(data_stream, definition, Kernel.PathOptional.value(embedded_media_directory === null ? null : embedded_media_directory.emit()), version_c);
 					if (definition_file !== null) {
@@ -2202,9 +2202,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Marmalade.Dzip.Version.value(version);
 					let definition = Kernel.Tool.Marmalade.Dzip.Definition.Package.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Marmalade.Dzip.Pack.process(data_stream, definition, Kernel.Path.value(resource_directory.emit()), version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2216,7 +2216,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Marmalade.Dzip.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Marmalade.Dzip.Definition.Package.default();
 					Kernel.Tool.Marmalade.Dzip.Unpack.process(data_stream, definition, Kernel.PathOptional.value(resource_directory === null ? null : resource_directory.emit()), version_c);
 					if (definition_file !== null) {
@@ -2250,13 +2250,13 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Zlib.Version.value(version);
 					let raw = StorageHelper.read_file_data(raw_file);
-					let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+					let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 					let ripe_size_bound = Kernel.Size.default();
 					Kernel.Tool.Popcap.Zlib.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Integer.value(window_exponent), Kernel.Integer.value(memory_level), version_c);
-					let ripe = Kernel.Binary.allocate(ripe_size_bound);
-					let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+					let ripe = Kernel.Binary.build(ripe_size_bound);
+					let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 					Kernel.Tool.Popcap.Zlib.Compress.process(raw_stream, ripe_stream, Kernel.Integer.value(level), Kernel.Integer.value(window_exponent), Kernel.Integer.value(memory_level), Kernel.Tool.Data.Compression.Deflate.StrategyMode.value(strategy_mode), version_c);
-					StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+					StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 					return;
 				}
 
@@ -2268,13 +2268,13 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Zlib.Version.value(version);
 					let ripe = StorageHelper.read_file_data(ripe_file);
-					let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+					let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 					let raw_size = Kernel.Size.default();
 					Kernel.Tool.Popcap.Zlib.Uncompress.estimate(raw_size, Kernel.BinaryStreamView.copy(ripe_stream), version_c);
-					let raw = Kernel.Binary.allocate(raw_size);
-					let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+					let raw = Kernel.Binary.build(raw_size);
+					let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 					Kernel.Tool.Popcap.Zlib.Uncompress.process(raw_stream, ripe_stream, Kernel.Integer.value(window_exponent), version_c);
-					StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+					StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 					return;
 				}
 
@@ -2291,13 +2291,13 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.CryptData.Version.value(version);
 					let raw = StorageHelper.read_file_data(raw_file);
-					let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+					let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 					let ripe_size = Kernel.Size.default();
 					Kernel.Tool.Popcap.CryptData.Encrypt.estimate(raw.size(), ripe_size, Kernel.Size.value(limit), version_c);
-					let ripe = Kernel.Binary.allocate(ripe_size);
-					let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+					let ripe = Kernel.Binary.build(ripe_size);
+					let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 					Kernel.Tool.Popcap.CryptData.Encrypt.process(raw_stream, ripe_stream, Kernel.Size.value(limit), Kernel.String.value(key), version_c);
-					StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+					StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 					return;
 				}
 
@@ -2310,13 +2310,13 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.CryptData.Version.value(version);
 					let ripe = StorageHelper.read_file_data(ripe_file);
-					let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+					let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 					let raw_size = Kernel.Size.default();
 					Kernel.Tool.Popcap.CryptData.Decrypt.estimate(raw_size, Kernel.BinaryStreamView.copy(ripe_stream), Kernel.Size.value(limit), version_c);
-					let raw = Kernel.Binary.allocate(raw_size);
-					let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+					let raw = Kernel.Binary.build(raw_size);
+					let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 					Kernel.Tool.Popcap.CryptData.Decrypt.process(raw_stream, ripe_stream, Kernel.Size.value(limit), Kernel.String.value(key), version_c);
-					StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+					StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 					return;
 				}
 
@@ -2344,9 +2344,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ReflectionObjectNotation.Version.value(version);
 					let definition = Data.Serialization.Json.decode_fs<Kernel.Tool.Popcap.ReflectionObjectNotation.JS_ValidValue>(definition_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.ReflectionObjectNotation.Encode.process(data_stream, definition, Kernel.Boolean.value(enable_string_index), Kernel.Boolean.value(enable_reference), version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2357,7 +2357,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ReflectionObjectNotation.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Notation.Json.Value.default<Kernel.Tool.Popcap.ReflectionObjectNotation.JS_ValidValue>();
 					Kernel.Tool.Popcap.ReflectionObjectNotation.Decode.process(data_stream, definition, version_c);
 					Data.Serialization.Json.encode_fs(definition_file, definition);
@@ -2378,15 +2378,15 @@ namespace Twinning.Script.KernelX {
 					}
 					let version_c = Kernel.Tool.Popcap.ReflectionObjectNotation.Version.value(version);
 					let definition = Data.Serialization.Json.decode_fs<Kernel.Tool.Popcap.ReflectionObjectNotation.JS_ValidValue>(definition_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.ReflectionObjectNotation.Encode.process(data_stream, definition, Kernel.Boolean.value(enable_string_index), Kernel.Boolean.value(enable_reference), version_c);
-					let raw_stream = Kernel.BinaryStreamView.watch(data_stream.split_stream().view());
+					let raw_stream = Kernel.BinaryStreamView.build(data_stream.split_taken().view());
 					let ripe_size = Kernel.Size.default();
 					Kernel.Tool.Miscellaneous.Pvz2cnCryptData.Encrypt.estimate(raw_stream.size(), ripe_size);
-					let ripe = Kernel.Binary.allocate(ripe_size);
-					let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+					let ripe = Kernel.Binary.build(ripe_size);
+					let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 					Kernel.Tool.Miscellaneous.Pvz2cnCryptData.Encrypt.process(raw_stream, ripe_stream, Kernel.String.value(key));
-					StorageHelper.write_file_data(data_file, ripe_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, ripe_stream.split_taken().view());
 					return;
 				}
 
@@ -2401,13 +2401,13 @@ namespace Twinning.Script.KernelX {
 					}
 					let version_c = Kernel.Tool.Popcap.ReflectionObjectNotation.Version.value(version);
 					let ripe = StorageHelper.read_file_data(data_file);
-					let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+					let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 					let raw_size = Kernel.Size.default();
 					Kernel.Tool.Miscellaneous.Pvz2cnCryptData.Decrypt.estimate(raw_size, ripe.size());
-					let raw = Kernel.Binary.allocate(raw_size);
-					let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+					let raw = Kernel.Binary.build(raw_size);
+					let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 					Kernel.Tool.Miscellaneous.Pvz2cnCryptData.Decrypt.process(raw_stream, ripe_stream, Kernel.String.value(key));
-					let data_stream = Kernel.BinaryStreamView.watch(raw_stream.split_stream().view());
+					let data_stream = Kernel.BinaryStreamView.build(raw_stream.split_taken().view());
 					let definition = Kernel.Notation.Json.Value.default<Kernel.Tool.Popcap.ReflectionObjectNotation.JS_ValidValue>();
 					Kernel.Tool.Popcap.ReflectionObjectNotation.Decode.process(data_stream, definition, version_c);
 					Data.Serialization.Json.encode_fs(definition_file, definition);
@@ -2446,10 +2446,10 @@ namespace Twinning.Script.KernelX {
 					let image_view = image.view();
 					let data_size_bound = Kernel.Size.default();
 					Kernel.Tool.Popcap.UTexture.Encode.estimate(data_size_bound, image.size(), Kernel.String.value(format), version_c);
-					let data = Kernel.Binary.allocate(data_size_bound);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data = Kernel.Binary.build(data_size_bound);
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					Kernel.Tool.Popcap.UTexture.Encode.process(data_stream, image_view, Kernel.String.value(format), version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2460,10 +2460,10 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.UTexture.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let image_size = Kernel.Image.ImageSize.default();
 					Kernel.Tool.Popcap.UTexture.Decode.estimate(Kernel.BinaryStreamView.copy(data_stream), image_size, version_c);
-					let image = Kernel.Image.Image.allocate(image_size);
+					let image = Kernel.Image.Image.build(image_size);
 					let image_view = image.view();
 					Kernel.Tool.Popcap.UTexture.Decode.process(data_stream, image_view, version_c);
 					Texture.Conversion.Png.encode_fs(image_file, image_view);
@@ -2509,10 +2509,10 @@ namespace Twinning.Script.KernelX {
 					let image_view = image.view();
 					let data_size_bound = Kernel.Size.default();
 					Kernel.Tool.Popcap.SexyTexture.Encode.estimate(data_size_bound, image.size(), Kernel.String.value(format), Kernel.Boolean.value(compress_texture_data), version_c);
-					let data = Kernel.Binary.allocate(data_size_bound);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data = Kernel.Binary.build(data_size_bound);
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					Kernel.Tool.Popcap.SexyTexture.Encode.process(data_stream, image_view, Kernel.String.value(format), Kernel.Boolean.value(compress_texture_data), version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2523,10 +2523,10 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.SexyTexture.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let image_size = Kernel.Image.ImageSize.default();
 					Kernel.Tool.Popcap.SexyTexture.Decode.estimate(Kernel.BinaryStreamView.copy(data_stream), image_size, version_c);
-					let image = Kernel.Image.Image.allocate(image_size);
+					let image = Kernel.Image.Image.build(image_size);
 					let image_view = image.view();
 					Kernel.Tool.Popcap.SexyTexture.Decode.process(data_stream, image_view, version_c);
 					Texture.Conversion.Png.encode_fs(image_file, image_view);
@@ -2551,9 +2551,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Animation.Version.value(version);
 					let definition = Kernel.Tool.Popcap.Animation.Definition.Animation.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.Animation.Encode.process(data_stream, definition, version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2564,7 +2564,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Animation.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.Animation.Definition.Animation.default();
 					Kernel.Tool.Popcap.Animation.Decode.process(data_stream, definition, version_c);
 					Data.Serialization.Json.encode_fs(definition_file, definition.get_json(version_c));
@@ -2593,9 +2593,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ReAnimation.Version.value(version);
 					let definition = Kernel.Tool.Popcap.ReAnimation.Definition.Animation.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.ReAnimation.Encode.process(data_stream, definition, version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2606,7 +2606,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ReAnimation.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.ReAnimation.Definition.Animation.default();
 					Kernel.Tool.Popcap.ReAnimation.Decode.process(data_stream, definition, version_c);
 					Data.Serialization.Json.encode_fs(definition_file, definition.get_json(version_c));
@@ -2635,9 +2635,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Particle.Version.value(version);
 					let definition = Kernel.Tool.Popcap.Particle.Definition.Particle.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.Particle.Encode.process(data_stream, definition, version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2648,7 +2648,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Particle.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.Particle.Definition.Particle.default();
 					Kernel.Tool.Popcap.Particle.Decode.process(data_stream, definition, version_c);
 					Data.Serialization.Json.encode_fs(definition_file, definition.get_json(version_c));
@@ -2677,9 +2677,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Trail.Version.value(version);
 					let definition = Kernel.Tool.Popcap.Trail.Definition.Trail.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.Trail.Encode.process(data_stream, definition, version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2690,7 +2690,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Trail.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.Trail.Definition.Trail.default();
 					Kernel.Tool.Popcap.Trail.Decode.process(data_stream, definition, version_c);
 					Data.Serialization.Json.encode_fs(definition_file, definition.get_json(version_c));
@@ -2719,9 +2719,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.RenderEffect.Version.value(version);
 					let definition = Kernel.Tool.Popcap.RenderEffect.Definition.Effect.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.RenderEffect.Encode.process(data_stream, definition, version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2732,7 +2732,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.RenderEffect.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.RenderEffect.Definition.Effect.default();
 					Kernel.Tool.Popcap.RenderEffect.Decode.process(data_stream, definition, version_c);
 					Data.Serialization.Json.encode_fs(definition_file, definition.get_json(version_c));
@@ -2757,9 +2757,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ParticleEffect.Version.value(version);
 					let definition = Kernel.Tool.Popcap.ParticleEffect.Definition.Effect.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.ParticleEffect.Encode.process(data_stream, definition, version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2770,7 +2770,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ParticleEffect.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.ParticleEffect.Definition.Effect.default();
 					Kernel.Tool.Popcap.ParticleEffect.Decode.process(data_stream, definition, version_c);
 					Data.Serialization.Json.encode_fs(definition_file, definition.get_json(version_c));
@@ -2789,10 +2789,10 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.CharacterFontWidget2.Version.value(version);
 					let definition = Kernel.Tool.Popcap.CharacterFontWidget2.Definition.FontWidget.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					data_stream.set_position(Kernel.Size.value(16n));
 					Kernel.Tool.Popcap.CharacterFontWidget2.Encode.process(data_stream, definition, version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2803,7 +2803,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.CharacterFontWidget2.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.CharacterFontWidget2.Definition.FontWidget.default();
 					data_stream.set_position(Kernel.Size.value(16n));
 					Kernel.Tool.Popcap.CharacterFontWidget2.Decode.process(data_stream, definition, version_c);
@@ -2834,9 +2834,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Package.Version.value(version);
 					let definition = Kernel.Tool.Popcap.Package.Definition.Package.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.Package.Pack.process(data_stream, definition, Kernel.Path.value(resource_directory.emit()), version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2848,7 +2848,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.Package.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.Package.Definition.Package.default();
 					Kernel.Tool.Popcap.Package.Unpack.process(data_stream, definition, Kernel.PathOptional.value(resource_directory === null ? null : resource_directory.emit()), version_c);
 					if (definition_file !== null) {
@@ -2876,9 +2876,9 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ResourceStreamGroup.Version.value(version);
 					let definition = Kernel.Tool.Popcap.ResourceStreamGroup.Definition.Package.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.ResourceStreamGroup.Pack.process(data_stream, definition, Kernel.Path.value(resource_directory.emit()), version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2890,7 +2890,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ResourceStreamGroup.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.ResourceStreamGroup.Definition.Package.default();
 					Kernel.Tool.Popcap.ResourceStreamGroup.Unpack.process(data_stream, definition, Kernel.PathOptional.value(resource_directory === null ? null : resource_directory.emit()), version_c);
 					if (definition_file !== null) {
@@ -2926,9 +2926,9 @@ namespace Twinning.Script.KernelX {
 					let version_c = Kernel.Tool.Popcap.ResourceStreamBundle.Version.value(version);
 					let definition = Kernel.Tool.Popcap.ResourceStreamBundle.Definition.Package.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
 					let manifest = Kernel.Tool.Popcap.ResourceStreamBundle.Manifest.PackageOptional.json(Data.Serialization.Json.decode_fs(manifest_file), version_c);
-					let data_stream = Kernel.BinaryStreamView.watch(data_buffer);
+					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.ResourceStreamBundle.Pack.process(data_stream, definition, manifest, Kernel.Path.value(resource_directory.emit()), Kernel.PathOptional.value(packet_file === null ? null : packet_file.emit()), Kernel.PathOptional.value(new_packet_file === null ? null : new_packet_file.emit()), version_c);
-					StorageHelper.write_file_data(data_file, data_stream.split_stream().view());
+					StorageHelper.write_file_data(data_file, data_stream.split_taken().view());
 					return;
 				}
 
@@ -2942,7 +2942,7 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ResourceStreamBundle.Version.value(version);
 					let data = StorageHelper.read_file_data(data_file);
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.ResourceStreamBundle.Definition.Package.default();
 					let manifest = Kernel.Tool.Popcap.ResourceStreamBundle.Manifest.PackageOptional.default();
 					Kernel.Tool.Popcap.ResourceStreamBundle.Unpack.process(data_stream, definition, manifest, Kernel.PathOptional.value(resource_directory === null ? null : resource_directory.emit()), Kernel.PathOptional.value(packet_file === null ? null : packet_file.emit()), version_c);
@@ -2975,13 +2975,13 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ResourceStreamBundlePatch.Version.value(version);
 					let before = StorageHelper.read_file_data(before_file);
-					let before_stream = Kernel.BinaryStreamView.watch(before.view());
+					let before_stream = Kernel.BinaryStreamView.build(before.view());
 					let after = StorageHelper.read_file_data(after_file);
-					let after_stream = Kernel.BinaryStreamView.watch(after.view());
-					let patch = Kernel.Binary.allocate(Kernel.Size.value(patch_size_bound));
-					let patch_stream = Kernel.BinaryStreamView.watch(patch.view());
+					let after_stream = Kernel.BinaryStreamView.build(after.view());
+					let patch = Kernel.Binary.build(Kernel.Size.value(patch_size_bound));
+					let patch_stream = Kernel.BinaryStreamView.build(patch.view());
 					Kernel.Tool.Popcap.ResourceStreamBundlePatch.Encode.process(before_stream, after_stream, patch_stream, Kernel.Boolean.value(use_raw_packet), version_c);
-					StorageHelper.write_file_data(patch_file, patch_stream.split_stream().view());
+					StorageHelper.write_file_data(patch_file, patch_stream.split_taken().view());
 					return;
 				}
 
@@ -2995,13 +2995,13 @@ namespace Twinning.Script.KernelX {
 				): void {
 					let version_c = Kernel.Tool.Popcap.ResourceStreamBundlePatch.Version.value(version);
 					let before = StorageHelper.read_file_data(before_file);
-					let before_stream = Kernel.BinaryStreamView.watch(before.view());
-					let after = Kernel.Binary.allocate(Kernel.Size.value(after_size_bound));
-					let after_stream = Kernel.BinaryStreamView.watch(after.view());
+					let before_stream = Kernel.BinaryStreamView.build(before.view());
+					let after = Kernel.Binary.build(Kernel.Size.value(after_size_bound));
+					let after_stream = Kernel.BinaryStreamView.build(after.view());
 					let patch = StorageHelper.read_file_data(patch_file);
-					let patch_stream = Kernel.BinaryStreamView.watch(patch.view());
+					let patch_stream = Kernel.BinaryStreamView.build(patch.view());
 					Kernel.Tool.Popcap.ResourceStreamBundlePatch.Decode.process(before_stream, after_stream, patch_stream, Kernel.Boolean.value(use_raw_packet), version_c);
-					StorageHelper.write_file_data(after_file, after_stream.split_stream().view());
+					StorageHelper.write_file_data(after_file, after_stream.split_taken().view());
 					return;
 				}
 
@@ -3019,13 +3019,13 @@ namespace Twinning.Script.KernelX {
 					key: string,
 				): void {
 					let raw = StorageHelper.read_file_data(raw_file);
-					let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+					let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 					let ripe_size = Kernel.Size.default();
 					Kernel.Tool.Miscellaneous.Pvz2cnCryptData.Encrypt.estimate(raw.size(), ripe_size);
-					let ripe = Kernel.Binary.allocate(ripe_size);
-					let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+					let ripe = Kernel.Binary.build(ripe_size);
+					let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 					Kernel.Tool.Miscellaneous.Pvz2cnCryptData.Encrypt.process(raw_stream, ripe_stream, Kernel.String.value(key));
-					StorageHelper.write_file_data(ripe_file, ripe_stream.split_stream().view());
+					StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 					return;
 				}
 
@@ -3035,13 +3035,13 @@ namespace Twinning.Script.KernelX {
 					key: string,
 				): void {
 					let ripe = StorageHelper.read_file_data(ripe_file);
-					let ripe_stream = Kernel.BinaryStreamView.watch(ripe.view());
+					let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 					let raw_size = Kernel.Size.default();
 					Kernel.Tool.Miscellaneous.Pvz2cnCryptData.Decrypt.estimate(raw_size, ripe.size());
-					let raw = Kernel.Binary.allocate(raw_size);
-					let raw_stream = Kernel.BinaryStreamView.watch(raw.view());
+					let raw = Kernel.Binary.build(raw_size);
+					let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 					Kernel.Tool.Miscellaneous.Pvz2cnCryptData.Decrypt.process(raw_stream, ripe_stream, Kernel.String.value(key));
-					StorageHelper.write_file_data(raw_file, raw_stream.split_stream().view());
+					StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 					return;
 				}
 
@@ -3085,11 +3085,11 @@ namespace Twinning.Script.KernelX {
 					image: Kernel.Image.ConstantImageView,
 				): typeof Kernel.Image.ColorList.Value {
 					let image_size = image.size().value;
-					let data = Kernel.Binary.allocate(Kernel.Size.value(image_size[0] * image_size[1] * 8n / 8n));
-					let data_stream = Kernel.BinaryStreamView.watch(data.view());
+					let data = Kernel.Binary.build(Kernel.Size.value(image_size[0] * image_size[1] * 8n / 8n));
+					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					Texture.Encoding.encode(data_stream, image, {endian: false, channel: [['alpha', 8n]]});
 					let alpha_count: Record<number, number> = {};
-					for (let value of new Uint8Array(data_stream.split_stream().view().value)) {
+					for (let value of new Uint8Array(data_stream.split_taken().view().value)) {
 						let alpha_4 = (value >> 4) & ~(~0 << 4);
 						alpha_count[alpha_4] = CheckHelper.not_undefined_or(alpha_count[alpha_4], 0) + 1;
 					}

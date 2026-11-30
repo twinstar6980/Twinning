@@ -170,14 +170,14 @@ export namespace Twinning::Kernel {
 
 		// ----------------
 
+		constexpr auto rest(
+		) const -> Size {
+			return thiz.size() - thiz.position();
+		}
+
 		constexpr auto full(
 		) const -> Boolean {
 			return thiz.position() >= thiz.size();
-		}
-
-		constexpr auto reserve(
-		) const -> Size {
-			return thiz.size() - thiz.position();
 		}
 
 		#pragma endregion
@@ -204,7 +204,7 @@ export namespace Twinning::Kernel {
 		constexpr auto forward(
 			Size const & size = 1_sz
 		) -> Void {
-			assert_test(size <= thiz.reserve());
+			assert_test(size <= thiz.rest());
 			return thiz.set_position(thiz.position() + size);
 		}
 
@@ -256,20 +256,20 @@ export namespace Twinning::Kernel {
 		constexpr auto split_next(
 			Size const & count
 		) -> StreamView {
-			assert_test(count <= thiz.reserve());
+			assert_test(count <= thiz.rest());
 			return thiz.split_sub(thiz.position(), count);
 		}
 
 		// ----------------
 
-		constexpr auto split_stream(
+		constexpr auto split_taken(
 		) -> StreamView {
 			return thiz.split_sub(0_sz, thiz.position());
 		}
 
-		constexpr auto split_reserve(
+		constexpr auto split_rest(
 		) -> StreamView {
-			return thiz.split_sub(thiz.position(), thiz.size() - thiz.position());
+			return thiz.split_sub(thiz.position(), thiz.rest());
 		}
 
 		// ----------------
@@ -343,7 +343,7 @@ export namespace Twinning::Kernel {
 			Element const & value
 		) -> Void requires
 			(mode == StreamMode::Constant::output() || mode == StreamMode::Constant::access()) {
-			assert_test(size <= thiz.reserve());
+			assert_test(size <= thiz.rest());
 			for (auto & index : SizeRange{size}) {
 				thiz.write_constant(value);
 			}
@@ -355,7 +355,7 @@ export namespace Twinning::Kernel {
 			Element const & value
 		) -> Void requires
 			(mode == StreamMode::Constant::input() || mode == StreamMode::Constant::access()) {
-			assert_test(size <= thiz.reserve());
+			assert_test(size <= thiz.rest());
 			for (auto & index : SizeRange{size}) {
 				thiz.read_constant(value);
 			}

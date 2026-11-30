@@ -33,7 +33,7 @@ export namespace Twinning::Kernel::Tool::Texture::Conversion::Png {
 			Dependency::libpng::$size_t      length
 		) -> Void {
 			auto & stream = *make_pointer_unsafe<InputBinaryStreamView>(Dependency::libpng::$png_get_io_ptr(png_ptr));
-			if (stream.reserve() < make_box<Size>(length)) {
+			if (stream.rest() < make_box<Size>(length)) {
 				Dependency::libpng::$png_error(png_ptr, "Read Error");
 			}
 			Memory::copy(make_pointer(data), stream.current(), make_box<Size>(length));
@@ -47,7 +47,7 @@ export namespace Twinning::Kernel::Tool::Texture::Conversion::Png {
 			Dependency::libpng::$size_t      length
 		) -> Void {
 			auto & stream = *make_pointer_unsafe<OutputBinaryStreamView>(Dependency::libpng::$png_get_io_ptr(png_ptr));
-			if (stream.reserve() < make_box<Size>(length)) {
+			if (stream.rest() < make_box<Size>(length)) {
 				Dependency::libpng::$png_error(png_ptr, "Write Error");
 			}
 			Memory::copy(stream.current(), make_pointer(data), make_box<Size>(length));

@@ -35,7 +35,7 @@ export namespace Twinning::Kernel::Tool::Popcap::Package {
 			} information_data = {};
 			{
 				auto information_structure = Structure::Information<t_version>{};
-				information_structure.resource_information.allocate_full(definition.resource.size());
+				information_structure.resource_information.resize(definition.resource.size());
 				for (auto & resource_index : SizeRange{definition.resource.size()}) {
 					auto & resource_definition = definition.resource[resource_index];
 					auto & resource_information_structure = information_structure.resource_information[resource_index];
@@ -55,7 +55,7 @@ export namespace Twinning::Kernel::Tool::Popcap::Package {
 				);
 			}
 			auto information_structure = Structure::Information<t_version>{};
-			information_structure.resource_information.allocate_full(definition.resource.size());
+			information_structure.resource_information.resize(definition.resource.size());
 			auto resource_data_container = Binary{};
 			for (auto & resource_index : SizeRange{definition.resource.size()}) {
 				auto & resource_definition = definition.resource[resource_index];

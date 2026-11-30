@@ -84,7 +84,7 @@ namespace Twinning.Script.Executor.Implementation.Popcap.ResourceStreamBundle {
 				],
 				worker: ({bundle_directory, data_file, version_number, version_extended_texture_information_for_pvz2cn, layout_mode, input_packet, output_new_packet, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
-						store.buffer = Kernel.Binary.allocate(Kernel.Size.value(buffer_size.value()));
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					let relative_path = Support.Popcap.ResourceStreamBundle.make_layout_path(layout_mode as any);
 					let definition_file = bundle_directory.join('definition.json');
