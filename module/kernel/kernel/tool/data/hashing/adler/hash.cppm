@@ -26,13 +26,13 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Adler {
 			auto _ = make_finalizer(
 				[&] {
 					if (transformer != k_null_pointer) {
-						Memory::free(transformer);
+						Memory::delete_single(transformer);
 					}
 				}
 			);
 			do {
 				if (mode == Mode::Constant::standard() && length == 32_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::Adler32>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::Adler32>());
 					break;
 				}
 				throw UnsupportedException{};
@@ -59,7 +59,7 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Adler {
 			Mode const &               mode,
 			Size const &               length
 		) -> Void {
-			restruct(value);
+			restruct_instance(value);
 			return process_whole(data, value, mode, length);
 		}
 

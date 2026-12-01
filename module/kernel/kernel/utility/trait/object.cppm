@@ -144,7 +144,7 @@ export namespace Twinning::Kernel::Trait {
 	template <typename TIt, typename ... TArgument> requires
 		CategoryConstraint<IsPureInstance<TIt> && IsValid<TArgument ...>>
 		&& (IsConstructible<TIt, TArgument && ...>)
-	inline constexpr auto construct(
+	inline constexpr auto construct_instance(
 		TIt &            it,
 		TArgument && ... argument
 	) -> Void {
@@ -155,7 +155,7 @@ export namespace Twinning::Kernel::Trait {
 	template <typename TIt> requires
 		CategoryConstraint<IsPureInstance<TIt>>
 		&& (IsDestructible<TIt>)
-	inline constexpr auto destruct(
+	inline constexpr auto destruct_instance(
 		TIt & it
 	) -> Void {
 		it.~TIt();
@@ -166,12 +166,12 @@ export namespace Twinning::Kernel::Trait {
 		CategoryConstraint<IsPureInstance<TIt> && IsValid<TArgument ...>>
 		&& (IsConstructible<TIt, TArgument && ...>)
 		&& (IsDestructible<TIt>)
-	inline constexpr auto restruct(
+	inline constexpr auto restruct_instance(
 		TIt &            it,
 		TArgument && ... argument
 	) -> Void {
-		destruct(it);
-		construct(it, as_forward<TArgument>(argument) ...);
+		destruct_instance(it);
+		construct_instance(it, as_forward<TArgument>(argument) ...);
 		return;
 	}
 
@@ -179,12 +179,21 @@ export namespace Twinning::Kernel::Trait {
 
 	template <typename TIt> requires
 		CategoryConstraint<IsPureInstance<TIt>>
-	inline constexpr auto swap(
+	inline constexpr auto swap_instance(
 		TIt & thix,
 		TIt & that
 	) -> Void {
 		std::swap(thix, that);
 		return;
+	}
+
+	template <typename TThis, typename TThat> requires
+		CategoryConstraint<IsValid<TThis> && IsValid<TThat>>
+	inline constexpr auto is_same_reference(
+		TThis && thix,
+		TThat && that
+	) -> ZBoolean {
+		return &thix == &that;
 	}
 
 	#pragma endregion

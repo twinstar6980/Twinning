@@ -138,7 +138,7 @@ export namespace Twinning::Kernel::Script::JavaScript {
 		inline static auto new_instance_allocate(
 			TArgument && ... argument
 		) -> NativeValueHandler {
-			return new_instance(*Memory::allocate<Value>(as_forward<TArgument>(argument) ...));
+			return new_instance(*Memory::new_single<Value>(as_forward<TArgument>(argument) ...));
 		}
 
 		#pragma endregion
@@ -349,7 +349,7 @@ export namespace Twinning::Kernel::Script::JavaScript {
 			Value &   obj
 		) -> Void {
 			auto opaque = make_pointer_unsafe<NativeValueHandler<TClass>>(Dependency::quickjs_ng::$JS_GetOpaque(obj._value(), unmake_box<Dependency::quickjs_ng::$JSClassID>(g_native_class_identifier<TClass>)));
-			Memory::free(opaque);
+			Memory::delete_single(opaque);
 			return;
 		}
 

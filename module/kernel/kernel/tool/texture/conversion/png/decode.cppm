@@ -119,7 +119,7 @@ export namespace Twinning::Kernel::Tool::Texture::Conversion::Png {
 			Image::ImageSize &      image_size
 		) -> Void {
 			M_use_split_stream_of(data);
-			restruct(image_size);
+			restruct_instance(image_size);
 			return estimate_image(data, image_size);
 		}
 

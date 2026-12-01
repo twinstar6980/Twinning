@@ -16,18 +16,18 @@ export namespace Twinning::Kernel {
 
 	#pragma region type
 
-	template <typename TElement, auto t_mode, template <typename, auto> typename TMArrayView = ArrayView, typename TFlag = StreamFlag> requires
+	template <typename TElement, auto t_mode, template <typename, auto> typename TArrayView = ArrayView, typename TFlag = StreamFlag> requires
 		CategoryConstraint<IsPureInstance<TElement> && IsPureInstance<TFlag>>
 		&& (IsSameOf<t_mode, StreamMode>)
 	class StreamView {
 
 	private:
 
-		using AccessStream = StreamView<TElement, StreamMode::Constant::access(), TMArrayView, TFlag>;
+		using AccessStream = StreamView<TElement, StreamMode::Constant::access(), TArrayView, TFlag>;
 
-		using InputStream = StreamView<TElement, StreamMode::Constant::input(), TMArrayView, TFlag>;
+		using InputStream = StreamView<TElement, StreamMode::Constant::input(), TArrayView, TFlag>;
 
-		using OutputStream = StreamView<TElement, StreamMode::Constant::output(), TMArrayView, TFlag>;
+		using OutputStream = StreamView<TElement, StreamMode::Constant::output(), TArrayView, TFlag>;
 
 	public:
 
@@ -35,7 +35,7 @@ export namespace Twinning::Kernel {
 
 		inline static constexpr auto mode = StreamMode{t_mode};
 
-		using ArrayView = TMArrayView<Element, make_box<Boolean>(t_mode == StreamMode::Constant::input())>;
+		using ArrayView = TArrayView<Element, make_box<Boolean>(t_mode == StreamMode::Constant::input())>;
 
 		using Flag = TFlag;
 
@@ -370,17 +370,17 @@ export namespace Twinning::Kernel {
 
 	#pragma region alias
 
-	template <typename TElement, template <typename, auto> typename TMArrayView = ArrayView, typename TFlag = StreamFlag> requires
+	template <typename TElement, template <typename, auto> typename TArrayView = ArrayView, typename TFlag = StreamFlag> requires
 		AutomaticConstraint
-	using AccessStreamView = StreamView<TElement, StreamMode::Constant::access(), TMArrayView, TFlag>;
+	using AccessStreamView = StreamView<TElement, StreamMode::Constant::access(), TArrayView, TFlag>;
 
-	template <typename TElement, template <typename, auto> typename TMArrayView = ArrayView, typename TFlag = StreamFlag> requires
+	template <typename TElement, template <typename, auto> typename TArrayView = ArrayView, typename TFlag = StreamFlag> requires
 		AutomaticConstraint
-	using InputStreamView = StreamView<TElement, StreamMode::Constant::input(), TMArrayView, TFlag>;
+	using InputStreamView = StreamView<TElement, StreamMode::Constant::input(), TArrayView, TFlag>;
 
-	template <typename TElement, template <typename, auto> typename TMArrayView = ArrayView, typename TFlag = StreamFlag> requires
+	template <typename TElement, template <typename, auto> typename TArrayView = ArrayView, typename TFlag = StreamFlag> requires
 		AutomaticConstraint
-	using OutputStreamView = StreamView<TElement, StreamMode::Constant::output(), TMArrayView, TFlag>;
+	using OutputStreamView = StreamView<TElement, StreamMode::Constant::output(), TArrayView, TFlag>;
 
 	#pragma endregion
 

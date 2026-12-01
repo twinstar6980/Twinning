@@ -345,6 +345,8 @@ export namespace Twinning::Kernel {
 			return thiz.m_container.capacity();
 		}
 
+		// ----------------
+
 		auto spare(
 		) const -> Size {
 			return thiz.m_container.spare();
@@ -381,6 +383,8 @@ export namespace Twinning::Kernel {
 		) -> Void {
 			return thiz.m_container.allocate(capacity);
 		}
+
+		// ----------------
 
 		auto reserve(
 			Size const & capacity

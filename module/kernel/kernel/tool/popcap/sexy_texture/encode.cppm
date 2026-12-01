@@ -159,7 +159,7 @@ export namespace Twinning::Kernel::Tool::Popcap::SexyTexture {
 			String const &           format,
 			Boolean const &          compress_texture_data
 		) -> Void {
-			restruct(data_size_bound);
+			restruct_instance(data_size_bound);
 			return estimate_image(data_size_bound, image_size, format, compress_texture_data);
 		}
 

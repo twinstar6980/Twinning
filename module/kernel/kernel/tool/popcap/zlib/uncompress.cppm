@@ -76,7 +76,7 @@ export namespace Twinning::Kernel::Tool::Popcap::Zlib {
 			Size &                  raw_size,
 			InputBinaryStreamView & ripe_
 		) -> Void {
-			restruct(raw_size);
+			restruct_instance(raw_size);
 			M_use_split_stream_of(ripe);
 			return estimate_whole(raw_size, ripe);
 		}

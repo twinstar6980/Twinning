@@ -169,7 +169,7 @@ export namespace Twinning::Kernel::Tool::Marmalade::Dzip {
 			Optional<Path> const &  resource_directory
 		) -> Void {
 			M_use_split_stream_of(data);
-			restruct(definition);
+			restruct_instance(definition);
 			return process_package(data, definition, resource_directory);
 		}
 

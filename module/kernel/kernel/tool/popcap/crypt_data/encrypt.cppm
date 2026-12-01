@@ -76,7 +76,7 @@ export namespace Twinning::Kernel::Tool::Popcap::CryptData {
 			Size &       ripe_size,
 			Size const & limit
 		) -> Void {
-			restruct(ripe_size);
+			restruct_instance(ripe_size);
 			return estimate_whole(raw_size, ripe_size, limit);
 		}
 

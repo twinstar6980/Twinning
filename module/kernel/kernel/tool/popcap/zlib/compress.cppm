@@ -87,7 +87,7 @@ export namespace Twinning::Kernel::Tool::Popcap::Zlib {
 			Integer const & window_exponent,
 			Integer const & memory_level
 		) -> Void {
-			restruct(ripe_size_bound);
+			restruct_instance(ripe_size_bound);
 			return estimate_whole(raw_size, ripe_size_bound, window_exponent, memory_level);
 		}
 

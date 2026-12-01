@@ -317,8 +317,8 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle {
 			Optional<Path> const &                 packet_file
 		) -> Void {
 			M_use_split_stream_of(data);
-			restruct(definition);
-			restruct(manifest);
+			restruct_instance(definition);
+			restruct_instance(manifest);
 			return process_package(data, definition, manifest, resource_directory, packet_file);
 		}
 

@@ -299,7 +299,7 @@ export namespace Twinning::Kernel {
 		auto result = StaticArray<TElement, make_box<Size>(sizeof...(TArgument))>{};
 		Generalization::each_with<>(
 			[&]<auto t_index, typename TCurrentArgument>(ValuePackage<t_index>, TCurrentArgument && current_argument) {
-				restruct(result.at(make_box<Size>(t_index)), as_forward<TCurrentArgument>(current_argument));
+				restruct_instance(result.at(make_box<Size>(t_index)), as_forward<TCurrentArgument>(current_argument));
 			},
 			as_forward<TArgument>(argument) ...
 		);

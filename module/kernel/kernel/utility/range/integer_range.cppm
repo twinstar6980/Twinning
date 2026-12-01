@@ -68,7 +68,7 @@ export namespace Twinning::Kernel::Range {
 			m_end{end},
 			m_step{step} {
 			assert_test(step != make_box<Value>(0));
-			assert_test((end - begin) % step == make_box<Value>(0));
+			assert_test(begin <= end && (end - begin) % step == make_box<Value>(0));
 			return;
 		}
 

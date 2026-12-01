@@ -80,7 +80,7 @@ export namespace Twinning::Kernel {
 		constexpr auto set(
 			TArgument && ... argument
 		) -> Value & {
-			restruct(thiz.m_container, as_forward<TArgument>(argument) ...);
+			restruct_instance(thiz.m_container, as_forward<TArgument>(argument) ...);
 			return thiz.m_container;
 		}
 

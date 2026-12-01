@@ -262,28 +262,28 @@ export namespace Twinning::Kernel::Trait {
 
 	// ----------------
 
-	template <typename TThat, typename TIt> requires
-		CategoryConstraint<IsPureInstance<TThat> && IsPureInstance<TIt>>
+	template <typename TDestination, typename TSource> requires
+		CategoryConstraint<IsPureInstance<TDestination> && IsPureInstance<TSource>>
 	inline auto unsafe_cast(
-		TIt & it
-	) -> TThat & {
-		return reinterpret_cast<TThat &>(it);
+		TSource & it
+	) -> TDestination & {
+		return reinterpret_cast<TDestination &>(it);
 	}
 
-	template <typename TThat, typename TIt> requires
-		CategoryConstraint<IsPureInstance<TThat> && IsPureInstance<TIt>>
+	template <typename TDestination, typename TSource> requires
+		CategoryConstraint<IsPureInstance<TDestination> && IsPureInstance<TSource>>
 	inline auto unsafe_cast(
-		TIt const & it
-	) -> TThat const & {
-		return reinterpret_cast<TThat const &>(it);
+		TSource const & it
+	) -> TDestination const & {
+		return reinterpret_cast<TDestination const &>(it);
 	}
 
-	template <typename TThat, typename TIt> requires
-		CategoryConstraint<IsPureInstance<TThat> && IsPureInstance<TIt>>
+	template <typename TDestination, typename TSource> requires
+		CategoryConstraint<IsPureInstance<TDestination> && IsPureInstance<TSource>>
 	inline auto unsafe_cast(
-		TIt && it
-	) -> TThat && {
-		return reinterpret_cast<TThat &&>(it);
+		TSource && it
+	) -> TDestination && {
+		return reinterpret_cast<TDestination &&>(it);
 	}
 
 	#pragma endregion

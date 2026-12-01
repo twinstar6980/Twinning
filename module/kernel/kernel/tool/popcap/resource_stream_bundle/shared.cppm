@@ -133,7 +133,7 @@ export namespace Twinning::Kernel::Tool::Popcap::ResourceStreamBundle::Shared {
 				auto & element = map.at(index);
 				{
 					auto a_string_has_child = List<Boolean>{element.key.size() + 1_sz};
-					for (auto & index_1 : SizeRange{index + 2_ix, map.size()}) {
+					for (auto & index_1 : SizeRange{index + 1_sz, map.size()}) {
 						if (!work_option[index_1].has()) {
 							auto common_size = Range::common_size(map.at(index).key, map.at(index_1).key);
 							if (!a_string_has_child[common_size] && common_size >= work_option[index].get().inherit_length) {

@@ -5198,7 +5198,7 @@ export namespace Twinning::Kernel::Tool::Wwise::SoundBank {
 			Optional<Path> const &  embedded_media_directory
 		) -> Void {
 			M_use_split_stream_of(data);
-			restruct(definition);
+			restruct_instance(definition);
 			return process_whole(data, definition, embedded_media_directory);
 		}
 

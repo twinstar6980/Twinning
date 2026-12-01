@@ -338,7 +338,7 @@ export namespace Twinning::Kernel {
 				);
 				assert_test(convert_result.ec == std::errc{});
 			}
-			while (k_false);
+			while (false);
 			return;
 		}
 
@@ -444,7 +444,7 @@ export namespace Twinning::Kernel {
 					thix.write('0'_c);
 				}
 			}
-			while (k_false);
+			while (false);
 			return;
 		}
 
@@ -520,7 +520,7 @@ export namespace Twinning::Kernel {
 				);
 				assert_test(convert_result.ec == std::errc{});
 			}
-			while (k_false);
+			while (false);
 			return;
 		}
 
@@ -657,7 +657,7 @@ export namespace Twinning::Kernel {
 				}
 				assert_test(convert_result.ec == std::errc{});
 			}
-			while (k_false);
+			while (false);
 			return;
 		}
 

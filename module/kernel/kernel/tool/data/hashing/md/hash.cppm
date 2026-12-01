@@ -26,21 +26,21 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Md {
 			auto _ = make_finalizer(
 				[&] {
 					if (transformer != k_null_pointer) {
-						Memory::free(transformer);
+						Memory::delete_single(transformer);
 					}
 				}
 			);
 			do {
 				if (mode == Mode::Constant::v2() && length == 128_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::MD2>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::MD2>());
 					break;
 				}
 				if (mode == Mode::Constant::v4() && length == 128_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::MD4>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::MD4>());
 					break;
 				}
 				if (mode == Mode::Constant::v5() && length == 128_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::MD5>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::MD5>());
 					break;
 				}
 				throw UnsupportedException{};
@@ -67,7 +67,7 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Md {
 			Mode const &               mode,
 			Size const &               length
 		) -> Void {
-			restruct(value);
+			restruct_instance(value);
 			return process_whole(data, value, mode, length);
 		}
 

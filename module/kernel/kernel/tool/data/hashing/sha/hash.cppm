@@ -26,49 +26,49 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Sha {
 			auto _ = make_finalizer(
 				[&] {
 					if (transformer != k_null_pointer) {
-						Memory::free(transformer);
+						Memory::delete_single(transformer);
 					}
 				}
 			);
 			do {
 				if (mode == Mode::Constant::v2() && length == 128_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::MD2>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::MD2>());
 					break;
 				}
 				if (mode == Mode::Constant::v1() && length == 160_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::SHA1>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::SHA1>());
 					break;
 				}
 				if (mode == Mode::Constant::v2() && length == 224_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::SHA224>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::SHA224>());
 					break;
 				}
 				if (mode == Mode::Constant::v2() && length == 256_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::SHA256>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::SHA256>());
 					break;
 				}
 				if (mode == Mode::Constant::v2() && length == 384_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::SHA384>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::SHA384>());
 					break;
 				}
 				if (mode == Mode::Constant::v2() && length == 512_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::SHA512>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::SHA512>());
 					break;
 				}
 				if (mode == Mode::Constant::v3() && length == 224_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::SHA3_224>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::SHA3_224>());
 					break;
 				}
 				if (mode == Mode::Constant::v3() && length == 256_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::SHA3_256>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::SHA3_256>());
 					break;
 				}
 				if (mode == Mode::Constant::v3() && length == 384_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::SHA3_384>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::SHA3_384>());
 					break;
 				}
 				if (mode == Mode::Constant::v3() && length == 512_sz) {
-					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::allocate<Dependency::cryptopp::SHA3_512>());
+					transformer = cast_pointer<Dependency::cryptopp::HashTransformation>(Memory::new_single<Dependency::cryptopp::SHA3_512>());
 					break;
 				}
 				throw UnsupportedException{};
@@ -95,7 +95,7 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Sha {
 			Mode const &               mode,
 			Size const &               length
 		) -> Void {
-			restruct(value);
+			restruct_instance(value);
 			return process_whole(data, value, mode, length);
 		}
 

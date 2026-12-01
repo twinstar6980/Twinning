@@ -140,7 +140,7 @@ export namespace Twinning::Kernel::Tool::Data::Encoding::Base {
 			Size const & ripe_size,
 			Mode const & mode
 		) -> Void {
-			restruct(raw_size);
+			restruct_instance(raw_size);
 			return estimate_whole(raw_size, ripe_size, mode);
 		}
 

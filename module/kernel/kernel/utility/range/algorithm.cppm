@@ -557,23 +557,6 @@ export namespace Twinning::Kernel::Range {
 
 	#pragma region assign
 
-	template <typename TRange, typename ... TArgument> requires
-		CategoryConstraint<IsValid<TRange> && IsPureInstance<TArgument ...>>
-		&& (IsRange<AsPure<TRange>>)
-	inline constexpr auto restruct(
-		TRange &&             range,
-		TArgument const & ... argument
-	) -> Void {
-		each(
-			range,
-			[&]<typename TElement>(TElement && element) -> auto {
-				Trait::restruct(element, argument ...);
-				return;
-			}
-		);
-		return;
-	}
-
 	template <typename TRange, typename TValue> requires
 		CategoryConstraint<IsValid<TRange> && IsPureInstance<TValue>>
 		&& (IsRange<AsPure<TRange>>)
@@ -630,24 +613,6 @@ export namespace Twinning::Kernel::Range {
 	}
 
 	// ----------------
-
-	template <typename TDestinationRange, typename TSourceRange> requires
-		CategoryConstraint<IsValid<TDestinationRange> && IsValid<TSourceRange>>
-		&& (IsRange<AsPure<TDestinationRange>> && IsRange<AsPure<TSourceRange>>)
-	inline constexpr auto restruct_from(
-		TDestinationRange && destination,
-		TSourceRange &&      source
-	) -> Void {
-		each_pair(
-			destination,
-			source,
-			[&]<typename TDestinationElement, typename TSourceElement>(TDestinationElement && destination_element, TSourceElement && source_element) -> auto {
-				Trait::restruct(destination_element, as_forward<TSourceElement>(source_element));
-				return;
-			}
-		);
-		return;
-	}
 
 	template <typename TDestinationRange, typename TSourceRange> requires
 		CategoryConstraint<IsValid<TDestinationRange> && IsValid<TSourceRange>>
@@ -722,7 +687,7 @@ export namespace Twinning::Kernel::Range {
 		for (auto current_1 = range.begin(); current_1 != range.end(); ++current_1) {
 			for (auto current_2 = current_1 + 1_sz; current_2 != range.end(); ++current_2) {
 				if (sorter(*current_1, *current_2)) {
-					swap(*current_1, *current_2);
+					swap_instance(*current_1, *current_2);
 				}
 			}
 		}

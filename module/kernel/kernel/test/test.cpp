@@ -1,6 +1,7 @@
 // twinning.kernel.test
 
 #include <cfloat>
+#include <chrono>
 #include "kernel/test/test.hpp"
 #include "kernel/common.hpp"
 
@@ -14,6 +15,56 @@ namespace Twinning::Kernel::Test {
 		ConstantStringView const & message
 	) -> Void {
 		M_log(to_std_string(message));
+		return;
+	}
+
+	inline auto use_timer(
+	) -> auto {
+		auto begin = std::chrono::steady_clock::now();
+		return make_finalizer([begin] {
+			auto end = std::chrono::steady_clock::now();
+			auto duration = std::chrono::duration_cast<std::chrono::duration<double>>(end - begin).count();
+			print_verbose("timer: {}"_sf(string_from_of(Floater(duration), k_false)));
+		});
+	}
+
+	#pragma endregion
+
+	#pragma region alloc
+
+	inline auto alloc(
+	) -> Void {
+		auto n = 1024_sz * 1024_sz * 64_sz;
+		print_verbose("A"_sv);
+		{
+			auto _ = use_timer();
+			auto v = Binary{};
+			v.resize(n);
+		}
+		print_verbose("B"_sv);
+		{
+			auto _ = use_timer();
+			auto v = Binary{};
+			v.reserve(n);
+		}
+		print_verbose("C"_sv);
+		{
+			auto _ = use_timer();
+			auto v = std::vector<Byte>{};
+			v.resize(n.value);
+		}
+		print_verbose("D"_sv);
+		{
+			auto _ = use_timer();
+			auto v = std::vector<unsigned char>{};
+			v.resize(n.value);
+		}
+		print_verbose("E"_sv);
+		{
+			auto _ = use_timer();
+			auto v = new Byte[n.value];
+			delete[] v;
+		}
 		return;
 	}
 
@@ -63,8 +114,9 @@ namespace Twinning::Kernel::Test {
 	// @formatter:on
 	extern auto run(
 	) -> void {
-		#if defined M_build_release
+		#if !defined M_build_release
 		str2num();
+		alloc();
 		#endif
 		return;
 	}

@@ -91,7 +91,7 @@ export namespace Twinning::Kernel::Tool::Data::Serialization::Xml {
 			String const &        data,
 			Notation::Xml::Node & value
 		) -> Void {
-			restruct(value);
+			restruct_instance(value);
 			return process_whole(data, value);
 		}
 

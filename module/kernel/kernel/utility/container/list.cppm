@@ -229,6 +229,8 @@ export namespace Twinning::Kernel {
 			return thiz.m_container.capacity();
 		}
 
+		// ----------------
+
 		auto spare(
 		) const -> Size {
 			return thiz.m_container.spare();
@@ -248,6 +250,8 @@ export namespace Twinning::Kernel {
 		) -> Void {
 			return thiz.m_container.allocate(capacity);
 		}
+
+		// ----------------
 
 		auto reserve(
 			Size const & capacity
@@ -424,7 +428,7 @@ export namespace Twinning::Kernel {
 		auto result = List<TElement>{make_box<Size>(sizeof...(TArgument))};
 		Generalization::each_with<>(
 			[&]<auto t_index, typename TCurrentArgument>(ValuePackage<t_index>, TCurrentArgument && current_argument) {
-				restruct(result.at(make_box<Size>(t_index)), as_forward<TCurrentArgument>(current_argument));
+				restruct_instance(result.at(make_box<Size>(t_index)), as_forward<TCurrentArgument>(current_argument));
 			},
 			as_forward<TArgument>(argument) ...
 		);

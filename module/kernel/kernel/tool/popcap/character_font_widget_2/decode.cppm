@@ -131,7 +131,7 @@ export namespace Twinning::Kernel::Tool::Popcap::CharacterFontWidget2 {
 			Definition::FontWidget & definition
 		) -> Void {
 			M_use_split_stream_of(data);
-			restruct(definition);
+			restruct_instance(definition);
 			return process_whole(data, definition);
 		}
 

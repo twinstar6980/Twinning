@@ -93,7 +93,7 @@ export namespace Twinning::Kernel::Tool::Popcap::Trail {
 			Definition::Trail &     value
 		) -> Void {
 			M_use_split_stream_of(data);
-			restruct(value);
+			restruct_instance(value);
 			return process_whole(data, value);
 		}
 

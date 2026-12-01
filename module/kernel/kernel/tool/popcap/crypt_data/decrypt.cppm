@@ -86,7 +86,7 @@ export namespace Twinning::Kernel::Tool::Popcap::CryptData {
 			InputBinaryStreamView & ripe_,
 			Size const &            limit
 		) -> Void {
-			restruct(raw_size);
+			restruct_instance(raw_size);
 			M_use_split_stream_of(ripe);
 			return estimate_whole(raw_size, ripe, limit);
 		}

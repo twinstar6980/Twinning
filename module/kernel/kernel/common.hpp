@@ -185,12 +185,6 @@
 
 #pragma region advanced
 
-#define M_avoid_self_assignment()\
-	if (&thiz == &that) {\
-		return thiz;\
-	}\
-	static_assert(true)
-
 #define M_simple_derived_class(_derived, _base, _simplify_base)\
 	class _derived : public _base {\
 	public:\

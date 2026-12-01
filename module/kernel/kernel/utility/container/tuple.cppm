@@ -84,7 +84,7 @@ export namespace Twinning::Kernel {
 		) -> Void {
 			Generalization::each_with<>(
 				[&]<auto t_index, typename TCurrentArgument>(ValuePackage<t_index>, TCurrentArgument && current_argument) {
-					restruct(thiz.template get<make_box<Size>(t_index)>(), as_forward<TCurrentArgument>(current_argument));
+					restruct_instance(thiz.template get<make_box<Size>(t_index)>(), as_forward<TCurrentArgument>(current_argument));
 				},
 				as_forward<TArgument>(argument) ...
 			);
@@ -99,7 +99,7 @@ export namespace Twinning::Kernel {
 		constexpr auto set(
 			TArgument && ... argument
 		) -> AsSelect<t_index.value, TValue ...> & {
-			restruct(thiz.template get<t_index>(), as_forward<TArgument>(argument) ...);
+			restruct_instance(thiz.template get<t_index>(), as_forward<TArgument>(argument) ...);
 			return std::get<t_index.value>(thiz.m_container);
 		}
 

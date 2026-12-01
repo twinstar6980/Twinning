@@ -96,7 +96,7 @@ export namespace Twinning::Kernel::Tool::Data::Hashing::Fnv {
 			Mode const &               mode,
 			Size const &               length
 		) -> Void {
-			restruct(value);
+			restruct_instance(value);
 			return process_whole(data, value, mode, length);
 		}
 

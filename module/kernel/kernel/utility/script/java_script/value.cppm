@@ -141,7 +141,9 @@ export namespace Twinning::Kernel::Script::JavaScript {
 		auto operator =(
 			Runtime && that
 		) -> Runtime & {
-			M_avoid_self_assignment();
+			if (is_same_reference(thiz, that)) {
+				return thiz;
+			}
 			thiz.m_runtime = that.m_runtime;
 			thiz.m_is_holder = that.m_is_holder;
 			that.m_runtime = k_null_pointer;
@@ -285,7 +287,9 @@ export namespace Twinning::Kernel::Script::JavaScript {
 		auto operator =(
 			Context && that
 		) -> Context & {
-			M_avoid_self_assignment();
+			if (is_same_reference(thiz, that)) {
+				return thiz;
+			}
 			thiz.m_context = that.m_context;
 			thiz.m_is_holder = that.m_is_holder;
 			that.m_context = k_null_pointer;
@@ -491,7 +495,9 @@ export namespace Twinning::Kernel::Script::JavaScript {
 		auto operator =(
 			Value const & that
 		) -> Value & {
-			M_avoid_self_assignment();
+			if (is_same_reference(thiz, that)) {
+				return thiz;
+			}
 			thiz._reset_value();
 			thiz.m_context = that.m_context;
 			thiz.m_value = !that.m_context.has() ? (as_variable(that)._value()) : (Dependency::quickjs_ng::$JS_DupValue(as_variable(that)._context(), as_variable(that)._value()));
@@ -501,7 +507,9 @@ export namespace Twinning::Kernel::Script::JavaScript {
 		auto operator =(
 			Value && that
 		) -> Value & {
-			M_avoid_self_assignment();
+			if (is_same_reference(thiz, that)) {
+				return thiz;
+			}
 			thiz._reset_value();
 			thiz.m_context = that.m_context;
 			thiz.m_value = !that.m_context.has() ? (as_variable(that)._value()) : (that._release_value());
@@ -800,7 +808,7 @@ export namespace Twinning::Kernel::Script::JavaScript {
 					: [](Dependency::quickjs_ng::$JSRuntime * rt, void * opaque, void * ptr, std::size_t size) -> void * {
 						auto data = make_pointer_unsafe<std::uint8_t>(ptr);
 						if (size == 0_szz) {
-							Memory::free_array(data);
+							Memory::delete_array(data);
 						}
 						return nullptr;
 					},

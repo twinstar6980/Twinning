@@ -88,7 +88,7 @@ export namespace Twinning::Kernel::Script::JavaScript {
 		) -> Void {
 			assert_test(Detail::g_native_class_identifier<TValue> != Detail::k_invalid_native_class_identifier);
 			auto thix_value = Dependency::quickjs_ng::$JS_NewObjectClass(thix._context(), unmake_box<Dependency::quickjs_ng::$JSClassID>(Detail::g_native_class_identifier<TValue>));
-			auto thix_opaque = Memory::allocate<That>(that);
+			auto thix_opaque = Memory::new_single<That>(that);
 			Dependency::quickjs_ng::$JS_SetOpaque(thix_value, thix_opaque.value);
 			thix._rebind_value(thix_value);
 			return;
@@ -100,7 +100,7 @@ export namespace Twinning::Kernel::Script::JavaScript {
 		) -> Void {
 			assert_test(Detail::g_native_class_identifier<TValue> != Detail::k_invalid_native_class_identifier);
 			auto thix_value = Dependency::quickjs_ng::$JS_NewObjectClass(thix._context(), unmake_box<Dependency::quickjs_ng::$JSClassID>(Detail::g_native_class_identifier<TValue>));
-			auto thix_opaque = Memory::allocate<That>(as_moveable(that));
+			auto thix_opaque = Memory::new_single<That>(as_moveable(that));
 			Dependency::quickjs_ng::$JS_SetOpaque(thix_value, thix_opaque.value);
 			thix._rebind_value(thix_value);
 			return;
@@ -1015,7 +1015,7 @@ export namespace Twinning::Kernel::Script::JavaScript {
 			This & thix,
 			That & that
 		) -> Void {
-			restruct(that, thix.get_object_of_array_buffer());
+			restruct_instance(that, thix.get_object_of_array_buffer());
 			return;
 		}
 

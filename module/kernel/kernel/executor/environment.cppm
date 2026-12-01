@@ -423,7 +423,7 @@ export namespace Twinning::Kernel::Executor::Environment {
 
 	namespace Detail {
 
-		template <typename TVersion, typename TVersionPackage, template <auto> typename TMOperationClass, auto t_operation_type, typename TVersionedArgument, typename ... TArgument> requires
+		template <typename TVersion, typename TVersionPackage, template <auto> typename TOperationClass, auto t_operation_type, typename TVersionedArgument, typename ... TArgument> requires
 			NoneConstraint
 		inline auto make_proxy_function_by_versioned(
 			TArgument & ...  argument,
@@ -449,10 +449,10 @@ export namespace Twinning::Kernel::Executor::Environment {
 					};
 					[&] <auto ... t_argument_index>(ValuePackage<t_argument_index ...>) -> Void {
 						if constexpr (t_operation_type == VersionedOperation::Constant::process()) {
-							TMOperationClass<t_version>::process(extract_argument(ValuePackage<t_argument_index>{}) ...);
+							TOperationClass<t_version>::process(extract_argument(ValuePackage<t_argument_index>{}) ...);
 						}
 						if constexpr (t_operation_type == VersionedOperation::Constant::estimate()) {
-							TMOperationClass<t_version>::estimate(extract_argument(ValuePackage<t_argument_index>{}) ...);
+							TOperationClass<t_version>::estimate(extract_argument(ValuePackage<t_argument_index>{}) ...);
 						}
 					}(AsValuePackageOfIndex<sizeof...(TArgument)>{});
 				}
@@ -464,12 +464,12 @@ export namespace Twinning::Kernel::Executor::Environment {
 
 	// ----------------
 
-	template <typename TVersion, typename TVersionPackage, template <auto> typename TMOperationClass, auto t_operation_type, typename TVersionedArgument, typename ... TArgument> requires
+	template <typename TVersion, typename TVersionPackage, template <auto> typename TOperationClass, auto t_operation_type, typename TVersionedArgument, typename ... TArgument> requires
 		CategoryConstraint<IsPureInstance<TVersionPackage> && IsInstance<TArgument ...>>
 		&& (IsValuePackage<TVersionPackage>)
 		&& (IsSameOf<t_operation_type, VersionedOperation>)
 		&& (IsTypePackage<TVersionedArgument>)
-	inline constexpr auto & proxy_function_by_versioned = Detail::make_proxy_function_by_versioned<TVersion, TVersionPackage, TMOperationClass, t_operation_type, TVersionedArgument, TArgument ...>;
+	inline constexpr auto & proxy_function_by_versioned = Detail::make_proxy_function_by_versioned<TVersion, TVersionPackage, TOperationClass, t_operation_type, TVersionedArgument, TArgument ...>;
 
 	#pragma endregion
 

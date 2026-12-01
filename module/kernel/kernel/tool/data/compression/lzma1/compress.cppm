@@ -80,7 +80,7 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzma1 {
 			Size &            ripe_size_bound,
 			Container const & container
 		) -> Void {
-			restruct(ripe_size_bound);
+			restruct_instance(ripe_size_bound);
 			return estimate_whole(raw_size, ripe_size_bound, container);
 		}
 

@@ -124,7 +124,7 @@ export namespace Twinning::Kernel::Tool::Popcap::UTexture {
 			Image::ImageSize const & image_size,
 			String const &           format
 		) -> Void {
-			restruct(data_size_bound);
+			restruct_instance(data_size_bound);
 			return estimate_image(data_size_bound, image_size, format);
 		}
 

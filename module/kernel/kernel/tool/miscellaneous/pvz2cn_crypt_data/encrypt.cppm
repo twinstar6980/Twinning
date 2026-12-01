@@ -69,7 +69,7 @@ export namespace Twinning::Kernel::Tool::Miscellaneous::Pvz2cnCryptData {
 			Size const & raw_size,
 			Size &       ripe_size
 		) -> Void {
-			restruct(ripe_size);
+			restruct_instance(ripe_size);
 			return estimate_whole(raw_size, ripe_size);
 		}
 

@@ -246,7 +246,7 @@ export namespace Twinning::Kernel::Tool::Data::Serialization::Json {
 			OutputStringStreamView & buffer
 		) -> Void {
 			M_use_split_stream_of(data);
-			restruct(value);
+			restruct_instance(value);
 			return process_whole(data, value, buffer);
 		}
 

@@ -8,6 +8,7 @@ import twinning.kernel.utility.trait;
 import twinning.kernel.utility.box;
 import twinning.kernel.utility.exception;
 import twinning.kernel.utility.range.generic_range;
+import twinning.kernel.utility.range.integer_range;
 import twinning.kernel.utility.range.algorithm;
 import twinning.kernel.utility.memory.utility;
 import twinning.kernel.utility.math.utility;
@@ -106,7 +107,9 @@ export namespace Twinning::Kernel {
 		auto operator =(
 			Array const & that
 		) -> Array & {
-			M_avoid_self_assignment();
+			if (is_same_reference(thiz, that)) {
+				return thiz;
+			}
 			thiz.assign(that);
 			return thiz;
 		}
@@ -114,7 +117,9 @@ export namespace Twinning::Kernel {
 		auto operator =(
 			Array && that
 		) -> Array & {
-			M_avoid_self_assignment();
+			if (is_same_reference(thiz, that)) {
+				return thiz;
+			}
 			thiz.bind(that.m_data, that.m_size, that.m_capacity);
 			that.unbind();
 			return thiz;
@@ -352,6 +357,8 @@ export namespace Twinning::Kernel {
 			return thiz.m_capacity;
 		}
 
+		// ----------------
+
 		auto spare(
 		) const -> Size {
 			return thiz.capacity() - thiz.size();
@@ -389,7 +396,8 @@ export namespace Twinning::Kernel {
 		auto reset(
 		) -> Void {
 			if (thiz.m_data != k_null_pointer) {
-				Memory::free_array(thiz.m_data);
+				Memory::delete_array(thiz.m_data);
+				thiz.m_data = k_null_pointer;
 			}
 			thiz.m_size = 0_sz;
 			thiz.m_capacity = 0_sz;
@@ -400,11 +408,13 @@ export namespace Twinning::Kernel {
 			Size const & capacity
 		) -> Void {
 			thiz.reset();
-			thiz.m_data = Memory::allocate_array<Element>(capacity);
+			thiz.m_data = Memory::new_array<Element>(capacity);
 			thiz.m_size = 0_sz;
 			thiz.m_capacity = capacity;
 			return;
 		}
+
+		// ----------------
 
 		auto reserve(
 			Size const & capacity
@@ -413,7 +423,9 @@ export namespace Twinning::Kernel {
 				auto old = as_moveable(thiz);
 				thiz.allocate(capacity);
 				thiz.m_size = old.size();
-				Range::assign_from(thiz, Range::make_moveable_range_of(old));
+				for (auto & index : SizeRange{old.size()}) {
+					thiz.at(index) = as_moveable(old.at(index));
+				}
 				old.reset();
 			}
 			return;
@@ -425,8 +437,11 @@ export namespace Twinning::Kernel {
 			if (size > thiz.capacity()) {
 				thiz.reserve(size);
 			}
-			else {
-				// TODO: destruct
+			if (size < thiz.size()) {
+				for (auto & index : SizeRange{thiz.size() - size}) {
+					restruct_instance(thiz.at(size + index));
+				}
+				thiz.m_size = size;
 			}
 			thiz.m_size = size;
 			return;
@@ -495,7 +510,7 @@ export namespace Twinning::Kernel {
 		) -> VariableElement & {
 			auto element = Element{as_forward<TArgument>(argument) ...};
 			thiz.insert_space(position, 1_sz);
-			restruct(thiz.at(position), as_moveable(element));
+			restruct_instance(thiz.at(position), as_moveable(element));
 			return thiz.at(position);
 		}
 
@@ -509,7 +524,11 @@ export namespace Twinning::Kernel {
 			// NOTE: BUG: ub if memory overlap
 			auto size = Range::size(as_forward<TRange>(range));
 			thiz.insert_space(position, size);
-			Range::restruct_from(thiz.sub(position, size), as_forward<TRange>(range));
+			auto range_iterator = range.begin();
+			for (auto & index : SizeRange{size}) {
+				restruct_instance(thiz.at(position + index), *range_iterator);
+				++range_iterator;
+			}
 			return;
 		}
 
@@ -562,9 +581,12 @@ export namespace Twinning::Kernel {
 			Size const & count
 		) -> Void {
 			assert_test(begin + count <= thiz.end_index());
-			auto move_count = thiz.size() - (begin + count);
-			Range::assign_from(thiz.sub(begin, move_count), Range::make_moveable_range_of(thiz.sub(begin + count, move_count)));
-			Range::restruct(thiz.tail(count)); // TODO: destruct
+			for (auto & index : SizeRange{thiz.size() - (begin + count)}) {
+				thiz.at(begin + index) = as_moveable(thiz.at(begin + count + index));
+			}
+			for (auto & index : SizeRange{count}) {
+				restruct_instance(thiz.at(thiz.size() - count + index));
+			}
 			thiz.m_size -= count;
 			return;
 		}
@@ -602,11 +624,12 @@ export namespace Twinning::Kernel {
 			if (thiz.size() + count > thiz.capacity()) {
 				thiz.reserve((thiz.size() + count) * 2_sz);
 			}
-			auto shift_begin = thiz.end_index();
+			auto current = thiz.end_index();
 			auto shift_count = thiz.end_index() - position;
 			thiz.m_size += count;
-			if (shift_count != 0_sz) {
-				Range::assign_from(Range::make_reverse_range_n(thiz.end(), shift_count), Range::make_moveable_range_of(Range::make_reverse_range_n(thiz.iterator(shift_begin), shift_count)));
+			for (auto & index : SizeRange{shift_count}) {
+				--current;
+				thiz.at(current + count) = as_moveable(thiz.at(current));
 			}
 			return;
 		}
@@ -628,7 +651,7 @@ export namespace Twinning::Kernel {
 		auto result = Array<TElement>{make_box<Size>(sizeof...(TArgument))};
 		Generalization::each_with<>(
 			[&]<auto t_index, typename TCurrentArgument>(ValuePackage<t_index>, TCurrentArgument && current_argument) {
-				restruct(result.at(make_box<Size>(t_index)), as_forward<TCurrentArgument>(current_argument));
+				restruct_instance(result.at(make_box<Size>(t_index)), as_forward<TCurrentArgument>(current_argument));
 			},
 			as_forward<TArgument>(argument) ...
 		);
