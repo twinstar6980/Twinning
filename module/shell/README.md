@@ -20,6 +20,8 @@
 
 	* [LLVM 23.1 (SDK 27.2)](https://llvm.org/) for `Iphone`
 
+	* [LLVM 24.0 (SDK 7.0.4)](https://emscripten.org/) for `Web`
+
 ## 第三方库使用
 
 无

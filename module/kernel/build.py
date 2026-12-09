@@ -137,6 +137,25 @@ def build(
 			'macho',
 		)
 		destination = ('', f'{temporary}/artifact.dylib')
+	if utility.project_check_platform(platform, ['web.wasm64']):
+		utility.sh_execute_command(source, [
+			'xmake',
+			'config',
+			'--builddir=.build',
+			'--mode=release',
+			'--plat=wasm',
+			'--arch=wasm64',
+			'--toolchain=emcc',
+		])
+		utility.sh_execute_command(source, [
+			'xmake',
+			'build',
+		])
+		utility.fs_copy(
+			f'{source}/.build/wasm/wasm64/release/libkernel.so',
+			f'{temporary}/artifact',
+		)
+		destination = ('', f'{temporary}/artifact')
 	return destination
 
 if __name__ == '__main__':

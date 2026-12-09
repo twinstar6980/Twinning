@@ -21,6 +21,7 @@ import twinning.kernel.utility.math.utility;
 import twinning.kernel.utility.miscellaneous.system_native_string;
 import twinning.kernel.dependency.system.win32;
 import twinning.kernel.dependency.system.posix;
+import twinning.kernel.dependency.system.web;
 
 export namespace Twinning::Kernel::Storage {
 
@@ -175,6 +176,13 @@ export namespace Twinning::Kernel::Storage {
 				}
 			);
 			#endif
+			#if defined M_system_web
+			throw UnimplementedException{};
+			return make_finalizer(
+				[] {
+				}
+			);
+			#endif
 		}
 
 		inline auto seek_file(
@@ -203,6 +211,9 @@ export namespace Twinning::Kernel::Storage {
 				Dependency::system::posix::$SEEK_SET
 			);
 			assert_test(state_o != static_cast<Dependency::system::posix::$off_t>(-1));
+			#endif
+			#if defined M_system_web
+			throw UnimplementedException{};
 			#endif
 			return;
 		}
@@ -235,6 +246,9 @@ export namespace Twinning::Kernel::Storage {
 			assert_test(state_i != -1);
 			result = make_box<Size>(native_stat.st_size);
 			#endif
+			#if defined M_system_web
+			throw UnimplementedException{};
+			#endif
 			return result;
 		}
 
@@ -259,6 +273,9 @@ export namespace Twinning::Kernel::Storage {
 				unmake_box<Dependency::system::posix::$off_t>(size)
 			);
 			assert_test(state_i != -1);
+			#endif
+			#if defined M_system_web
+			throw UnimplementedException{};
 			#endif
 			return;
 		}
@@ -304,6 +321,9 @@ export namespace Twinning::Kernel::Storage {
 				current_position += current_count;
 			}
 			#endif
+			#if defined M_system_web
+			throw UnimplementedException{};
+			#endif
 			return;
 		}
 
@@ -345,6 +365,9 @@ export namespace Twinning::Kernel::Storage {
 				assert_test(make_box<Size>(current_count_actual) == current_count);
 				current_position += current_count;
 			}
+			#endif
+			#if defined M_system_web
+			throw UnimplementedException{};
 			#endif
 			return;
 		}
@@ -395,6 +418,9 @@ export namespace Twinning::Kernel::Storage {
 			is_directory = attribute != Dependency::system::win32::$INVALID_FILE_ATTRIBUTES && (attribute & Dependency::system::win32::$FILE_ATTRIBUTE_DIRECTORY) != 0;
 			#endif
 			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+			is_directory = k_false;
+			#endif
+			#if defined M_system_web
 			is_directory = k_false;
 			#endif
 			create_link(placement, referent, is_directory);

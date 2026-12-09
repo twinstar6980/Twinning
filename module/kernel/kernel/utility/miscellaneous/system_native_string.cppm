@@ -14,6 +14,7 @@ import twinning.kernel.utility.string.string;
 import twinning.kernel.utility.range.algorithm;
 import twinning.kernel.dependency.system.win32;
 import twinning.kernel.dependency.system.posix;
+import twinning.kernel.dependency.system.web;
 
 export namespace Twinning::Kernel::SystemNativeString {
 
@@ -220,6 +221,45 @@ export namespace Twinning::Kernel::SystemNativeString {
 	#endif
 
 	#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+
+	inline auto to_narrow(
+		ConstantBasicStringView<Character> const & generic,
+		bool const &                               safe_null_terminated
+	) -> BasicString<CharacterN> {
+		if (safe_null_terminated) {
+			assert_test(is_safe_null_terminated_string(generic));
+		}
+		auto narrow = BasicString<CharacterN>{};
+		narrow.resize(generic.size() + 1_sz);
+		narrow.resize(generic.size());
+		Range::assign_from(narrow, unsafe_cast<ConstantBasicStringView<CharacterN>>(generic));
+		return narrow;
+	}
+
+	inline auto from_narrow(
+		ConstantBasicStringView<CharacterN> const & narrow
+	) -> BasicString<Character> {
+		return BasicString<Character>{unsafe_cast<ConstantBasicStringView<Character>>(narrow)};
+	}
+
+	// ----------------
+
+	inline auto to_native(
+		ConstantBasicStringView<Character> const & generic,
+		bool const &                               safe_null_terminated
+	) -> BasicString<CharacterN> {
+		return to_narrow(generic, safe_null_terminated);
+	}
+
+	inline auto from_native(
+		ConstantBasicStringView<CharacterN> const & native
+	) -> BasicString<Character> {
+		return from_narrow(native);
+	}
+
+	#endif
+
+	#if defined M_system_web
 
 	inline auto to_narrow(
 		ConstantBasicStringView<Character> const & generic,

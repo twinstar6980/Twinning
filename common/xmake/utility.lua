@@ -40,12 +40,18 @@ function make_manifest(name, version)
 	if is_os('ios') then
 		manifest.system = 'iphone'
 	end
+	if is_plat('wasm') then
+		manifest.system = 'web'
+	end
 	manifest.architecture = 'unknown'
 	if is_arch('x86_64', 'x64') then
 		manifest.architecture = 'amd64'
 	end
 	if is_arch('arm64', 'arm64-v8a') then
 		manifest.architecture = 'arm64'
+	end
+	if is_arch('wasm64') then
+		manifest.architecture = 'wasm64'
 	end
 	manifest.build = 'unknown'
 	if is_mode('debug') then
@@ -129,6 +135,13 @@ function apply_compiler_option_basic(target)
 			{ private = true }
 		)
 	end
+	if list_contain(manifest.system, 'web') then
+		target:add(
+			'defines',
+			'_GNU_SOURCE', -- enable GNU feature
+			{ private = true }
+		)
+	end
 	return
 end
 
@@ -183,7 +196,7 @@ function apply_compiler_option_warning_regular(target)
 		'-Wno-exit-time-destructors',
 		{ private = true }
 	)
-	if list_contain(manifest.system, 'windows', 'linux', 'macintosh', 'iphone') then
+	if list_contain(manifest.system, 'windows', 'linux', 'macintosh', 'iphone', 'web') then
 		target:add(
 			'cxflags',
 			'-Wno-nrvo',
@@ -191,7 +204,20 @@ function apply_compiler_option_warning_regular(target)
 			'-Wno-thread-safety-analysis',
 			'-Wno-thread-safety-negative',
 			'-Wno-lifetime-safety-intra-tu-suggestions',
+			{ private = true }
+		)
+	end
+	if list_contain(manifest.system, 'windows', 'linux', 'macintosh', 'iphone') then
+		target:add(
+			'cxflags',
 			'-Wno-lifetime-safety-invalidation',
+			{ private = true }
+		)
+	end
+	if list_contain(manifest.system, 'web') then
+		target:add(
+			'cxflags',
+			'-Wno-lifetime-safety-experimental-invalidation',
 			{ private = true }
 		)
 	end

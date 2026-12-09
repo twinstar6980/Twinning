@@ -43,7 +43,7 @@ target('dependency.zlib', function()
 	add_deps(
 		{}
 	)
-	if list_contain(manifest.system, 'linux', 'macintosh', 'android', 'iphone') then
+	if list_contain(manifest.system, 'linux', 'macintosh', 'android', 'iphone', 'web') then
 		add_defines(
 			'Z_HAVE_UNISTD_H',
 			{ public = true }

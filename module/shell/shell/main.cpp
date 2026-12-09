@@ -18,6 +18,12 @@ auto main(
 	char * argv[]
 )
 #endif
+#if defined M_system_web
+auto main(
+	int    argc,
+	char * argv[]
+)
+#endif
 	-> int {
 	#if defined M_kernel_test_statement
 	M_kernel_test_statement

@@ -127,6 +127,25 @@ def build(
 			'Twinning Assistant',
 		)
 		destination = ('.ipa', f'{temporary}/artifact.ipa')
+	if utility.project_check_platform(platform, ['web.wasm64']):
+		utility.sh_execute_command(source, [
+			'flutter',
+			'build',
+			'web',
+			'--release',
+			'--no-tree-shake-icons',
+			'--wasm',
+		])
+		utility.fs_copy(
+			f'{source}/build/web',
+			f'{temporary}/artifact',
+		)
+		utility.ex_archive_pack_zip(
+			f'{temporary}/artifact.zip',
+			f'{temporary}/artifact',
+			'Twinning Assistant',
+		)
+		destination = ('.zip', f'{temporary}/artifact.zip')
 	return destination
 
 if __name__ == '__main__':

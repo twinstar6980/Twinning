@@ -19,7 +19,7 @@ def build(
 	platform: str,
 ) -> tuple[str, str] | None:
 	destination = None
-	if not utility.project_check_platform(platform, ['windows.amd64', 'linux.amd64', 'macintosh.arm64', 'android.arm64', 'iphone.arm64']):
+	if not utility.project_check_platform(platform, ['windows.amd64', 'linux.amd64', 'macintosh.arm64', 'android.arm64', 'iphone.arm64', 'web.wasm64']):
 		return destination
 	# build
 	utility.project_setup_library(platform)
@@ -42,6 +42,7 @@ def build(
 			'macintosh.arm64': '.dmg',
 			'android.arm64': '.apk',
 			'iphone.arm64': '.ipa',
+			'web.wasm64': '.zip',
 		},
 	}
 	for module_name, module_distribution in module_distribution_list.items():

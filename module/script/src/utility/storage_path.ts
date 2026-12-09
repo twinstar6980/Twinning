@@ -308,6 +308,9 @@ namespace Twinning.Script {
 			if (KernelX.is_linux || KernelX.is_macintosh || KernelX.is_android || KernelX.is_iphone) {
 				mapped_style = StoragePathStyle.posix;
 			}
+			if (KernelX.is_web) {
+				mapped_style = StoragePathStyle.posix;
+			}
 			return this.emit(mapped_style!, true);
 		}
 

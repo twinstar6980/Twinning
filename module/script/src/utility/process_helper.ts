@@ -57,6 +57,9 @@ namespace Twinning.Script.ProcessHelper {
 					break;
 				}
 			}
+			if (KernelX.is_web) {
+				throw new UnimplementedException();
+			}
 		}
 		return value;
 	}
@@ -96,6 +99,9 @@ namespace Twinning.Script.ProcessHelper {
 			if (allow_interpreted) {
 				path_extension_list.push('.sh', '.ps1', '.py', '.jar');
 			}
+		}
+		if (KernelX.is_web) {
+			throw new UnimplementedException();
 		}
 		for (let path_extension of path_extension_list) {
 			for (let path of path_list) {
@@ -386,6 +392,9 @@ namespace Twinning.Script.ProcessHelper {
 				program.emit_native(),
 				...argument,
 			];
+		}
+		if (KernelX.is_web) {
+			throw new UnimplementedException();
 		}
 		return execute_child_in(
 			program,

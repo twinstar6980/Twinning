@@ -18,6 +18,8 @@ namespace Twinning.Script.KernelX {
 
 	export const is_iphone = system === 'iphone';
 
+	export const is_web = system === 'web';
+
 	// ----------------
 
 	export let g_binary_stream_endian: Endian = 'little';

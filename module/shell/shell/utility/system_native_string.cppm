@@ -5,6 +5,7 @@ module;
 export module twinning.shell.utility.system_native_string;
 import twinning.shell.dependency.system.win32;
 import twinning.shell.dependency.system.posix;
+import twinning.shell.dependency.system.web;
 
 export namespace Twinning::Shell::SystemNativeString {
 
@@ -205,6 +206,41 @@ export namespace Twinning::Shell::SystemNativeString {
 	#endif
 
 	#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+
+	inline auto to_narrow(
+		std::string_view const & generic,
+		bool const &             safe_null_terminated
+	) -> std::string {
+		if (safe_null_terminated) {
+			assert_test(!generic.contains('\0'));
+		}
+		return std::string{generic};
+	}
+
+	inline auto from_narrow(
+		std::string_view const & narrow
+	) -> std::string {
+		return std::string{narrow};
+	}
+
+	// ----------------
+
+	inline auto to_native(
+		std::string_view const & generic,
+		bool const &             safe_null_terminated
+	) -> std::string {
+		return to_narrow(generic, safe_null_terminated);
+	}
+
+	inline auto from_native(
+		std::string_view const & native
+	) -> std::string {
+		return from_narrow(native);
+	}
+
+	#endif
+
+	#if defined M_system_web
 
 	inline auto to_narrow(
 		std::string_view const & generic,

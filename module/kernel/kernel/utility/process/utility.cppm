@@ -32,6 +32,7 @@ import twinning.kernel.utility.miscellaneous.system_native_string;
 import twinning.kernel.utility.binary.binary;
 import twinning.kernel.dependency.system.win32;
 import twinning.kernel.dependency.system.posix;
+import twinning.kernel.dependency.system.web;
 
 export namespace Twinning::Kernel::Process {
 
@@ -75,6 +76,9 @@ export namespace Twinning::Kernel::Process {
 		buffer.resize(compute_null_terminated_string_length(buffer.data(), buffer.capacity()));
 		target.parse(SystemNativeString::from_native(buffer));
 		#endif
+		#if defined M_system_web
+		throw UnimplementedException{};
+		#endif
 		return target;
 	}
 
@@ -104,6 +108,9 @@ export namespace Twinning::Kernel::Process {
 			auto element_view = make_string_view_from_indeterminate(element_pointer, maximum_number_of<Size>());
 			result_list.append(SystemNativeString::from_native(element_view));
 		}
+		#endif
+		#if defined M_system_web
+		throw UnimplementedException{};
 		#endif
 		auto result = Map<String, String>{};
 		for (auto & element : result_list) {
@@ -302,6 +309,9 @@ export namespace Twinning::Kernel::Process {
 		);
 		assert_test(state_i == 0);
 		result = make_box<IntegerU32>(wait_information.si_status);
+		#endif
+		#if defined M_system_web
+		throw UnimplementedException{};
 		#endif
 		return result;
 	}

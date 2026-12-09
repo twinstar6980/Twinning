@@ -13,7 +13,7 @@ def build(
 	platform: str,
 ) -> tuple[str, str] | None:
 	destination = None
-	if utility.project_check_platform(platform, ['windows.amd64', 'linux.amd64', 'macintosh.arm64', 'android.arm64', 'iphone.arm64']):
+	if utility.project_check_platform(platform, ['windows.amd64', 'linux.amd64', 'macintosh.arm64', 'android.arm64', 'iphone.arm64', 'web.wasm64']):
 		utility.sh_execute_command(source, [
 			'npm',
 			'install',

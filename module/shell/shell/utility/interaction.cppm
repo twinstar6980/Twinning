@@ -6,6 +6,7 @@ export module twinning.shell.utility.interaction;
 import twinning.shell.utility.system_native_string;
 import twinning.shell.dependency.system.win32;
 import twinning.shell.dependency.system.posix;
+import twinning.shell.dependency.system.web;
 
 export namespace Twinning::Shell::Interaction {
 
@@ -39,6 +40,9 @@ export namespace Twinning::Shell::Interaction {
 		assert_test(native_handle != -1);
 		handle = static_cast<std::intptr_t>(native_handle);
 		#endif
+		#if defined M_system_web
+		throw std::runtime_error{"unimplemented"};
+		#endif
 		return handle;
 	}
 
@@ -58,6 +62,9 @@ export namespace Twinning::Shell::Interaction {
 		auto native_handle = static_cast<int>(handle);
 		state_i = Dependency::system::posix::$isatty(native_handle);
 		mode = state_i == 1;
+		#endif
+		#if defined M_system_web
+		throw std::runtime_error{"unimplemented"};
 		#endif
 		return mode;
 	}
@@ -112,6 +119,9 @@ export namespace Twinning::Shell::Interaction {
 		}
 		text = std::string{data.data(), current_position};
 		#endif
+		#if defined M_system_web
+		throw std::runtime_error{"unimplemented"};
+		#endif
 		return;
 	}
 
@@ -157,6 +167,9 @@ export namespace Twinning::Shell::Interaction {
 			current_position += current_count;
 		}
 		#endif
+		#if defined M_system_web
+		throw std::runtime_error{"unimplemented"};
+		#endif
 		return;
 	}
 
@@ -193,6 +206,9 @@ export namespace Twinning::Shell::Interaction {
 		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
 		read_file(handle, text, limit);
 		#endif
+		#if defined M_system_web
+		read_file(handle, text, limit);
+		#endif
 		return;
 	}
 
@@ -224,6 +240,9 @@ export namespace Twinning::Shell::Interaction {
 		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
 		write_file(handle, text, limit);
 		#endif
+		#if defined M_system_web
+		write_file(handle, text, limit);
+		#endif
 		return;
 	}
 
@@ -237,6 +256,8 @@ export namespace Twinning::Shell::Interaction {
 		Dependency::system::win32::$SetProcessPreferredUILanguages(Dependency::system::win32::$MUI_LANGUAGE_NAME, L"en-US\0\0", nullptr);
 		#endif
 		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#endif
+		#if defined M_system_web
 		#endif
 		std::locale::global(std::locale::classic());
 		return;
@@ -261,6 +282,8 @@ export namespace Twinning::Shell::Interaction {
 			assert_test(state_b != Dependency::system::win32::$FALSE);
 			#endif
 			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+			#endif
+			#if defined M_system_web
 			#endif
 		}
 		return;

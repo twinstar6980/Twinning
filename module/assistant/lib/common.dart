@@ -1,5 +1,6 @@
 import 'dart:core' as lib;
 import 'dart:io' as lib;
+import 'package:flutter/foundation.dart' as lib;
 
 // ----------------
 
@@ -48,6 +49,8 @@ final class SystemChecker {
   static final Boolean isAndroid = lib.Platform.isAndroid;
 
   static final Boolean isIphone = lib.Platform.isIOS;
+
+  static final Boolean isWeb = lib.kIsWeb;
 
 }
 

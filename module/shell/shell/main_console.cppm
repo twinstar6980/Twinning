@@ -258,6 +258,9 @@ export namespace Twinning::Shell {
 					#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
 					args.emplace_back(SystemNativeString::from_native(static_cast<char const *>(arg)));
 					#endif
+					#if defined M_system_web
+					args.emplace_back(SystemNativeString::from_native(static_cast<char const *>(arg)));
+					#endif
 				}
 				assert_test(args.size() >= 3zu);
 				auto result = thiz.launch_session(static_cast<Bridge::Service *>(extra), args[1zu], args[2zu], std::vector<std::string>{args.begin() + 3zu, args.end()});

@@ -6,6 +6,7 @@ export module twinning.shell.utility.library;
 import twinning.shell.utility.system_native_string;
 import twinning.shell.dependency.system.win32;
 import twinning.shell.dependency.system.posix;
+import twinning.shell.dependency.system.web;
 
 export namespace Twinning::Shell::Library {
 
@@ -34,6 +35,9 @@ export namespace Twinning::Shell::Library {
 			handle = reinterpret_cast<std::intptr_t>(native_handle);
 		}
 		#endif
+		#if defined M_system_web
+		throw std::runtime_error{"unimplemented"};
+		#endif
 		if (handle == -1) {
 			throw std::runtime_error{std::format("Exception: could not open library '{}'"sv, path)};
 		}
@@ -55,6 +59,9 @@ export namespace Twinning::Shell::Library {
 		state = Dependency::system::posix::$dlclose(
 			native_handle
 		) == 0;
+		#endif
+		#if defined M_system_web
+		throw std::runtime_error{"unimplemented"};
 		#endif
 		if (state == false) {
 			throw std::runtime_error{std::format("Exception: could not close library"sv)};
@@ -83,6 +90,9 @@ export namespace Twinning::Shell::Library {
 			native_handle,
 			SystemNativeString::to_generic(name, true).data()
 		);
+		#endif
+		#if defined M_system_web
+		throw std::runtime_error{"unimplemented"};
 		#endif
 		if (symbol == nullptr) {
 			throw std::runtime_error{std::format("Exception: could not lookup symbol '{}'"sv, name)};
