@@ -22,17 +22,10 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Zstd {
 			Container const &        container
 		) -> Void {
 			auto z_ripe_size = unmake_box<std::size_t>(ripe.rest());
-			auto z_raw_size_recorded = Dependency::zstd::$ZSTD_getFrameContentSize(
-				unmake_pointer_unsafe<char>(ripe.current()),
-				z_ripe_size
-			);
-			assert_test(z_raw_size_recorded != Dependency::zstd::$ZSTD_CONTENTSIZE_ERROR);
-			if (z_raw_size_recorded != Dependency::zstd::$ZSTD_CONTENTSIZE_UNKNOWN) {
-				assert_test(raw.rest() >= make_box<Size>(z_raw_size_recorded));
-			}
-			auto z_raw_size = Dependency::zstd::$ZSTD_decompress(
+			auto z_raw_size = unmake_box<std::size_t>(raw.rest());
+			z_raw_size = Dependency::zstd::$ZSTD_decompress(
 				unmake_pointer_unsafe<char>(raw.current()),
-				unmake_box<std::size_t>(raw.rest()),
+				z_raw_size,
 				unmake_pointer_unsafe<char>(ripe.current()),
 				z_ripe_size
 			);

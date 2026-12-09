@@ -31,7 +31,9 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lzma2 {
 			InputBinaryStreamView &  ripe_,
 			Container const &        container
 		) -> Void {
-			throw UnimplementedException{};
+			M_use_split_stream_of(raw);
+			M_use_split_stream_of(ripe);
+			return process_whole(raw, ripe, container);
 		}
 
 	};

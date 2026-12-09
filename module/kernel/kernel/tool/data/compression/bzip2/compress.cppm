@@ -23,8 +23,8 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Bzip2 {
 			Integer const &          block_size,
 			Integer const &          work_factor
 		) -> Void {
-			assert_test(Math::between(block_size, 1_i, 9_i));
-			assert_test(Math::between(work_factor, 0_i, 250_i));
+			assert_test(1_i <= block_size && block_size <= 9_i);
+			assert_test(0_i <= work_factor && work_factor <= 250_i);
 			auto z_state = int{};
 			auto z_stream = Dependency::bzip2::$bz_stream{
 				.next_in = unmake_pointer_unsafe<char>(as_variable_pointer(raw.current())),
@@ -57,9 +57,11 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Bzip2 {
 			);
 			assert_test(z_state == Dependency::bzip2::$BZ_OK);
 			assert_test(z_stream.avail_in == 0);
-			raw.forward(cast_box<Size>(Bitwise::infuse(make_box<IntegerU64>(z_stream.total_in_hi32), 2_ix * 32_sz, 32_sz) | Bitwise::infuse(make_box<IntegerU64>(z_stream.total_in_lo32), 1_ix * 32_sz, 32_sz)));
-			ripe.forward(cast_box<Size>(Bitwise::infuse(make_box<IntegerU64>(z_stream.total_out_hi32), 2_ix * 32_sz, 32_sz) | Bitwise::infuse(make_box<IntegerU64>(z_stream.total_out_lo32), 1_ix * 32_sz, 32_sz)));
-			assert_test(raw.full());
+			auto z_raw_size = static_cast<std::uint64_t>(z_stream.total_in_hi32) << 32zu | static_cast<std::uint64_t>(z_stream.total_in_lo32) << 0zu;
+			auto z_ripe_size = static_cast<std::uint64_t>(z_stream.total_out_hi32) << 32zu | static_cast<std::uint64_t>(z_stream.total_out_lo32) << 0zu;
+			assert_test(make_box<Size>(z_raw_size) == raw.rest());
+			raw.forward(make_box<Size>(z_raw_size));
+			ripe.forward(make_box<Size>(z_ripe_size));
 			return;
 		}
 

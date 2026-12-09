@@ -15,6 +15,10 @@ export namespace Twinning::Kernel::Dependency::zlib {
 
 	using $Bytef = Bytef;
 
+	using $uInt = uInt;
+
+	using $z_size_t = z_size_t;
+
 	using $z_stream = z_stream;
 
 	inline constexpr auto $deflateInit2_ = deflateInit2_;
@@ -22,6 +26,8 @@ export namespace Twinning::Kernel::Dependency::zlib {
 	inline constexpr auto $deflate = deflate;
 
 	inline constexpr auto $deflateEnd = deflateEnd;
+
+	inline constexpr auto $deflateBound_z = deflateBound_z;
 
 	inline constexpr auto $inflateInit2_ = inflateInit2_;
 
@@ -42,6 +48,8 @@ export namespace Twinning::Kernel::Dependency::zlib {
 	inline constexpr auto $Z_OK = Z_OK;
 
 	inline constexpr auto $Z_STREAM_END = Z_STREAM_END;
+
+	inline constexpr auto $Z_NO_COMPRESSION = Z_NO_COMPRESSION;
 
 	inline constexpr auto $Z_BEST_COMPRESSION = Z_BEST_COMPRESSION;
 

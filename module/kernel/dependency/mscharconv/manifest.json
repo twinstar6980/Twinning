@@ -1,5 +1,7 @@
 {
 	"repository": "https://github.com/iboB/mscharconv",
-	"version": "1.2.3",
-	"reference": "5d2e3a6e9663a41207561c9510ad1e3d557b5c5e"
+	"reference": "5d2e3a6e9663a41207561c9510ad1e3d557b5c5e",
+	"branch": "master",
+	"tag": "v1.2.3",
+	"versioning": "v(\\d+)\\.(\\d+)\\.(\\d+)"
 }

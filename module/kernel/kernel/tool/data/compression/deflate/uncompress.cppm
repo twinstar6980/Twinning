@@ -22,7 +22,7 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Deflate {
 			Container const &        container,
 			Integer const &          window_exponent
 		) -> Void {
-			assert_test(Math::between(window_exponent, 8_i, make_box<Integer>(Dependency::zlib::$MAX_WBITS)));
+			assert_test(8_i <= window_exponent && window_exponent <= make_box<Integer>(Dependency::zlib::$MAX_WBITS));
 			auto z_state = int{};
 			auto z_window_exponent = unmake_box<int>(window_exponent);
 			switch (container.value) {
@@ -42,10 +42,10 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Deflate {
 			}
 			auto z_stream = Dependency::zlib::$z_stream{
 				.next_in = unmake_pointer_unsafe<Dependency::zlib::$Bytef>(ripe.current()),
-				.avail_in = unmake_box<unsigned>(ripe.rest()),
+				.avail_in = unmake_box<Dependency::zlib::$uInt>(ripe.rest()),
 				.total_in = 0,
 				.next_out = unmake_pointer_unsafe<Dependency::zlib::$Bytef>(raw.current()),
-				.avail_out = unmake_box<unsigned>(raw.rest()),
+				.avail_out = unmake_box<Dependency::zlib::$uInt>(raw.rest()),
 				.total_out = 0,
 				.msg = nullptr,
 				.state = nullptr,
@@ -72,8 +72,10 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Deflate {
 				&z_stream
 			);
 			assert_test(z_state == Dependency::zlib::$Z_OK);
-			ripe.forward(make_box<Size>(z_stream.total_in));
-			raw.forward(make_box<Size>(z_stream.total_out));
+			auto z_ripe_size = z_stream.total_in;
+			auto z_raw_size = z_stream.total_out;
+			ripe.forward(make_box<Size>(z_ripe_size));
+			raw.forward(make_box<Size>(z_raw_size));
 			return;
 		}
 

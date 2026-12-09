@@ -125,7 +125,7 @@ def test(
 		utility.fs_create_directory(
 			f'{test}/temporary',
 		)
-	print(f'>> TEST >> {test}', flush=True)
+	utility.rs_log('success', f'>> TEST >> {test}')
 	return
 
 if __name__ == '__main__':

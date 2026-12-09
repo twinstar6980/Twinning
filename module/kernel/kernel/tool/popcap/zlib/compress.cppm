@@ -33,7 +33,7 @@ export namespace Twinning::Kernel::Tool::Popcap::Zlib {
 			Integer const &                                  level,
 			Integer const &                                  window_exponent,
 			Integer const &                                  memory_level,
-			Data::Compression::Deflate::StrategyMode const & strategy
+			Data::Compression::Deflate::StrategyMode const & strategy_mode
 		) -> Void {
 			ripe.write_constant(k_magic_marker);
 			if constexpr (check_version(t_version, {true})) {
@@ -42,17 +42,19 @@ export namespace Twinning::Kernel::Tool::Popcap::Zlib {
 			auto header = Header{};
 			header.raw_size = cast_box<IntegerOfPlatform>(raw.rest());
 			ripe.write(header);
-			Data::Compression::Deflate::Compress::process(raw, ripe, Data::Compression::Deflate::Container::Constant::zlib(), level, window_exponent, memory_level, strategy);
+			Data::Compression::Deflate::Compress::process(raw, ripe, Data::Compression::Deflate::Container::Constant::zlib(), level, window_exponent, memory_level, strategy_mode);
 			return;
 		}
 
 		// ----------------
 
 		inline static auto estimate_whole(
-			Size const &    raw_size,
-			Size &          ripe_size_bound,
-			Integer const & window_exponent,
-			Integer const & memory_level
+			Size const &                                     raw_size,
+			Size &                                           ripe_size_bound,
+			Integer const &                                  level,
+			Integer const &                                  window_exponent,
+			Integer const &                                  memory_level,
+			Data::Compression::Deflate::StrategyMode const & strategy_mode
 		) -> Void {
 			ripe_size_bound = 0_sz;
 			ripe_size_bound += binary_static_size_of<MagicMarker>();
@@ -61,7 +63,7 @@ export namespace Twinning::Kernel::Tool::Popcap::Zlib {
 			}
 			ripe_size_bound += binary_static_size_of<Header>();
 			auto ripe_data_size_bound = Size{};
-			Data::Compression::Deflate::Compress::estimate(raw_size, ripe_data_size_bound, Data::Compression::Deflate::Container::Constant::zlib(), window_exponent, memory_level);
+			Data::Compression::Deflate::Compress::estimate(raw_size, ripe_data_size_bound, Data::Compression::Deflate::Container::Constant::zlib(), level, window_exponent, memory_level, strategy_mode);
 			ripe_size_bound += ripe_data_size_bound;
 			return;
 		}
@@ -82,13 +84,15 @@ export namespace Twinning::Kernel::Tool::Popcap::Zlib {
 		}
 
 		inline static auto estimate(
-			Size const &    raw_size,
-			Size &          ripe_size_bound,
-			Integer const & window_exponent,
-			Integer const & memory_level
+			Size const &                                     raw_size,
+			Size &                                           ripe_size_bound,
+			Integer const &                                  level,
+			Integer const &                                  window_exponent,
+			Integer const &                                  memory_level,
+			Data::Compression::Deflate::StrategyMode const & strategy_mode
 		) -> Void {
 			restruct_instance(ripe_size_bound);
-			return estimate_whole(raw_size, ripe_size_bound, window_exponent, memory_level);
+			return estimate_whole(raw_size, ripe_size_bound, level, window_exponent, memory_level, strategy_mode);
 		}
 
 	};

@@ -130,19 +130,19 @@ export namespace Twinning::Kernel::StringUtility {
 	inline constexpr auto is_number_character(
 		Character const & value
 	) -> Boolean {
-		return Math::between(value, '0'_c, '9'_c);
+		return '0'_c <= value && value <= '9'_c;
 	}
 
 	inline constexpr auto is_letter_lower_character(
 		Character const & value
 	) -> Boolean {
-		return Math::between(value, 'a'_c, 'z'_c);
+		return 'a'_c <= value && value <= 'z'_c;
 	}
 
 	inline constexpr auto is_letter_upper_character(
 		Character const & value
 	) -> Boolean {
-		return Math::between(value, 'A'_c, 'Z'_c);
+		return 'A'_c <= value && value <= 'Z'_c;
 	}
 
 	inline constexpr auto is_letter_character(

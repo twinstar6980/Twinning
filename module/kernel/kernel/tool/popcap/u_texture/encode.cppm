@@ -102,7 +102,7 @@ export namespace Twinning::Kernel::Tool::Popcap::UTexture {
 				texture_data_size_bound = texture_data_size;
 			}
 			if constexpr (check_version(t_version, {true})) {
-				Data::Compression::Deflate::Compress::estimate(texture_data_size, texture_data_size_bound, Data::Compression::Deflate::Container::Constant::zlib(), 15_i, 9_i);
+				Data::Compression::Deflate::Compress::estimate(texture_data_size, texture_data_size_bound, Data::Compression::Deflate::Container::Constant::zlib(), 9_i, 15_i, 9_i, Data::Compression::Deflate::StrategyMode::Constant::default_mode());
 			}
 			data_size_bound += texture_data_size_bound;
 			return;

@@ -10,7 +10,7 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Zstd {
 	M_enumeration(
 		M_wrap(Container),
 		M_wrap(
-			none,
+			frame,
 		),
 	);
 

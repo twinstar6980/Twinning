@@ -1,5 +1,7 @@
 {
 	"repository": "https://github.com/ARM-software/astc-encoder",
-	"version": "5.7.1",
-	"reference": "0affb51aaf0e0de3a8b038fa32487d59754a1eed"
+	"reference": "0affb51aaf0e0de3a8b038fa32487d59754a1eed",
+	"branch": "main",
+	"tag": "5.7.1",
+	"versioning": "(\\d+)\\.(\\d+)\\.(\\d+)"
 }

@@ -20,7 +20,7 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Bzip2 {
 			OutputBinaryStreamView & raw,
 			InputBinaryStreamView &  ripe,
 			Container const &        container,
-			Boolean const &          small
+			Boolean const &          use_small
 		) -> Void {
 			auto z_state = int{};
 			auto z_stream = Dependency::bzip2::$bz_stream{
@@ -40,7 +40,7 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Bzip2 {
 			z_state = Dependency::bzip2::$BZ2_bzDecompressInit(
 				&z_stream,
 				0,
-				unmake_box<int>(small)
+				unmake_box<int>(use_small)
 			);
 			assert_test(z_state == Dependency::bzip2::$BZ_OK);
 			z_state = Dependency::bzip2::$BZ2_bzDecompress(
@@ -51,8 +51,10 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Bzip2 {
 				&z_stream
 			);
 			assert_test(z_state == Dependency::bzip2::$BZ_OK);
-			ripe.forward(cast_box<Size>(Bitwise::infuse(make_box<IntegerU64>(z_stream.total_in_hi32), 2_ix * 32_sz, 32_sz) | Bitwise::infuse(make_box<IntegerU64>(z_stream.total_in_lo32), 1_ix * 32_sz, 32_sz)));
-			raw.forward(cast_box<Size>(Bitwise::infuse(make_box<IntegerU64>(z_stream.total_out_hi32), 2_ix * 32_sz, 32_sz) | Bitwise::infuse(make_box<IntegerU64>(z_stream.total_out_lo32), 1_ix * 32_sz, 32_sz)));
+			auto z_ripe_size = static_cast<std::uint64_t>(z_stream.total_in_hi32) << 32zu | static_cast<std::uint64_t>(z_stream.total_in_lo32) << 0zu;
+			auto z_raw_size = static_cast<std::uint64_t>(z_stream.total_out_hi32) << 32zu | static_cast<std::uint64_t>(z_stream.total_out_lo32) << 0zu;
+			ripe.forward(make_box<Size>(z_ripe_size));
+			raw.forward(make_box<Size>(z_raw_size));
 			return;
 		}
 
@@ -62,11 +64,11 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Bzip2 {
 			OutputBinaryStreamView & raw_,
 			InputBinaryStreamView &  ripe_,
 			Container const &        container,
-			Boolean const &          small
+			Boolean const &          use_small
 		) -> Void {
 			M_use_split_stream_of(raw);
 			M_use_split_stream_of(ripe);
-			return process_whole(raw, ripe, container, small);
+			return process_whole(raw, ripe, container, use_small);
 		}
 
 	};

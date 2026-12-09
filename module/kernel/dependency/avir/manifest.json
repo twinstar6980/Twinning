@@ -1,5 +1,7 @@
 {
 	"repository": "https://github.com/avaneev/avir",
-	"version": "3.1",
-	"reference": "1c8433cba92695ed69903175eae0fa527d1e8bc6"
+	"reference": "1c8433cba92695ed69903175eae0fa527d1e8bc6",
+	"branch": "master",
+	"tag": "3.1",
+	"versioning": "(\\d+)\\.(\\d+)"
 }

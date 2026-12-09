@@ -38,7 +38,7 @@ export namespace Twinning::Kernel::Tool::Texture::Encoding {
 			auto result = k_true;
 			auto bit_count = 0_sz;
 			for (auto & channel : format.channel) {
-				if (!Math::between(channel.get<2_ix>(), 1_sz, type_bit_size_of<Byte>())) {
+				if (1_sz <= channel.get<2_ix>() && channel.get<2_ix>() <= type_bit_size_of<Byte>()) {
 					result = k_false;
 					break;
 				}
@@ -47,7 +47,7 @@ export namespace Twinning::Kernel::Tool::Texture::Encoding {
 			if (!Math::is_padded_size(bit_count, type_bit_size_of<Byte>())) {
 				result = k_false;
 			}
-			if (!Math::between(bit_count, 1_sz * type_bit_size_of<Byte>(), 4_sz * type_bit_size_of<Byte>())) {
+			if (1_sz * type_bit_size_of<Byte>() <= bit_count && bit_count <= 4_sz * type_bit_size_of<Byte>()) {
 				result = k_false;
 			}
 			return result;

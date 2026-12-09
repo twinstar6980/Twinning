@@ -61,19 +61,6 @@ export namespace Twinning::Kernel::Math {
 	template <typename TValue> requires
 		CategoryConstraint<IsPureInstance<TValue>>
 		&& (IsNumberBox<TValue>)
-	inline constexpr auto between(
-		TValue const & value,
-		TValue const & minimum,
-		TValue const & maximum
-	) -> Boolean {
-		return minimum <= value && value <= maximum;
-	}
-
-	// ----------------
-
-	template <typename TValue> requires
-		CategoryConstraint<IsPureInstance<TValue>>
-		&& (IsNumberBox<TValue>)
 	inline constexpr auto minimum(
 		TValue const & value_1,
 		TValue const & value_2

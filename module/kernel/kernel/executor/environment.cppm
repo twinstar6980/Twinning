@@ -29,6 +29,9 @@ import twinning.kernel.tool.data.compression.deflate.uncompress;
 import twinning.kernel.tool.data.compression.bzip2.common;
 import twinning.kernel.tool.data.compression.bzip2.compress;
 import twinning.kernel.tool.data.compression.bzip2.uncompress;
+import twinning.kernel.tool.data.compression.bzip3.common;
+import twinning.kernel.tool.data.compression.bzip3.compress;
+import twinning.kernel.tool.data.compression.bzip3.uncompress;
 import twinning.kernel.tool.data.compression.lzma1.common;
 import twinning.kernel.tool.data.compression.lzma1.compress;
 import twinning.kernel.tool.data.compression.lzma1.uncompress;
@@ -41,6 +44,9 @@ import twinning.kernel.tool.data.compression.lz4.uncompress;
 import twinning.kernel.tool.data.compression.lzo.common;
 import twinning.kernel.tool.data.compression.lzo.compress;
 import twinning.kernel.tool.data.compression.lzo.uncompress;
+import twinning.kernel.tool.data.compression.lizard.common;
+import twinning.kernel.tool.data.compression.lizard.compress;
+import twinning.kernel.tool.data.compression.lizard.uncompress;
 import twinning.kernel.tool.data.compression.brotli.common;
 import twinning.kernel.tool.data.compression.brotli.compress;
 import twinning.kernel.tool.data.compression.brotli.uncompress;
@@ -716,6 +722,15 @@ export namespace Twinning::Kernel::Executor::Environment {
 							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Bzip2::Uncompress::process>>("process"_s);
 					}
 					{
+						auto s_Bzip3 = s_Compression.add_space("Bzip3"_s);
+						define_generic_class<Tool::Data::Compression::Bzip3::Container>(s_Bzip3, "Container"_s);
+						s_Bzip3.add_space("Compress"_s)
+							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Bzip3::Compress::process>>("process"_s)
+							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Bzip3::Compress::estimate>>("estimate"_s);
+						s_Bzip3.add_space("Uncompress"_s)
+							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Bzip3::Uncompress::process>>("process"_s);
+					}
+					{
 						auto s_Lzma1 = s_Compression.add_space("Lzma1"_s);
 						define_generic_class<Tool::Data::Compression::Lzma1::Container>(s_Lzma1, "Container"_s);
 						s_Lzma1.add_space("Compress"_s)
@@ -745,11 +760,22 @@ export namespace Twinning::Kernel::Executor::Environment {
 					{
 						auto s_Lzo = s_Compression.add_space("Lzo"_s);
 						define_generic_class<Tool::Data::Compression::Lzo::Container>(s_Lzo, "Container"_s);
+						define_generic_class<Tool::Data::Compression::Lzo::Series>(s_Lzo, "Series"_s);
+						define_generic_class<Tool::Data::Compression::Lzo::Algorithm>(s_Lzo, "Algorithm"_s);
 						s_Lzo.add_space("Compress"_s)
 							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Lzo::Compress::process>>("process"_s)
 							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Lzo::Compress::estimate>>("estimate"_s);
 						s_Lzo.add_space("Uncompress"_s)
 							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Lzo::Uncompress::process>>("process"_s);
+					}
+					{
+						auto s_Lizard = s_Compression.add_space("Lizard"_s);
+						define_generic_class<Tool::Data::Compression::Lizard::Container>(s_Lizard, "Container"_s);
+						s_Lizard.add_space("Compress"_s)
+							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Lizard::Compress::process>>("process"_s)
+							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Lizard::Compress::estimate>>("estimate"_s);
+						s_Lizard.add_space("Uncompress"_s)
+							.add_function_proxy<&proxy_global_function_with_promotion<&Tool::Data::Compression::Lizard::Uncompress::process>>("process"_s);
 					}
 					{
 						auto s_Brotli = s_Compression.add_space("Brotli"_s);
@@ -980,7 +1006,7 @@ export namespace Twinning::Kernel::Executor::Environment {
 					define_generic_class<Version>(s_Zlib, "Version"_s);
 					s_Zlib.add_space("Compress"_s)
 						.add_function_proxy<&proxy_global_function_with_promotion<&proxy_function_by_versioned<Version, VersionPackage, Tool::Popcap::Zlib::Compress, VersionedOperation::Constant::process(), TypePackage<>, InputBinaryStreamView, OutputBinaryStreamView, Integer const, Integer const, Integer const, Tool::Data::Compression::Deflate::StrategyMode const>>>("process"_s)
-						.add_function_proxy<&proxy_global_function_with_promotion<&proxy_function_by_versioned<Version, VersionPackage, Tool::Popcap::Zlib::Compress, VersionedOperation::Constant::estimate(), TypePackage<>, Size const, Size, Integer const, Integer const>>>("estimate"_s);
+						.add_function_proxy<&proxy_global_function_with_promotion<&proxy_function_by_versioned<Version, VersionPackage, Tool::Popcap::Zlib::Compress, VersionedOperation::Constant::estimate(), TypePackage<>, Size const, Size, Integer const, Integer const, Integer const, Tool::Data::Compression::Deflate::StrategyMode const>>>("estimate"_s);
 					s_Zlib.add_space("Uncompress"_s)
 						.add_function_proxy<&proxy_global_function_with_promotion<&proxy_function_by_versioned<Version, VersionPackage, Tool::Popcap::Zlib::Uncompress, VersionedOperation::Constant::process(), TypePackage<>, OutputBinaryStreamView, InputBinaryStreamView, Integer const>>>("process"_s)
 						.add_function_proxy<&proxy_global_function_with_promotion<&proxy_function_by_versioned<Version, VersionPackage, Tool::Popcap::Zlib::Uncompress, VersionedOperation::Constant::estimate(), TypePackage<>, Size, InputBinaryStreamView>>>("estimate"_s);

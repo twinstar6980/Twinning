@@ -11,6 +11,7 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Lz4 {
 		M_wrap(Container),
 		M_wrap(
 			none,
+			frame,
 		),
 	);
 

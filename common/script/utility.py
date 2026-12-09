@@ -12,6 +12,22 @@ import typing
 
 # ----------------
 
+def rs_log(
+	level: str,
+	message: str,
+) -> None:
+	colors = {
+		'information': '\033[94m',
+		'success':     '\033[92m',
+		'warning':     '\033[93m',
+		'error':       '\033[91m',
+	}
+	prefix = colors.get(level)
+	if prefix == None:
+		raise RuntimeError(f'invalid log level \'{level}\'')
+	print(f'{prefix}{message}\033[0m', flush=True)
+	return
+
 def rs_create_finalizer_scope(
 ) -> contextlib.ExitStack:
 	return contextlib.ExitStack()
@@ -679,16 +695,14 @@ def project_locate_keystore(
 
 def project_fetch_cpp_dependency(
 	location: str,
+	check_update: bool,
 ) -> None:
 	with rs_create_finalizer_scope() as finalizer:
 		temporary = finalizer.enter_context(fs_temporary())
-		print(f'fetch \'{fs_path_name(location)}\' ...', flush=True)
+		rs_log('information', f'fetch \'{fs_path_name(location)}\' ...')
 		origin_directory = f'{location}/origin'
 		manifest_file = f'{location}/manifest.json'
 		patch_file = f'{location}/patch.diff'
-		if fs_exist_directory(origin_directory):
-			print(f'pass', flush=True)
-			return
 		if not fs_exist_file(manifest_file):
 			raise RuntimeError(f'could not found package manifest')
 		if not fs_exist_file(patch_file):
@@ -696,10 +710,60 @@ def project_fetch_cpp_dependency(
 		manifest = json.loads(fs_read_file(manifest_file))
 		repository = manifest.get('repository')
 		reference = manifest.get('reference')
-		if repository == None:
-			raise RuntimeError(f'invalid package repository')
-		if reference == None:
+		branch = manifest.get('branch')
+		tag = manifest.get('tag')
+		versioning = manifest.get('versioning')
+		if repository == None or reference == None or branch == None or versioning == None:
 			raise RuntimeError(f'invalid package manifest')
+		if check_update:
+			current = None
+			latest = None
+			if tag == None:
+				current = reference
+				_, stdout, _ = sh_execute_command(temporary, [
+					'git',
+					'ls-remote',
+					'--branches',
+					f'{repository}',
+					f'refs/heads/{branch}',
+				], want_output = True)
+				for line in stdout.strip().split('\n'):
+					if line == '':
+						continue
+					latest = line.split('\t')[0]
+				if latest == None:
+					raise RuntimeError(f'could not find branch \'{branch}\'')
+			else:
+				current = tag
+				_, stdout, _ = sh_execute_command(temporary, [
+					'git',
+					'ls-remote',
+					'--tags',
+					f'{repository}',
+				], want_output = True)
+				pattern = re.compile(versioning)
+				tagList = []
+				for line in stdout.strip().split('\n'):
+					if line == '':
+						continue
+					name = line.split('\t')[1].removeprefix('refs/tags/')
+					if name.endswith('^{}'):
+						continue
+					match = pattern.fullmatch(name)
+					if match == None:
+						continue
+					tagList.append((name, tuple(int(it) for it in match.groups() if it != None)))
+				if len(tagList) == 0:
+					raise RuntimeError(f'could not find tag')
+				tagList.sort(key=lambda it: it[1])
+				latest = tagList[-1][0]
+			if current == latest:
+				rs_log('information', f'check: up-to-date: current={current}')
+			else:
+				rs_log('warning', f'check: out-of-date: current={current}, latest={latest}')
+		if fs_exist_directory(origin_directory):
+			rs_log('information', f'pass')
+			return
 		sh_execute_command(temporary, [
 			'git',
 			'clone',
@@ -718,16 +782,17 @@ def project_fetch_cpp_dependency(
 			f'{patch_file}',
 		])
 		fs_copy(temporary, origin_directory)
-		print(f'done', flush=True)
+		rs_log('success', f'done')
 	return
 
 def project_fetch_cpp_dependency_directory(
 	location: str,
+	check_update: bool,
 ) -> None:
 	for item in fs_find(f'{location}/*'):
 		if not fs_exist_directory(item):
 			continue
-		project_fetch_cpp_dependency(item)
+		project_fetch_cpp_dependency(item, check_update)
 	return
 
 # ----------------
@@ -788,7 +853,7 @@ def project_build_module(
 			distribution[1],
 			distribution_file,
 		)
-		print(f'>> BUILD MODULE >> {distribution_file}', flush=True)
+		rs_log('success', f'>> BUILD MODULE >> {distribution_file}')
 	return
 
 def project_build_bundle(
@@ -813,5 +878,5 @@ def project_build_bundle(
 			distribution[1],
 			distribution_file,
 		)
-		print(f'>> BUILD BUNDLE >> {distribution_file}', flush=True)
+		rs_log('success', f'>> BUILD BUNDLE >> {distribution_file}')
 	return

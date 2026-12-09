@@ -21,11 +21,13 @@ namespace Twinning::Kernel::Test {
 	inline auto use_timer(
 	) -> auto {
 		auto begin = std::chrono::steady_clock::now();
-		return make_finalizer([begin] {
-			auto end = std::chrono::steady_clock::now();
-			auto duration = std::chrono::duration_cast<std::chrono::duration<double>>(end - begin).count();
-			print_verbose("timer: {}"_sf(string_from_of(Floater(duration), k_false)));
-		});
+		return make_finalizer(
+			[begin] {
+				auto end = std::chrono::steady_clock::now();
+				auto duration = std::chrono::duration_cast<std::chrono::duration<double>>(end - begin).count();
+				print_verbose("timer: {}"_sf(string_from_of(Floater(duration), k_false)));
+			}
+		);
 	}
 
 	#pragma endregion

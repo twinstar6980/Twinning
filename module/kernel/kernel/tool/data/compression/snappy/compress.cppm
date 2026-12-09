@@ -42,7 +42,13 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Snappy {
 			Size &            ripe_size_bound,
 			Container const & container
 		) -> Void {
-			ripe_size_bound = make_box<Size>(Dependency::snappy::$snappy_max_compressed_length(unmake_box<std::size_t>(raw_size)));
+			auto z_raw_size = unmake_box<std::size_t>(raw_size);
+			auto z_ripe_size = Dependency::snappy::$snappy_max_compressed_length(
+				z_raw_size
+			);
+			assert_test(z_ripe_size != static_cast<std::size_t>(-1));
+			assert_test(z_ripe_size >= z_raw_size);
+			ripe_size_bound = make_box<Size>(z_ripe_size);
 			return;
 		}
 

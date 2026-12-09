@@ -23,6 +23,7 @@ target('dependency.lz4', function()
 		{ public = true }
 	)
 	add_defines(
+		'LZ4_STATIC_LINKING_ONLY',
 		{ public = true }
 	)
 	add_defines(

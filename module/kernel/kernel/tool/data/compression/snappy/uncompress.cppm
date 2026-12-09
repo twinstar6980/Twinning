@@ -22,15 +22,8 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Snappy {
 			Container const &        container
 		) -> Void {
 			auto z_ripe_size = unmake_box<std::size_t>(ripe.rest());
-			auto z_raw_size = std::size_t{};
-			auto z_state = Dependency::snappy::$snappy_uncompressed_length(
-				unmake_pointer_unsafe<char>(ripe.current()),
-				z_ripe_size,
-				&z_raw_size
-			);
-			assert_test(z_state == Dependency::snappy::$SNAPPY_OK);
-			assert_test(raw.rest() >= make_box<Size>(z_raw_size));
-			z_state = Dependency::snappy::$snappy_uncompress(
+			auto z_raw_size = unmake_box<std::size_t>(raw.rest());
+			auto z_state = Dependency::snappy::$snappy_uncompress(
 				unmake_pointer_unsafe<char>(ripe.current()),
 				z_ripe_size,
 				unmake_pointer_unsafe<char>(raw.current()),

@@ -22,7 +22,7 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Zstd {
 			Container const &        container,
 			Integer const &          level
 		) -> Void {
-			assert_test(Math::between(level, make_box<Integer>(Dependency::zstd::$ZSTD_minCLevel()), make_box<Integer>(Dependency::zstd::$ZSTD_maxCLevel())));
+			assert_test(make_box<Integer>(Dependency::zstd::$ZSTD_minCLevel()) <= level && level <= make_box<Integer>(Dependency::zstd::$ZSTD_maxCLevel()));
 			auto z_raw_size = unmake_box<std::size_t>(raw.rest());
 			auto z_ripe_size = Dependency::zstd::$ZSTD_compress(
 				unmake_pointer_unsafe<char>(ripe.current()),
@@ -44,7 +44,12 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Zstd {
 			Size &            ripe_size_bound,
 			Container const & container
 		) -> Void {
-			ripe_size_bound = make_box<Size>(Dependency::zstd::$ZSTD_compressBound(unmake_box<std::size_t>(raw_size)));
+			auto z_raw_size = unmake_box<std::size_t>(raw_size);
+			auto z_ripe_size = Dependency::zstd::$ZSTD_compressBound(
+				z_raw_size
+			);
+			assert_test(z_ripe_size >= z_raw_size);
+			ripe_size_bound = make_box<Size>(z_ripe_size);
 			return;
 		}
 

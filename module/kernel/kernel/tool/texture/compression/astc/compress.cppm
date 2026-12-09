@@ -27,7 +27,7 @@ export namespace Twinning::Kernel::Tool::Texture::Compression::Astc {
 		) -> Void {
 			assert_test(is_valid_block_size(block_size));
 			assert_test(Math::is_padded_size(image.size().width, block_size.width) && Math::is_padded_size(image.size().height, block_size.height));
-			assert_test(Math::between(quality, 0_i, 100_i));
+			assert_test(0_i <= quality && quality <= 100_i);
 			auto block_count = image.size().area() / block_size.area();
 			auto raw_format = Encoding::Format{
 				.endian = k_true,

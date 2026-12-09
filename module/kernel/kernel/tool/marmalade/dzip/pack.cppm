@@ -199,7 +199,7 @@ export namespace Twinning::Kernel::Tool::Marmalade::Dzip {
 						auto chunk_data = use_binary_buffer(chunk_data_container, chunk_size_uncompressed);
 						Storage::read_file(resource_path, 0_sz, chunk_data);
 						auto chunk_stream = like_binary_stream<StreamMode::Constant::input()>(data, chunk_data);
-						Data::Compression::Lzma1::Compress::process(chunk_stream, data, Data::Compression::Lzma1::Container::Constant::alone(), 9_i);
+						Data::Compression::Lzma1::Compress::process(chunk_stream, data, Data::Compression::Lzma1::Container::Constant::alone(), 9_i, -1_i, -1_i, -1_i, -1_i, -1_i);
 						chunk_size_compressed = chunk_size_uncompressed;
 					}
 					if (chunk_flag.get(Structure::ChunkFlag<t_version>::random_access)) {

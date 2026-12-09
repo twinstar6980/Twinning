@@ -1,5 +1,7 @@
 {
 	"repository": "https://github.com/pnggroup/libpng",
-	"version": "1.6.59",
-	"reference": "cd952f49f95bb27154ae77dbb103032d95f6e580"
+	"reference": "cd952f49f95bb27154ae77dbb103032d95f6e580",
+	"branch": "master",
+	"tag": "v1.6.59",
+	"versioning": "v(\\d+)\\.(\\d+)\\.(\\d+)"
 }

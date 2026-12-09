@@ -1,0 +1,7 @@
+{
+	"repository": "https://github.com/inikep/lizard",
+	"reference": "87e9a2a7126ce0fd7a77be24276accaa43789dad",
+	"branch": "lizard",
+	"tag": "v2.2",
+	"versioning": "v(\\d+)\\.(\\d+)(?:\\.(\\d+))?"
+}

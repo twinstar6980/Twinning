@@ -24,8 +24,8 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Brotli {
 			Integer const &          window,
 			Mode const &             mode
 		) -> Void {
-			assert_test(Math::between(quality, make_box<Integer>(Dependency::brotli::$BROTLI_MIN_QUALITY), make_box<Integer>(Dependency::brotli::$BROTLI_MAX_QUALITY)));
-			assert_test(Math::between(window, make_box<Integer>(Dependency::brotli::$BROTLI_MIN_WINDOW_BITS), make_box<Integer>(Dependency::brotli::$BROTLI_MAX_WINDOW_BITS)));
+			assert_test(make_box<Integer>(Dependency::brotli::$BROTLI_MIN_QUALITY) <= quality && quality <= make_box<Integer>(Dependency::brotli::$BROTLI_MAX_QUALITY));
+			assert_test(make_box<Integer>(Dependency::brotli::$BROTLI_MIN_WINDOW_BITS) <= window && window <= make_box<Integer>(Dependency::brotli::$BROTLI_MAX_WINDOW_BITS));
 			auto z_mode = Dependency::brotli::$BrotliEncoderMode{};
 			switch (mode.value) {
 				case Mode::Constant::generic().value: {
@@ -64,11 +64,21 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Brotli {
 		inline static auto estimate_whole(
 			Size const &      raw_size,
 			Size &            ripe_size_bound,
-			Container const & container
+			Container const & container,
+			Integer const &   quality
 		) -> Void {
-			auto brotli_ripe_size_bound = Dependency::brotli::$BrotliEncoderMaxCompressedSize(unmake_box<std::size_t>(raw_size));
-			assert_test(brotli_ripe_size_bound != 0);
-			ripe_size_bound = make_box<Size>(brotli_ripe_size_bound);
+			auto z_raw_size = unmake_box<std::size_t>(raw_size);
+			if (quality < 2_i) {
+				ripe_size_bound = raw_size + (raw_size >> 12_sz) + 64_sz;
+			}
+			else {
+				auto z_ripe_size = Dependency::brotli::$BrotliEncoderMaxCompressedSize(
+					z_raw_size
+				);
+				assert_test(z_ripe_size != 0);
+				assert_test(z_ripe_size >= z_raw_size);
+				ripe_size_bound = make_box<Size>(z_ripe_size);
+			}
 			return;
 		}
 
@@ -90,10 +100,11 @@ export namespace Twinning::Kernel::Tool::Data::Compression::Brotli {
 		inline static auto estimate(
 			Size const &      raw_size,
 			Size &            ripe_size_bound,
-			Container const & container
+			Container const & container,
+			Integer const &   quality
 		) -> Void {
 			restruct_instance(ripe_size_bound);
-			return estimate_whole(raw_size, ripe_size_bound, container);
+			return estimate_whole(raw_size, ripe_size_bound, container, quality);
 		}
 
 	};

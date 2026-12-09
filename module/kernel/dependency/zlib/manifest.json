@@ -1,5 +1,7 @@
 {
 	"repository": "https://github.com/madler/zlib",
-	"version": "1.4",
-	"reference": "99623ef7097352da7993ba614161fd6a311e046e"
+	"reference": "99623ef7097352da7993ba614161fd6a311e046e",
+	"branch": "master",
+	"tag": "v1.4",
+	"versioning": "v(\\d+)\\.(\\d+)(?:\\.(\\d+))?(?:\\.(\\d+))?"
 }
