@@ -4,9 +4,9 @@ module;
 
 export module twinning.shell.utility.interaction;
 import twinning.shell.utility.system_native_string;
-import twinning.shell.dependency.system.win32;
-import twinning.shell.dependency.system.posix;
-import twinning.shell.dependency.system.web;
+import twinning.shell.dependency.runtime.win32;
+import twinning.shell.dependency.runtime.posix;
+import twinning.shell.dependency.runtime.web;
 
 export namespace Twinning::Shell::Interaction {
 
@@ -18,30 +18,38 @@ export namespace Twinning::Shell::Interaction {
 	) -> std::intptr_t {
 		auto handle = std::intptr_t{-1};
 		assert_test(is_input != is_output);
-		#if defined M_system_windows
-		auto native_handle = Dependency::system::win32::$HANDLE{};
+		#if defined M_runtime_win32
+		auto native_handle = Dependency::runtime::win32::$HANDLE{};
 		if (is_input) {
-			native_handle = Dependency::system::win32::$GetStdHandle(Dependency::system::win32::$STD_INPUT_HANDLE);
+			native_handle = Dependency::runtime::win32::$GetStdHandle(Dependency::runtime::win32::$STD_INPUT_HANDLE);
 		}
 		if (is_output) {
-			native_handle = Dependency::system::win32::$GetStdHandle(Dependency::system::win32::$STD_OUTPUT_HANDLE);
+			native_handle = Dependency::runtime::win32::$GetStdHandle(Dependency::runtime::win32::$STD_OUTPUT_HANDLE);
 		}
-		assert_test(native_handle != Dependency::system::win32::$INVALID_HANDLE_VALUE && native_handle != nullptr);
+		assert_test(native_handle != Dependency::runtime::win32::$INVALID_HANDLE_VALUE && native_handle != nullptr);
 		handle = reinterpret_cast<std::intptr_t>(native_handle);
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		auto native_handle = int{};
 		if (is_input) {
-			native_handle = Dependency::system::posix::$STDIN_FILENO;
+			native_handle = Dependency::runtime::posix::$STDIN_FILENO;
 		}
 		if (is_output) {
-			native_handle = Dependency::system::posix::$STDOUT_FILENO;
+			native_handle = Dependency::runtime::posix::$STDOUT_FILENO;
 		}
 		assert_test(native_handle != -1);
 		handle = static_cast<std::intptr_t>(native_handle);
 		#endif
-		#if defined M_system_web
-		throw std::runtime_error{"unimplemented"};
+		#if defined M_runtime_web
+		auto native_handle = int{};
+		if (is_input) {
+			native_handle = Dependency::runtime::web::$STDIN_FILENO;
+		}
+		if (is_output) {
+			native_handle = Dependency::runtime::web::$STDOUT_FILENO;
+		}
+		assert_test(native_handle != -1);
+		handle = static_cast<std::intptr_t>(native_handle);
 		#endif
 		return handle;
 	}
@@ -50,21 +58,24 @@ export namespace Twinning::Shell::Interaction {
 		std::intptr_t const & handle
 	) -> bool {
 		auto mode = false;
-		#if defined M_system_windows
-		auto state_b = Dependency::system::win32::$BOOL{};
-		auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
-		auto native_handle_mode = Dependency::system::win32::$DWORD{};
-		state_b = Dependency::system::win32::$GetConsoleMode(native_handle, &native_handle_mode);
-		mode = state_b != Dependency::system::win32::$FALSE;
+		#if defined M_runtime_win32
+		auto state_b = Dependency::runtime::win32::$BOOL{};
+		auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
+		auto native_handle_mode = Dependency::runtime::win32::$DWORD{};
+		state_b = Dependency::runtime::win32::$GetConsoleMode(native_handle, &native_handle_mode);
+		mode = state_b != Dependency::runtime::win32::$FALSE;
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		auto state_i = int{};
 		auto native_handle = static_cast<int>(handle);
-		state_i = Dependency::system::posix::$isatty(native_handle);
+		state_i = Dependency::runtime::posix::$isatty(native_handle);
 		mode = state_i == 1;
 		#endif
-		#if defined M_system_web
-		throw std::runtime_error{"unimplemented"};
+		#if defined M_runtime_web
+		auto state_i = int{};
+		auto native_handle = static_cast<int>(handle);
+		state_i = Dependency::runtime::web::$isatty(native_handle);
+		mode = state_i == 1;
 		#endif
 		return mode;
 	}
@@ -76,38 +87,38 @@ export namespace Twinning::Shell::Interaction {
 		std::string &         text,
 		std::size_t const &   limit
 	) -> void {
-		#if defined M_system_windows
-		auto state_b = Dependency::system::win32::$BOOL{};
-		auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
+		#if defined M_runtime_win32
+		auto state_b = Dependency::runtime::win32::$BOOL{};
+		auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
 		auto data = std::vector<char>{};
 		data.resize(limit);
 		auto current_position = 0zu;
 		while (current_position != data.size()) {
 			auto current_count = std::min(limit, data.size() - current_position);
-			auto current_count_actual = Dependency::system::win32::$DWORD{};
-			state_b = Dependency::system::win32::$ReadFile(
+			auto current_count_actual = Dependency::runtime::win32::$DWORD{};
+			state_b = Dependency::runtime::win32::$ReadFile(
 				native_handle,
 				data.data() + current_position,
-				static_cast<Dependency::system::win32::$DWORD>(current_count),
+				static_cast<Dependency::runtime::win32::$DWORD>(current_count),
 				&current_count_actual,
 				nullptr
 			);
-			assert_test(state_b != Dependency::system::win32::$FALSE);
+			assert_test(state_b != Dependency::runtime::win32::$FALSE);
 			current_count = static_cast<std::size_t>(current_count_actual);
 			current_position += current_count;
 			data.resize(current_position);
 		}
 		text = std::string{data.data(), current_position};
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		auto native_handle = static_cast<int>(handle);
 		auto data = std::vector<char>{};
 		data.resize(limit);
 		auto current_position = 0zu;
 		while (current_position != data.size()) {
 			auto current_count = std::min(limit, data.size() - current_position);
-			auto current_count_actual = Dependency::system::posix::$ssize_t{};
-			current_count_actual = Dependency::system::posix::$read(
+			auto current_count_actual = Dependency::runtime::posix::$ssize_t{};
+			current_count_actual = Dependency::runtime::posix::$read(
 				native_handle,
 				data.data() + current_position,
 				current_count
@@ -119,8 +130,25 @@ export namespace Twinning::Shell::Interaction {
 		}
 		text = std::string{data.data(), current_position};
 		#endif
-		#if defined M_system_web
-		throw std::runtime_error{"unimplemented"};
+		#if defined M_runtime_web
+		auto native_handle = static_cast<int>(handle);
+		auto data = std::vector<char>{};
+		data.resize(limit);
+		auto current_position = 0zu;
+		while (current_position != data.size()) {
+			auto current_count = std::min(limit, data.size() - current_position);
+			auto current_count_actual = Dependency::runtime::web::$ssize_t{};
+			current_count_actual = Dependency::runtime::web::$read(
+				native_handle,
+				data.data() + current_position,
+				current_count
+			);
+			assert_test(current_count_actual != -1z);
+			current_count = static_cast<std::size_t>(current_count_actual);
+			current_position += current_count;
+			data.resize(current_position);
+		}
+		text = std::string{data.data(), current_position};
 		#endif
 		return;
 	}
@@ -130,34 +158,34 @@ export namespace Twinning::Shell::Interaction {
 		std::string const &   text,
 		std::size_t const &   limit
 	) -> void {
-		#if defined M_system_windows
-		auto state_b = Dependency::system::win32::$BOOL{};
-		auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
+		#if defined M_runtime_win32
+		auto state_b = Dependency::runtime::win32::$BOOL{};
+		auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
 		auto data = std::string_view{text.data(), text.size()};
 		auto current_position = 0zu;
 		while (current_position != data.size()) {
 			auto current_count = std::min(limit, data.size() - current_position);
-			auto current_count_actual = Dependency::system::win32::$DWORD{};
-			state_b = Dependency::system::win32::$WriteFile(
+			auto current_count_actual = Dependency::runtime::win32::$DWORD{};
+			state_b = Dependency::runtime::win32::$WriteFile(
 				native_handle,
 				data.data() + current_position,
-				static_cast<Dependency::system::win32::$DWORD>(current_count),
+				static_cast<Dependency::runtime::win32::$DWORD>(current_count),
 				&current_count_actual,
 				nullptr
 			);
-			assert_test(state_b != Dependency::system::win32::$FALSE);
+			assert_test(state_b != Dependency::runtime::win32::$FALSE);
 			assert_test(static_cast<std::size_t>(current_count_actual) == current_count);
 			current_position += current_count;
 		}
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		auto native_handle = static_cast<int>(handle);
 		auto data = std::string_view{text.data(), text.size()};
 		auto current_position = 0zu;
 		while (current_position != data.size()) {
 			auto current_count = std::min(limit, data.size() - current_position);
-			auto current_count_actual = Dependency::system::posix::$ssize_t{};
-			current_count_actual = Dependency::system::posix::$write(
+			auto current_count_actual = Dependency::runtime::posix::$ssize_t{};
+			current_count_actual = Dependency::runtime::posix::$write(
 				native_handle,
 				text.data() + current_position,
 				current_count
@@ -167,8 +195,22 @@ export namespace Twinning::Shell::Interaction {
 			current_position += current_count;
 		}
 		#endif
-		#if defined M_system_web
-		throw std::runtime_error{"unimplemented"};
+		#if defined M_runtime_web
+		auto native_handle = static_cast<int>(handle);
+		auto data = std::string_view{text.data(), text.size()};
+		auto current_position = 0zu;
+		while (current_position != data.size()) {
+			auto current_count = std::min(limit, data.size() - current_position);
+			auto current_count_actual = Dependency::runtime::web::$ssize_t{};
+			current_count_actual = Dependency::runtime::web::$write(
+				native_handle,
+				text.data() + current_position,
+				current_count
+			);
+			assert_test(current_count_actual != -1z);
+			assert_test(static_cast<std::size_t>(current_count_actual) == current_count);
+			current_position += current_count;
+		}
 		#endif
 		return;
 	}
@@ -180,33 +222,33 @@ export namespace Twinning::Shell::Interaction {
 		std::string &         text,
 		std::size_t const &   limit
 	) -> void {
-		#if defined M_system_windows
-		auto state_b = Dependency::system::win32::$BOOL{};
-		auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
+		#if defined M_runtime_win32
+		auto state_b = Dependency::runtime::win32::$BOOL{};
+		auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
 		auto data = std::vector<wchar_t>{};
 		data.resize(limit);
 		auto current_position = 0zu;
 		while (current_position != data.size()) {
 			auto current_count = std::min(limit, data.size() - current_position);
-			auto current_count_actual = Dependency::system::win32::$DWORD{};
-			state_b = Dependency::system::win32::$ReadConsoleW(
+			auto current_count_actual = Dependency::runtime::win32::$DWORD{};
+			state_b = Dependency::runtime::win32::$ReadConsoleW(
 				native_handle,
 				data.data() + current_position,
-				static_cast<Dependency::system::win32::$DWORD>(current_count),
+				static_cast<Dependency::runtime::win32::$DWORD>(current_count),
 				&current_count_actual,
 				nullptr
 			);
-			assert_test(state_b != Dependency::system::win32::$FALSE);
+			assert_test(state_b != Dependency::runtime::win32::$FALSE);
 			current_count = static_cast<std::size_t>(current_count_actual);
 			current_position += current_count;
 			data.resize(current_position);
 		}
 		text = SystemNativeString::from_native(std::wstring_view{data.data(), current_position});
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		read_file(handle, text, limit);
 		#endif
-		#if defined M_system_web
+		#if defined M_runtime_web
 		read_file(handle, text, limit);
 		#endif
 		return;
@@ -217,30 +259,30 @@ export namespace Twinning::Shell::Interaction {
 		std::string const &   text,
 		std::size_t const &   limit
 	) -> void {
-		#if defined M_system_windows
-		auto state_b = Dependency::system::win32::$BOOL{};
-		auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
+		#if defined M_runtime_win32
+		auto state_b = Dependency::runtime::win32::$BOOL{};
+		auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
 		auto data = SystemNativeString::to_native(text, false);
 		auto current_position = 0zu;
 		while (current_position != data.size()) {
 			auto current_count = std::min(limit, data.size() - current_position);
-			auto current_count_actual = Dependency::system::win32::$DWORD{};
-			state_b = Dependency::system::win32::$WriteConsoleW(
+			auto current_count_actual = Dependency::runtime::win32::$DWORD{};
+			state_b = Dependency::runtime::win32::$WriteConsoleW(
 				native_handle,
 				data.data() + current_position,
-				static_cast<Dependency::system::win32::$DWORD>(current_count),
+				static_cast<Dependency::runtime::win32::$DWORD>(current_count),
 				&current_count_actual,
 				nullptr
 			);
-			assert_test(state_b != Dependency::system::win32::$FALSE);
+			assert_test(state_b != Dependency::runtime::win32::$FALSE);
 			assert_test(static_cast<std::size_t>(current_count_actual) == current_count);
 			current_position += current_count;
 		}
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		write_file(handle, text, limit);
 		#endif
-		#if defined M_system_web
+		#if defined M_runtime_web
 		write_file(handle, text, limit);
 		#endif
 		return;
@@ -252,12 +294,12 @@ export namespace Twinning::Shell::Interaction {
 
 	inline auto configure_locale(
 	) -> void {
-		#if defined M_system_windows
-		Dependency::system::win32::$SetProcessPreferredUILanguages(Dependency::system::win32::$MUI_LANGUAGE_NAME, L"en-US\0\0", nullptr);
+		#if defined M_runtime_win32
+		Dependency::runtime::win32::$SetProcessPreferredUILanguages(Dependency::runtime::win32::$MUI_LANGUAGE_NAME, L"en-US\0\0", nullptr);
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		#endif
-		#if defined M_system_web
+		#if defined M_runtime_web
 		#endif
 		std::locale::global(std::locale::classic());
 		return;
@@ -269,21 +311,21 @@ export namespace Twinning::Shell::Interaction {
 	) -> void {
 		auto handle = get_handle(is_input, is_output);
 		if (check_mode(handle)) {
-			#if defined M_system_windows
-			auto state_b = Dependency::system::win32::$BOOL{};
-			auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
-			auto native_handle_mode = Dependency::system::win32::$DWORD{};
-			state_b = Dependency::system::win32::$GetConsoleMode(native_handle, &native_handle_mode);
-			assert_test(state_b != Dependency::system::win32::$FALSE);
+			#if defined M_runtime_win32
+			auto state_b = Dependency::runtime::win32::$BOOL{};
+			auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
+			auto native_handle_mode = Dependency::runtime::win32::$DWORD{};
+			state_b = Dependency::runtime::win32::$GetConsoleMode(native_handle, &native_handle_mode);
+			assert_test(state_b != Dependency::runtime::win32::$FALSE);
 			if (is_output) {
-				native_handle_mode |= Dependency::system::win32::$ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+				native_handle_mode |= Dependency::runtime::win32::$ENABLE_VIRTUAL_TERMINAL_PROCESSING;
 			}
-			state_b = Dependency::system::win32::$SetConsoleMode(native_handle, native_handle_mode);
-			assert_test(state_b != Dependency::system::win32::$FALSE);
+			state_b = Dependency::runtime::win32::$SetConsoleMode(native_handle, native_handle_mode);
+			assert_test(state_b != Dependency::runtime::win32::$FALSE);
 			#endif
-			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+			#if defined M_runtime_posix
 			#endif
-			#if defined M_system_web
+			#if defined M_runtime_web
 			#endif
 		}
 		return;

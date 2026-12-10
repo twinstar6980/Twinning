@@ -1,6 +1,6 @@
 import '/common.dart';
 import '/utility/convert_helper.dart';
-import 'package:collection/collection.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
 
 // ----------------
 

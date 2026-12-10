@@ -11,10 +11,10 @@ import '/view/popcap_animation_viewer/configuration.dart';
 import '/view/popcap_animation_viewer/option.dart';
 import '/view/popcap_animation_viewer/model.dart' as model;
 import '/view/popcap_animation_viewer/visual_helper.dart';
-import 'dart:ui' as lib;
-import 'dart:math' as lib;
-import 'dart:async' as lib;
-import 'package:collection/collection.dart' as lib;
+import '/dependency/dart/ui.dart' as lib;
+import '/dependency/dart/math.dart' as lib;
+import '/dependency/dart/async.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
 
 // ----------------
 

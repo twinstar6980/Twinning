@@ -9,7 +9,7 @@ import '/view/home/launcher_panel.dart';
 import '/view/home/onboarding_panel.dart';
 import '/view/home/setting_panel.dart';
 import '/view/home/module_page.dart';
-import 'package:collection/collection.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
 
 // ----------------
 

@@ -2,7 +2,7 @@ import '/common.dart';
 import '/utility/vdf_type.dart';
 import '/utility/storage_path.dart';
 import '/utility/storage_helper.dart';
-import 'package:vdf/vdf.dart' as lib;
+import '/dependency/package/vdf.dart' as lib;
 
 // ----------------
 

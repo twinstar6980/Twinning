@@ -43,6 +43,12 @@ target('kernel', function()
 		'dependency.quickjs_ng',
 		{}
 	)
+	if list_contain(manifest.runtime, 'web') then
+		add_ldflags(
+			'-sSIDE_MODULE=1',
+			{ private = true }
+		)
+	end
 	on_load(function(target)
 		import('common.xmake.utility')
 		utility.apply_condition_definition_basic(target)

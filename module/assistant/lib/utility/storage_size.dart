@@ -1,6 +1,6 @@
 import '/common.dart';
 import '/utility/convert_helper.dart';
-import 'dart:math' as lib;
+import '/dependency/dart/math.dart' as lib;
 
 // ----------------
 

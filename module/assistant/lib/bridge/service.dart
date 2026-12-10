@@ -1,6 +1,6 @@
 import '/common.dart'; // ignore: unused_import
 import '/bridge/data.dart';
-import 'dart:ffi' as lib;
+import '/dependency/dart/ffi.dart' as lib;
 
 // ----------------
 

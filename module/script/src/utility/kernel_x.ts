@@ -560,7 +560,7 @@ namespace Twinning.Script.KernelX {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						let ripe_size_bound = Kernel.Size.default();
-						Kernel.Tool.Data.Compression.Deflate.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Deflate.Container.value(container), Kernel.Integer.value(window_exponent), Kernel.Integer.value(memory_level));
+						Kernel.Tool.Data.Compression.Deflate.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Deflate.Container.value(container), Kernel.Integer.value(level), Kernel.Integer.value(window_exponent), Kernel.Integer.value(memory_level), Kernel.Tool.Data.Compression.Deflate.StrategyMode.value(strategy_mode));
 						let ripe = Kernel.Binary.build(ripe_size_bound);
 						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						Kernel.Tool.Data.Compression.Deflate.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Deflate.Container.value(container), Kernel.Integer.value(level), Kernel.Integer.value(window_exponent), Kernel.Integer.value(memory_level), Kernel.Tool.Data.Compression.Deflate.StrategyMode.value(strategy_mode));
@@ -634,6 +634,49 @@ namespace Twinning.Script.KernelX {
 
 				}
 
+				export namespace Bzip3 {
+
+					const ContainerX = ['none'] as const;
+
+					export type Container = typeof ContainerX[number];
+
+					export const ContainerE = [...ContainerX];
+
+					// ----------------
+
+					export function compress_fs(
+						raw_file: StoragePath,
+						ripe_file: StoragePath,
+						container: Container,
+						block_size: bigint,
+					): void {
+						let raw = StorageHelper.read_file_data(raw_file);
+						let ripe_size_bound = Kernel.Size.default();
+						Kernel.Tool.Data.Compression.Bzip3.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Bzip3.Container.value(container));
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						Kernel.Tool.Data.Compression.Bzip3.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Bzip3.Container.value(container), Kernel.Integer.value(block_size));
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
+						return;
+					}
+
+					export function uncompress_fs(
+						raw_file: StoragePath,
+						ripe_file: StoragePath,
+						container: Container,
+						raw_buffer: Kernel.BinaryView,
+					): void {
+						let ripe = StorageHelper.read_file_data(ripe_file);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
+						Kernel.Tool.Data.Compression.Bzip3.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Bzip3.Container.value(container));
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
+						return;
+					}
+
+				}
+
 				export namespace Lzma1 {
 
 					const ContainerX = ['alone'] as const;
@@ -655,6 +698,11 @@ namespace Twinning.Script.KernelX {
 						ripe_file: StoragePath,
 						container: Container,
 						level: Level,
+						dictionary_size: bigint,
+						literal_context: bigint,
+						literal_position: bigint,
+						position_bit: bigint,
+						fast_byte: bigint,
 					): void {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
@@ -662,7 +710,7 @@ namespace Twinning.Script.KernelX {
 						let ripe = Kernel.Binary.build(ripe_size_bound);
 						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
-						Kernel.Tool.Data.Compression.Lzma1.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzma1.Container.value(container), Kernel.Integer.value(level));
+						Kernel.Tool.Data.Compression.Lzma1.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzma1.Container.value(container), Kernel.Integer.value(level), Kernel.Integer.value(dictionary_size), Kernel.Integer.value(literal_context), Kernel.Integer.value(literal_position), Kernel.Integer.value(position_bit), Kernel.Integer.value(fast_byte));
 						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
@@ -734,7 +782,7 @@ namespace Twinning.Script.KernelX {
 
 				export namespace Lz4 {
 
-					const ContainerX = ['none'] as const;
+					const ContainerX = ['none', 'frame'] as const;
 
 					export type Container = typeof ContainerX[number];
 
@@ -746,6 +794,9 @@ namespace Twinning.Script.KernelX {
 						raw_file: StoragePath,
 						ripe_file: StoragePath,
 						container: Container,
+						use_high: boolean,
+						acceleration: bigint,
+						level: bigint,
 					): void {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
@@ -753,7 +804,7 @@ namespace Twinning.Script.KernelX {
 						let ripe = Kernel.Binary.build(ripe_size_bound);
 						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
-						Kernel.Tool.Data.Compression.Lz4.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lz4.Container.value(container));
+						Kernel.Tool.Data.Compression.Lz4.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lz4.Container.value(container), Kernel.Boolean.value(use_high), Kernel.Integer.value(acceleration), Kernel.Integer.value(level));
 						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
@@ -782,20 +833,79 @@ namespace Twinning.Script.KernelX {
 
 					export const ContainerE = [...ContainerX];
 
+					const SeriesX = ['v1', 'v1a', 'v1b', 'v1c', 'v1f', 'v1x', 'v1y', 'v1z', 'v2a'] as const;
+
+					export type Series = typeof SeriesX[number];
+
+					export const SeriesE = [...SeriesX];
+
+					const AlgorithmX = ['v1', 'v999'] as const;
+
+					export type Algorithm = typeof AlgorithmX[number];
+
+					export const AlgorithmE = [...AlgorithmX];
+
 					// ----------------
 
 					export function compress_fs(
 						raw_file: StoragePath,
 						ripe_file: StoragePath,
 						container: Container,
+						series: Series,
+						algorithm: Algorithm,
+						level: bigint,
 					): void {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
-						Kernel.Tool.Data.Compression.Lzo.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Lzo.Container.value(container));
+						Kernel.Tool.Data.Compression.Lzo.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Lzo.Container.value(container), Kernel.Tool.Data.Compression.Lzo.Series.value(series), Kernel.Tool.Data.Compression.Lzo.Algorithm.value(algorithm), Kernel.Integer.value(level));
 						let ripe = Kernel.Binary.build(ripe_size_bound);
 						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
-						Kernel.Tool.Data.Compression.Lzo.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzo.Container.value(container));
+						Kernel.Tool.Data.Compression.Lzo.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzo.Container.value(container), Kernel.Tool.Data.Compression.Lzo.Series.value(series), Kernel.Tool.Data.Compression.Lzo.Algorithm.value(algorithm), Kernel.Integer.value(level));
+						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
+						return;
+					}
+
+					export function uncompress_fs(
+						raw_file: StoragePath,
+						ripe_file: StoragePath,
+						container: Container,
+						series: Series,
+						raw_buffer: Kernel.BinaryView,
+					): void {
+						let ripe = StorageHelper.read_file_data(ripe_file);
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
+						Kernel.Tool.Data.Compression.Lzo.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzo.Container.value(container), Kernel.Tool.Data.Compression.Lzo.Series.value(series));
+						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
+						return;
+					}
+
+				}
+
+				export namespace Lizard {
+
+					const ContainerX = ['none'] as const;
+
+					export type Container = typeof ContainerX[number];
+
+					export const ContainerE = [...ContainerX];
+
+					// ----------------
+
+					export function compress_fs(
+						raw_file: StoragePath,
+						ripe_file: StoragePath,
+						container: Container,
+						level: bigint,
+					): void {
+						let raw = StorageHelper.read_file_data(raw_file);
+						let ripe_size_bound = Kernel.Size.default();
+						Kernel.Tool.Data.Compression.Lizard.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Lizard.Container.value(container));
+						let ripe = Kernel.Binary.build(ripe_size_bound);
+						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
+						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
+						Kernel.Tool.Data.Compression.Lizard.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lizard.Container.value(container), Kernel.Integer.value(level));
 						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
@@ -809,7 +919,7 @@ namespace Twinning.Script.KernelX {
 						let ripe = StorageHelper.read_file_data(ripe_file);
 						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
 						let raw_stream = Kernel.BinaryStreamView.build(raw_buffer);
-						Kernel.Tool.Data.Compression.Lzo.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lzo.Container.value(container));
+						Kernel.Tool.Data.Compression.Lizard.Uncompress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Lizard.Container.value(container));
 						StorageHelper.write_file_data(raw_file, raw_stream.split_taken().view());
 						return;
 					}
@@ -824,20 +934,29 @@ namespace Twinning.Script.KernelX {
 
 					export const ContainerE = [...ContainerX];
 
+					const ModeX = ['generic', 'text', 'font'] as const;
+
+					export type Mode = typeof ModeX[number];
+
+					export const ModeE = [...ModeX];
+
 					// ----------------
 
 					export function compress_fs(
 						raw_file: StoragePath,
 						ripe_file: StoragePath,
 						container: Container,
+						quality: bigint,
+						window: bigint,
+						mode: Mode,
 					): void {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
-						Kernel.Tool.Data.Compression.Brotli.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Brotli.Container.value(container));
+						Kernel.Tool.Data.Compression.Brotli.Compress.estimate(raw.size(), ripe_size_bound, Kernel.Tool.Data.Compression.Brotli.Container.value(container), Kernel.Integer.value(quality));
 						let ripe = Kernel.Binary.build(ripe_size_bound);
 						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
-						Kernel.Tool.Data.Compression.Brotli.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Brotli.Container.value(container));
+						Kernel.Tool.Data.Compression.Brotli.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Brotli.Container.value(container), Kernel.Integer.value(quality), Kernel.Integer.value(window), Kernel.Tool.Data.Compression.Brotli.Mode.value(mode));
 						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}
@@ -902,7 +1021,7 @@ namespace Twinning.Script.KernelX {
 
 				export namespace Zstd {
 
-					const ContainerX = ['none'] as const;
+					const ContainerX = ['frame'] as const;
 
 					export type Container = typeof ContainerX[number];
 
@@ -914,6 +1033,7 @@ namespace Twinning.Script.KernelX {
 						raw_file: StoragePath,
 						ripe_file: StoragePath,
 						container: Container,
+						level: bigint,
 					): void {
 						let raw = StorageHelper.read_file_data(raw_file);
 						let ripe_size_bound = Kernel.Size.default();
@@ -921,7 +1041,7 @@ namespace Twinning.Script.KernelX {
 						let ripe = Kernel.Binary.build(ripe_size_bound);
 						let raw_stream = Kernel.BinaryStreamView.build(raw.view());
 						let ripe_stream = Kernel.BinaryStreamView.build(ripe.view());
-						Kernel.Tool.Data.Compression.Zstd.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Zstd.Container.value(container));
+						Kernel.Tool.Data.Compression.Zstd.Compress.process(raw_stream, ripe_stream, Kernel.Tool.Data.Compression.Zstd.Container.value(container), Kernel.Integer.value(level));
 						StorageHelper.write_file_data(ripe_file, ripe_stream.split_taken().view());
 						return;
 					}

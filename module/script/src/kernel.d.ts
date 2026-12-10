@@ -1,6 +1,6 @@
 /**
  * JavaScript interface of Kernel
- * @version 156
+ * @version 160
  */
 declare namespace Twinning.Kernel {
 
@@ -1797,15 +1797,19 @@ declare namespace Twinning.Kernel {
 						 * @param raw_size 原始数据尺寸
 						 * @param ripe_size_bound 成品数据尺寸上限
 						 * @param container 容器
+						 * @param level 压缩级别(0~9)
 						 * @param window_exponent 窗口尺寸幂次(8~15)
 						 * @param memory_level 内存级别(1~9)
+						 * @param strategy_mode 策略模式
 						 */
 						function estimate(
 							raw_size: Size,
 							ripe_size_bound: Size,
 							container: Container,
+							level: Integer,
 							window_exponent: Integer,
 							memory_level: Integer,
+							strategy_mode: StrategyMode,
 						): Void;
 
 					}
@@ -1911,13 +1915,13 @@ declare namespace Twinning.Kernel {
 
 				}
 
-				/** Lzma1 */
-				namespace Lzma1 {
+				/** Bzip3 */
+				namespace Bzip3 {
 
 					/** 容器 */
 					class Container {
 
-						private _Tool_Data_Compress_Lzma1_Container;
+						private _Tool_Data_Compress_Bzip3_Container;
 
 						// ----------------
 
@@ -1927,7 +1931,7 @@ declare namespace Twinning.Kernel {
 
 						// ----------------
 
-						static Value: 'alone';
+						static Value: 'none';
 
 						static value(it: typeof Container.Value): Container;
 
@@ -1945,13 +1949,13 @@ declare namespace Twinning.Kernel {
 						 * @param raw 原始数据
 						 * @param ripe 成品数据
 						 * @param container 容器
-						 * @param level 压缩级别(0~9)
+						 * @param block_size 块尺寸(1~128MB)
 						 */
 						function process(
 							raw: InputBinaryStreamView,
 							ripe: OutputBinaryStreamView,
 							container: Container,
-							level: Integer,
+							block_size: Integer,
 						): Void;
 
 						/**
@@ -1988,6 +1992,92 @@ declare namespace Twinning.Kernel {
 				}
 
 				/** Lzma1 */
+				namespace Lzma1 {
+
+					/** 容器 */
+					class Container {
+
+						private _Tool_Data_Compress_Lzma1_Container;
+
+						// ----------------
+
+						static default(): Container;
+
+						static copy(it: Container): Container;
+
+						// ----------------
+
+						static Value: 'alone';
+
+						static value(it: typeof Container.Value): Container;
+
+						get value(): typeof Container.Value;
+
+						set value(it: typeof Container.Value);
+
+					}
+
+					/** 压缩 */
+					namespace Compress {
+
+						/**
+						 * 压缩
+						 * @param raw 原始数据
+						 * @param ripe 成品数据
+						 * @param container 容器
+						 * @param level 压缩级别(0~9)
+						 * @param dictionary_size 字典尺寸(-1或4K~128M)
+						 * @param literal_context 字面量上下文(-1或0~8)
+						 * @param literal_position 字面量位置(-1或0~4)
+						 * @param position_bit 位置位(-1或0~4)
+						 * @param fast_byte 快速字节(-1或0~255)
+						 */
+						function process(
+							raw: InputBinaryStreamView,
+							ripe: OutputBinaryStreamView,
+							container: Container,
+							level: Integer,
+							dictionary_size: Integer,
+							literal_context: Integer,
+							literal_position: Integer,
+							position_bit: Integer,
+							fast_byte: Integer,
+						): Void;
+
+						/**
+						 * 计算成品数据尺寸上限
+						 * @param raw_size 原始数据尺寸
+						 * @param ripe_size_bound 成品数据尺寸上限
+						 * @param container 容器
+						 */
+						function estimate(
+							raw_size: Size,
+							ripe_size_bound: Size,
+							container: Container,
+						): Void;
+
+					}
+
+					/** 解压 */
+					namespace Uncompress {
+
+						/**
+						 * 解压
+						 * @param raw 原始数据
+						 * @param ripe 成品数据
+						 * @param container 容器
+						 */
+						function process(
+							raw: OutputBinaryStreamView,
+							ripe: InputBinaryStreamView,
+							container: Container,
+						): Void;
+
+					}
+
+				}
+
+				/** Lzma2 */
 				namespace Lzma2 {
 
 					/** 容器 */
@@ -2079,7 +2169,7 @@ declare namespace Twinning.Kernel {
 
 						// ----------------
 
-						static Value: 'none';
+						static Value: 'none' | 'frame';
 
 						static value(it: typeof Container.Value): Container;
 
@@ -2097,11 +2187,17 @@ declare namespace Twinning.Kernel {
 						 * @param raw 原始数据
 						 * @param ripe 成品数据
 						 * @param container 容器
+						 * @param use_high 是否使用高压缩比模式
+						 * @param acceleration 加速比(1~65537，fast模式使用)
+						 * @param level 压缩级别(1~12，high模式使用)
 						 */
 						function process(
 							raw: InputBinaryStreamView,
 							ripe: OutputBinaryStreamView,
 							container: Container,
+							use_high: Boolean,
+							acceleration: Integer,
+							level: Integer,
 						): Void;
 
 						/**
@@ -2163,6 +2259,52 @@ declare namespace Twinning.Kernel {
 
 					}
 
+					/** 系列 */
+					class Series {
+
+						private _Tool_Data_Compress_Lzo_Series;
+
+						// ----------------
+
+						static default(): Series;
+
+						static copy(it: Series): Series;
+
+						// ----------------
+
+						static Value: 'v1' | 'v1a' | 'v1b' | 'v1c' | 'v1f' | 'v1x' | 'v1y' | 'v1z' | 'v2a';
+
+						static value(it: typeof Series.Value): Series;
+
+						get value(): typeof Series.Value;
+
+						set value(it: typeof Series.Value);
+
+					}
+
+					/** 算法 */
+					class Algorithm {
+
+						private _Tool_Data_Compress_Lzo_Algorithm;
+
+						// ----------------
+
+						static default(): Algorithm;
+
+						static copy(it: Algorithm): Algorithm;
+
+						// ----------------
+
+						static Value: 'v1' | 'v999';
+
+						static value(it: typeof Algorithm.Value): Algorithm;
+
+						get value(): typeof Algorithm.Value;
+
+						set value(it: typeof Algorithm.Value);
+
+					}
+
 					/** 压缩 */
 					namespace Compress {
 
@@ -2171,11 +2313,101 @@ declare namespace Twinning.Kernel {
 						 * @param raw 原始数据
 						 * @param ripe 成品数据
 						 * @param container 容器
+						 * @param series 系列
+						 * @param algorithm 算法
+						 * @param level 压缩级别
 						 */
 						function process(
 							raw: InputBinaryStreamView,
 							ripe: OutputBinaryStreamView,
 							container: Container,
+							series: Series,
+							algorithm: Algorithm,
+							level: Integer,
+						): Void;
+
+						/**
+						 * 计算成品数据尺寸上限
+						 * @param raw_size 原始数据尺寸
+						 * @param ripe_size_bound 成品数据尺寸上限
+						 * @param container 容器
+						 * @param series 系列
+						 * @param algorithm 算法
+						 * @param level 压缩级别
+						 */
+						function estimate(
+							raw_size: Size,
+							ripe_size_bound: Size,
+							container: Container,
+							series: Series,
+							algorithm: Algorithm,
+							level: Integer,
+						): Void;
+
+					}
+
+					/** 解压 */
+					namespace Uncompress {
+
+						/**
+						 * 解压
+						 * @param raw 原始数据
+						 * @param ripe 成品数据
+						 * @param container 容器
+						 * @param series 系列
+						 */
+						function process(
+							raw: OutputBinaryStreamView,
+							ripe: InputBinaryStreamView,
+							container: Container,
+							series: Series,
+						): Void;
+
+					}
+
+				}
+
+				/** Lizard */
+				namespace Lizard {
+
+					/** 容器 */
+					class Container {
+
+						private _Tool_Data_Compress_Lizard_Container;
+
+						// ----------------
+
+						static default(): Container;
+
+						static copy(it: Container): Container;
+
+						// ----------------
+
+						static Value: 'none';
+
+						static value(it: typeof Container.Value): Container;
+
+						get value(): typeof Container.Value;
+
+						set value(it: typeof Container.Value);
+
+					}
+
+					/** 压缩 */
+					namespace Compress {
+
+						/**
+						 * 压缩
+						 * @param raw 原始数据
+						 * @param ripe 成品数据
+						 * @param container 容器
+						 * @param level 压缩级别
+						 */
+						function process(
+							raw: InputBinaryStreamView,
+							ripe: OutputBinaryStreamView,
+							container: Container,
+							level: Integer,
 						): Void;
 
 						/**
@@ -2237,6 +2469,29 @@ declare namespace Twinning.Kernel {
 
 					}
 
+					/** 模式 */
+					class Mode {
+
+						private _Tool_Data_Compress_Brotli_Mode;
+
+						// ----------------
+
+						static default(): Mode;
+
+						static copy(it: Mode): Mode;
+
+						// ----------------
+
+						static Value: 'generic' | 'text' | 'font';
+
+						static value(it: typeof Mode.Value): Mode;
+
+						get value(): typeof Mode.Value;
+
+						set value(it: typeof Mode.Value);
+
+					}
+
 					/** 压缩 */
 					namespace Compress {
 
@@ -2245,11 +2500,17 @@ declare namespace Twinning.Kernel {
 						 * @param raw 原始数据
 						 * @param ripe 成品数据
 						 * @param container 容器
+						 * @param quality 质量(0~11)
+						 * @param window 窗口尺寸指数(10~24)
+						 * @param mode 模式
 						 */
 						function process(
 							raw: InputBinaryStreamView,
 							ripe: OutputBinaryStreamView,
 							container: Container,
+							quality: Integer,
+							window: Integer,
+							mode: Mode,
 						): Void;
 
 						/**
@@ -2257,11 +2518,13 @@ declare namespace Twinning.Kernel {
 						 * @param raw_size 原始数据尺寸
 						 * @param ripe_size_bound 成品数据尺寸上限
 						 * @param container 容器
+						 * @param quality 质量(0~11)
 						 */
 						function estimate(
 							raw_size: Size,
 							ripe_size_bound: Size,
 							container: Container,
+							quality: Integer,
 						): Void;
 
 					}
@@ -2375,7 +2638,7 @@ declare namespace Twinning.Kernel {
 
 						// ----------------
 
-						static Value: 'none';
+						static Value: 'frame';
 
 						static value(it: typeof Container.Value): Container;
 
@@ -2393,11 +2656,13 @@ declare namespace Twinning.Kernel {
 						 * @param raw 原始数据
 						 * @param ripe 成品数据
 						 * @param container 容器
+						 * @param level 压缩级别
 						 */
 						function process(
 							raw: InputBinaryStreamView,
 							ripe: OutputBinaryStreamView,
 							container: Container,
+							level: Integer,
 						): Void;
 
 						/**

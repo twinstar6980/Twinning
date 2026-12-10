@@ -1,7 +1,7 @@
 import '/common.dart';
 import '/utility/convert_helper.dart';
-import 'package:collection/collection.dart' as lib;
-import 'package:flutter/foundation.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
+import '/dependency/flutter/foundation.dart' as lib;
 
 // ----------------
 
@@ -315,7 +315,7 @@ class StoragePath {
     if (SystemChecker.isWindows) {
       mappedStyle = .windows;
     }
-    if (SystemChecker.isLinux || SystemChecker.isMacintosh || SystemChecker.isAndroid || SystemChecker.isIphone) {
+    if (SystemChecker.isLinux || SystemChecker.isMacintosh || SystemChecker.isAndroid || SystemChecker.isIphone || SystemChecker.isWeb) {
       mappedStyle = .posix;
     }
     return this.emit(style: mappedStyle!, rectify: true);

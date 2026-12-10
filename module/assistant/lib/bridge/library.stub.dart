@@ -1,6 +1,5 @@
 import '/common.dart';
 import '/utility/storage_path.dart';
-import '/bridge/service.dart';
 
 // ----------------
 
@@ -39,7 +38,7 @@ class Library {
 
   // ----------------
 
-  Service symbol(
+  dynamic symbol(
   ) {
     throw UnsupportedException();
   }

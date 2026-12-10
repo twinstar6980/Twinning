@@ -7,7 +7,7 @@ import '/utility/miscellaneous_helper.dart';
 import '/widget/export.dart';
 import '/view/core_task_worker/submission_type.dart';
 import '/view/core_task_worker/value_expression.dart';
-import 'package:collection/collection.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
 
 // ----------------
 

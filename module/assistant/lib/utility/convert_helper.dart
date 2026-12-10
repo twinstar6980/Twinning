@@ -1,10 +1,10 @@
 import '/common.dart';
-import 'dart:async' as lib;
-import 'dart:typed_data' as lib;
-import 'dart:math' as lib;
-import 'dart:ui' as lib;
-import 'package:decimal/decimal.dart' as lib;
-import 'package:stack_trace/stack_trace.dart' as lib;
+import '/dependency/dart/async.dart' as lib;
+import '/dependency/dart/typed_data.dart' as lib;
+import '/dependency/dart/math.dart' as lib;
+import '/dependency/dart/ui.dart' as lib;
+import '/dependency/package/decimal.dart' as lib;
+import '/dependency/package/stack_trace.dart' as lib;
 
 // ----------------
 

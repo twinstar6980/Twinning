@@ -2,7 +2,7 @@ module;
 
 // ReSharper disable IdentifierTypo CppInconsistentNaming
 
-#if defined M_system_windows
+#if defined M_runtime_win32
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Weverything"
@@ -14,11 +14,11 @@ module;
 
 #endif
 
-export module twinning.kernel.dependency.system.win32;
+export module twinning.kernel.dependency.runtime.win32;
 
-#if defined M_system_windows
+#if defined M_runtime_win32
 
-export namespace Twinning::Kernel::Dependency::system::win32 {
+export namespace Twinning::Kernel::Dependency::runtime::win32 {
 
 	using $BOOL = BOOL;
 

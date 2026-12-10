@@ -1,11 +1,11 @@
 import '/common.dart';
 import '/widget/common.dart';
-import 'dart:ui' as lib;
-import 'package:flutter/gestures.dart' as lib;
-import 'package:flutter/rendering.dart' as lib;
-import 'package:flutter/widgets.dart' as widgets;
-import 'package:material_ui/material_ui.dart' as material;
-import 'package:single_child_two_dimensional_scroll_view/single_child_two_dimensional_scroll_view.dart' as lib;
+import '/dependency/dart/ui.dart' as lib;
+import '/dependency/flutter/gestures.dart' as lib;
+import '/dependency/flutter/rendering.dart' as lib;
+import '/dependency/flutter/widgets.dart' as widgets;
+import '/dependency/package/material_ui.dart' as material;
+import '/dependency/package/single_child_two_dimensional_scroll_view.dart' as lib;
 
 // ----------------
 

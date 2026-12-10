@@ -7,9 +7,9 @@ import '/utility/vdf_helper.dart';
 import '/utility/platform_integration_manager.dart';
 import '/widget/export.dart';
 import '/view/core_task_worker/forward_helper.dart' as core_task_worker;
-import 'dart:ui' as lib;
-import 'dart:typed_data' as lib;
-import 'package:collection/collection.dart' as lib;
+import '/dependency/dart/ui.dart' as lib;
+import '/dependency/dart/typed_data.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
 
 // ----------------
 

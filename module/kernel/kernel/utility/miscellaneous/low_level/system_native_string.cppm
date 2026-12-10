@@ -4,9 +4,9 @@ module;
 #include "kernel/utility/miscellaneous/low_level/common.hpp"
 
 export module twinning.kernel.utility.miscellaneous.low_level.system_native_string;
-import twinning.kernel.dependency.system.win32;
-import twinning.kernel.dependency.system.posix;
-import twinning.kernel.dependency.system.web;
+import twinning.kernel.dependency.runtime.win32;
+import twinning.kernel.dependency.runtime.posix;
+import twinning.kernel.dependency.runtime.web;
 
 export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 
@@ -32,7 +32,7 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 
 	#pragma region native
 
-	#if defined M_system_windows
+	#if defined M_runtime_win32
 
 	inline auto to_wide(
 		std::string_view const & generic,
@@ -46,9 +46,9 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 			auto size = std::size_t{};
 			assert_test(generic.size() <= static_cast<std::size_t>(std::numeric_limits<int>::max()));
 			size = static_cast<std::size_t>(
-				Dependency::system::win32::$MultiByteToWideChar(
-					Dependency::system::win32::$CP_UTF8,
-					Dependency::system::win32::$MB_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$MultiByteToWideChar(
+					Dependency::runtime::win32::$CP_UTF8,
+					Dependency::runtime::win32::$MB_ERR_INVALID_CHARS,
 					generic.data(),
 					static_cast<int>(generic.size()),
 					nullptr,
@@ -58,9 +58,9 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 			assert_test(size != 0zu);
 			wide.resize(size);
 			size = static_cast<std::size_t>(
-				Dependency::system::win32::$MultiByteToWideChar(
-					Dependency::system::win32::$CP_UTF8,
-					Dependency::system::win32::$MB_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$MultiByteToWideChar(
+					Dependency::runtime::win32::$CP_UTF8,
+					Dependency::runtime::win32::$MB_ERR_INVALID_CHARS,
 					generic.data(),
 					static_cast<int>(generic.size()),
 					wide.data(),
@@ -80,9 +80,9 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 			auto size = std::size_t{};
 			assert_test(wide.size() <= static_cast<std::size_t>(std::numeric_limits<int>::max()));
 			size = static_cast<std::size_t>(
-				Dependency::system::win32::$WideCharToMultiByte(
-					Dependency::system::win32::$CP_UTF8,
-					Dependency::system::win32::$WC_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$WideCharToMultiByte(
+					Dependency::runtime::win32::$CP_UTF8,
+					Dependency::runtime::win32::$WC_ERR_INVALID_CHARS,
 					wide.data(),
 					static_cast<int>(wide.size()),
 					nullptr,
@@ -94,9 +94,9 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 			assert_test(size != 0zu);
 			generic.resize(size);
 			size = static_cast<std::size_t>(
-				Dependency::system::win32::$WideCharToMultiByte(
-					Dependency::system::win32::$CP_UTF8,
-					Dependency::system::win32::$WC_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$WideCharToMultiByte(
+					Dependency::runtime::win32::$CP_UTF8,
+					Dependency::runtime::win32::$WC_ERR_INVALID_CHARS,
 					wide.data(),
 					static_cast<int>(wide.size()),
 					generic.data(),
@@ -125,9 +125,9 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 			auto size = std::size_t{};
 			assert_test(wide.size() <= static_cast<std::size_t>(std::numeric_limits<int>::max()));
 			size = static_cast<std::size_t>(
-				Dependency::system::win32::$WideCharToMultiByte(
-					Dependency::system::win32::$CP_ACP,
-					Dependency::system::win32::$WC_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$WideCharToMultiByte(
+					Dependency::runtime::win32::$CP_ACP,
+					Dependency::runtime::win32::$WC_ERR_INVALID_CHARS,
 					wide.data(),
 					static_cast<int>(wide.size()),
 					nullptr,
@@ -139,9 +139,9 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 			assert_test(size != 0zu);
 			narrow.resize(size);
 			size = static_cast<std::size_t>(
-				Dependency::system::win32::$WideCharToMultiByte(
-					Dependency::system::win32::$CP_ACP,
-					Dependency::system::win32::$WC_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$WideCharToMultiByte(
+					Dependency::runtime::win32::$CP_ACP,
+					Dependency::runtime::win32::$WC_ERR_INVALID_CHARS,
 					wide.data(),
 					static_cast<int>(wide.size()),
 					narrow.data(),
@@ -163,9 +163,9 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 			auto size = std::size_t{};
 			assert_test(narrow.size() <= static_cast<std::size_t>(std::numeric_limits<int>::max()));
 			size = static_cast<std::size_t>(
-				Dependency::system::win32::$MultiByteToWideChar(
-					Dependency::system::win32::$CP_ACP,
-					Dependency::system::win32::$MB_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$MultiByteToWideChar(
+					Dependency::runtime::win32::$CP_ACP,
+					Dependency::runtime::win32::$MB_ERR_INVALID_CHARS,
 					narrow.data(),
 					static_cast<int>(narrow.size()),
 					nullptr,
@@ -175,9 +175,9 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 			assert_test(size != 0zu);
 			wide.resize(size);
 			size = static_cast<std::size_t>(
-				Dependency::system::win32::$MultiByteToWideChar(
-					Dependency::system::win32::$CP_ACP,
-					Dependency::system::win32::$MB_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$MultiByteToWideChar(
+					Dependency::runtime::win32::$CP_ACP,
+					Dependency::runtime::win32::$MB_ERR_INVALID_CHARS,
 					narrow.data(),
 					static_cast<int>(narrow.size()),
 					wide.data(),
@@ -206,7 +206,7 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 
 	#endif
 
-	#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+	#if defined M_runtime_posix
 
 	inline auto to_narrow(
 		std::string_view const & generic,
@@ -241,7 +241,7 @@ export namespace Twinning::Kernel::LowLevel::SystemNativeString {
 
 	#endif
 
-	#if defined M_system_web
+	#if defined M_runtime_web
 
 	inline auto to_narrow(
 		std::string_view const & generic,

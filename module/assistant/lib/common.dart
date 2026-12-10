@@ -1,6 +1,5 @@
-import 'dart:core' as lib;
-import 'dart:io' as lib;
-import 'package:flutter/foundation.dart' as lib;
+import '/dependency/dart/core.dart' as lib;
+import '/dependency/flutter/foundation.dart' as lib;
 
 // ----------------
 
@@ -28,7 +27,7 @@ final class ApplicationInformation {
 
   static const String identifier = 'com.twinstar.twinning.assistant';
 
-  static const String version = '222';
+  static const String version = '224';
 
   static const String name = 'Twinning Assistant';
 
@@ -40,15 +39,15 @@ final class ApplicationInformation {
 
 final class SystemChecker {
 
-  static final Boolean isWindows = lib.Platform.isWindows;
+  static final Boolean isWindows = !lib.kIsWeb && lib.defaultTargetPlatform == lib.TargetPlatform.windows;
 
-  static final Boolean isLinux = lib.Platform.isLinux;
+  static final Boolean isLinux = !lib.kIsWeb && lib.defaultTargetPlatform == lib.TargetPlatform.linux;
 
-  static final Boolean isMacintosh = lib.Platform.isMacOS;
+  static final Boolean isMacintosh = !lib.kIsWeb && lib.defaultTargetPlatform == lib.TargetPlatform.macOS;
 
-  static final Boolean isAndroid = lib.Platform.isAndroid;
+  static final Boolean isAndroid = !lib.kIsWeb && lib.defaultTargetPlatform == lib.TargetPlatform.android;
 
-  static final Boolean isIphone = lib.Platform.isIOS;
+  static final Boolean isIphone = !lib.kIsWeb && lib.defaultTargetPlatform == lib.TargetPlatform.iOS;
 
   static final Boolean isWeb = lib.kIsWeb;
 

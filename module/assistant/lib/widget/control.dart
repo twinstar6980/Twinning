@@ -2,10 +2,10 @@ import '/common.dart';
 import '/utility/system_ui_helper.dart';
 import '/widget/common.dart';
 import '/widget/container.dart';
-import 'package:flutter/services.dart' as lib;
-import 'package:flutter/rendering.dart' as lib;
-import 'package:flutter/widgets.dart' as widgets;
-import 'package:material_ui/material_ui.dart' as material;
+import '/dependency/flutter/services.dart' as lib;
+import '/dependency/flutter/rendering.dart' as lib;
+import '/dependency/flutter/widgets.dart' as widgets;
+import '/dependency/package/material_ui.dart' as material;
 
 // ----------------
 

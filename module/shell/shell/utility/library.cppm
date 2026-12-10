@@ -4,9 +4,9 @@ module;
 
 export module twinning.shell.utility.library;
 import twinning.shell.utility.system_native_string;
-import twinning.shell.dependency.system.win32;
-import twinning.shell.dependency.system.posix;
-import twinning.shell.dependency.system.web;
+import twinning.shell.dependency.runtime.win32;
+import twinning.shell.dependency.runtime.posix;
+import twinning.shell.dependency.runtime.web;
 
 export namespace Twinning::Shell::Library {
 
@@ -16,27 +16,34 @@ export namespace Twinning::Shell::Library {
 		std::string_view const & path
 	) -> std::intptr_t {
 		auto handle = std::intptr_t{-1};
-		#if defined M_system_windows
-		auto native_handle = Dependency::system::win32::$HMODULE{};
-		native_handle = Dependency::system::win32::$LoadLibraryW(
+		#if defined M_runtime_win32
+		auto native_handle = Dependency::runtime::win32::$HMODULE{};
+		native_handle = Dependency::runtime::win32::$LoadLibraryW(
 			SystemNativeString::to_native(std::string{path} + "."s, true).data()
 		);
 		if (native_handle != nullptr) {
 			handle = reinterpret_cast<std::intptr_t>(native_handle);
 		}
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		auto native_handle = std::add_pointer_t<void>{};
-		native_handle = Dependency::system::posix::$dlopen(
+		native_handle = Dependency::runtime::posix::$dlopen(
 			SystemNativeString::to_native(path, true).data(),
-			Dependency::system::posix::$RTLD_LAZY | Dependency::system::posix::$RTLD_LOCAL
+			Dependency::runtime::posix::$RTLD_LAZY | Dependency::runtime::posix::$RTLD_LOCAL
 		);
 		if (native_handle != nullptr) {
 			handle = reinterpret_cast<std::intptr_t>(native_handle);
 		}
 		#endif
-		#if defined M_system_web
-		throw std::runtime_error{"unimplemented"};
+		#if defined M_runtime_web
+		auto native_handle = std::add_pointer_t<void>{};
+		native_handle = Dependency::runtime::web::$dlopen(
+			SystemNativeString::to_native(path, true).data(),
+			Dependency::runtime::web::$RTLD_LAZY | Dependency::runtime::web::$RTLD_LOCAL
+		);
+		if (native_handle != nullptr) {
+			handle = reinterpret_cast<std::intptr_t>(native_handle);
+		}
 		#endif
 		if (handle == -1) {
 			throw std::runtime_error{std::format("Exception: could not open library '{}'"sv, path)};
@@ -48,20 +55,23 @@ export namespace Twinning::Shell::Library {
 		std::intptr_t const & handle
 	) -> void {
 		auto state = bool{};
-		#if defined M_system_windows
-		auto native_handle = reinterpret_cast<Dependency::system::win32::$HMODULE>(handle);
-		state = Dependency::system::win32::$FreeLibrary(
+		#if defined M_runtime_win32
+		auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HMODULE>(handle);
+		state = Dependency::runtime::win32::$FreeLibrary(
 			native_handle
-		) != Dependency::system::win32::$FALSE;
+		) != Dependency::runtime::win32::$FALSE;
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		auto native_handle = reinterpret_cast<std::add_pointer_t<void>>(handle);
-		state = Dependency::system::posix::$dlclose(
+		state = Dependency::runtime::posix::$dlclose(
 			native_handle
 		) == 0;
 		#endif
-		#if defined M_system_web
-		throw std::runtime_error{"unimplemented"};
+		#if defined M_runtime_web
+		auto native_handle = reinterpret_cast<std::add_pointer_t<void>>(handle);
+		state = Dependency::runtime::web::$dlclose(
+			native_handle
+		) == 0;
 		#endif
 		if (state == false) {
 			throw std::runtime_error{std::format("Exception: could not close library"sv)};
@@ -77,22 +87,26 @@ export namespace Twinning::Shell::Library {
 		std::string_view const & name
 	) -> TSymbol * {
 		auto symbol = std::add_pointer_t<void>{};
-		#if defined M_system_windows
-		auto native_handle = reinterpret_cast<Dependency::system::win32::$HMODULE>(handle);
-		symbol = reinterpret_cast<void *>(Dependency::system::win32::$GetProcAddress(
+		#if defined M_runtime_win32
+		auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HMODULE>(handle);
+		symbol = reinterpret_cast<void *>(Dependency::runtime::win32::$GetProcAddress(
 			native_handle,
 			SystemNativeString::to_generic(name, true).data()
 		));
 		#endif
-		#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+		#if defined M_runtime_posix
 		auto native_handle = reinterpret_cast<std::add_pointer_t<void>>(handle);
-		symbol = Dependency::system::posix::$dlsym(
+		symbol = Dependency::runtime::posix::$dlsym(
 			native_handle,
 			SystemNativeString::to_generic(name, true).data()
 		);
 		#endif
-		#if defined M_system_web
-		throw std::runtime_error{"unimplemented"};
+		#if defined M_runtime_web
+		auto native_handle = reinterpret_cast<std::add_pointer_t<void>>(handle);
+		symbol = Dependency::runtime::web::$dlsym(
+			native_handle,
+			SystemNativeString::to_generic(name, true).data()
+		);
 		#endif
 		if (symbol == nullptr) {
 			throw std::runtime_error{std::format("Exception: could not lookup symbol '{}'"sv, name)};

@@ -2,7 +2,7 @@ module;
 
 // ReSharper disable IdentifierTypo CppInconsistentNaming
 
-#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+#if defined M_runtime_web
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Weverything"
@@ -14,11 +14,11 @@ module;
 
 #endif
 
-export module twinning.shell.dependency.system.posix;
+export module twinning.shell.dependency.runtime.web;
 
-#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+#if defined M_runtime_web
 
-export namespace Twinning::Shell::Dependency::system::posix {
+export namespace Twinning::Shell::Dependency::runtime::web {
 
 	using $ssize_t = ssize_t;
 

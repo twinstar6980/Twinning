@@ -1,5 +1,5 @@
 import '/common.dart';
-import 'package:flutter/widgets.dart' as lib;
+import '/dependency/flutter/widgets.dart' as lib;
 
 // ----------------
 

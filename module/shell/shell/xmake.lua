@@ -21,6 +21,21 @@ target('shell', function()
 	add_deps(
 		{}
 	)
+	if list_contain(manifest.runtime, 'web') then
+		add_ldflags(
+			'-sMAIN_MODULE=1',
+			'-sFORCE_FILESYSTEM=1',
+			'-sALLOW_MEMORY_GROWTH=1',
+			'-sINITIAL_MEMORY=128MB',
+			'-sMAXIMUM_MEMORY=512MB',
+			'-sSTACK_SIZE=32MB',
+			-- '-sPTHREAD_POOL_SIZE=4',
+			-- '-pthread',
+			-- '-sWASMFS',
+			-- '--emrun',
+			{ private = true }
+		)
+	end
 	on_load(function(target)
 		import('common.xmake.utility')
 		utility.apply_condition_definition_basic(target)

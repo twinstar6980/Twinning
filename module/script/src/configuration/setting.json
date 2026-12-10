@@ -191,6 +191,10 @@
 					"raw_file": "?input",
 					"ripe_file": "?automatic",
 					"container": "?input",
+					"level": "?input",
+					"window_exponent": "?input",
+					"memory_level": "?input",
+					"strategy_mode": "?input",
 				},
 				"batch": {
 					"raw_file": "?input",
@@ -203,6 +207,7 @@
 					"ripe_file": "?input",
 					"raw_file": "?automatic",
 					"container": "?input",
+					"window_exponent": "?input",
 					"buffer_size": "?input",
 				},
 				"batch": {
@@ -216,6 +221,7 @@
 					"raw_file": "?input",
 					"ripe_file": "?automatic",
 					"container": "?input",
+					"block_size": "?input",
 				},
 				"batch": {
 					"raw_file": "?input",
@@ -235,12 +241,44 @@
 					"raw_file": "?automatic",
 				},
 			},
+			"bzip3.compress": {
+				"filter": "()$",
+				"argument": {
+					"raw_file": "?input",
+					"ripe_file": "?automatic",
+					"container": "?input",
+					"block_size": "?input",
+				},
+				"batch": {
+					"raw_file": "?input",
+					"ripe_file": "?automatic",
+				},
+			},
+			"bzip3.uncompress": {
+				"filter": "()$",
+				"argument": {
+					"ripe_file": "?input",
+					"raw_file": "?automatic",
+					"container": "?input",
+					"buffer_size": "?input",
+				},
+				"batch": {
+					"ripe_file": "?input",
+					"raw_file": "?automatic",
+				},
+			},
 			"lzma1.compress": {
 				"filter": "()$",
 				"argument": {
 					"raw_file": "?input",
 					"ripe_file": "?automatic",
 					"container": "?input",
+					"level": "?input",
+					"dictionary_size": "?input",
+					"literal_context": "?input",
+					"literal_position": "?input",
+					"position_bit": "?input",
+					"fast_byte": "?input",
 				},
 				"batch": {
 					"raw_file": "?input",
@@ -266,6 +304,7 @@
 					"raw_file": "?input",
 					"ripe_file": "?automatic",
 					"container": "?input",
+					"level": "?input",
 				},
 				"batch": {
 					"raw_file": "?input",
@@ -291,6 +330,9 @@
 					"raw_file": "?input",
 					"ripe_file": "?automatic",
 					"container": "?input",
+					"use_high": "?input",
+					"acceleration": "?input",
+					"level": "?input",
 				},
 				"batch": {
 					"raw_file": "?input",
@@ -316,6 +358,9 @@
 					"raw_file": "?input",
 					"ripe_file": "?automatic",
 					"container": "?input",
+					"series": "?input",
+					"algorithm": "?input",
+					"level": "?input",
 				},
 				"batch": {
 					"raw_file": "?input",
@@ -323,6 +368,33 @@
 				},
 			},
 			"lzo.uncompress": {
+				"filter": "()$",
+				"argument": {
+					"ripe_file": "?input",
+					"raw_file": "?automatic",
+					"container": "?input",
+					"series": "?input",
+					"buffer_size": "?input",
+				},
+				"batch": {
+					"ripe_file": "?input",
+					"raw_file": "?automatic",
+				},
+			},
+			"lizard.compress": {
+				"filter": "()$",
+				"argument": {
+					"raw_file": "?input",
+					"ripe_file": "?automatic",
+					"container": "?input",
+					"level": "?input",
+				},
+				"batch": {
+					"raw_file": "?input",
+					"ripe_file": "?automatic",
+				},
+			},
+			"lizard.uncompress": {
 				"filter": "()$",
 				"argument": {
 					"ripe_file": "?input",
@@ -341,6 +413,9 @@
 					"raw_file": "?input",
 					"ripe_file": "?automatic",
 					"container": "?input",
+					"quality": "?input",
+					"window": "?input",
+					"mode": "?input",
 				},
 				"batch": {
 					"raw_file": "?input",
@@ -391,6 +466,7 @@
 					"raw_file": "?input",
 					"ripe_file": "?automatic",
 					"container": "?input",
+					"level": "?input",
 				},
 				"batch": {
 					"raw_file": "?input",

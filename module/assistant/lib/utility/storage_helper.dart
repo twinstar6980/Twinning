@@ -3,11 +3,11 @@ import '/utility/finalizer.dart';
 import '/utility/storage_path.dart';
 import '/utility/convert_helper.dart';
 import '/utility/platform_integration_manager.dart';
-import 'dart:io' as lib;
-import 'dart:typed_data' as lib;
-import 'dart:convert' as lib;
-import 'package:ffi/ffi.dart' as lib;
-import 'package:win32/win32.dart' as lib;
+import '/dependency/dart/io.dart' as lib;
+import '/dependency/dart/typed_data.dart' as lib;
+import '/dependency/dart/convert.dart' as lib;
+import '/dependency/package/ffi.dart' as lib;
+import '/dependency/package/win32.dart' as lib;
 
 // ----------------
 
@@ -70,6 +70,9 @@ class StorageHelper {
         isDirectory = attribute.value != -1 && (attribute.value & lib.FILE_ATTRIBUTE_DIRECTORY) != 0;
       }
       if (SystemChecker.isLinux || SystemChecker.isMacintosh || SystemChecker.isAndroid || SystemChecker.isIphone) {
+        isDirectory = false;
+      }
+      if (SystemChecker.isWeb) {
         isDirectory = false;
       }
       await StorageHelper.createLink(placement, referent, isDirectory);
@@ -177,6 +180,9 @@ class StorageHelper {
     }
     if (SystemChecker.isLinux || SystemChecker.isMacintosh || SystemChecker.isAndroid || SystemChecker.isIphone) {
       await lib.Link(targetString).create(referentString, recursive: false);
+    }
+    if (SystemChecker.isWeb) {
+      throw UnsupportedException();
     }
     return;
   }

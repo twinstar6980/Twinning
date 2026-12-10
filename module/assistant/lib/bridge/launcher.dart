@@ -6,11 +6,11 @@ import '/bridge/proxy.dart';
 import '/bridge/service.dart';
 import '/bridge/library.dart';
 import '/bridge/client.dart';
-import 'dart:io' as lib;
-import 'dart:isolate' as lib;
-import 'dart:ffi' as lib;
-import 'package:ffi/ffi.dart' as lib;
-import 'package:async/async.dart' as lib;
+import '/dependency/dart/io.dart' as lib;
+import '/dependency/dart/isolate.dart' as lib;
+import '/dependency/dart/ffi.dart' as lib;
+import '/dependency/package/ffi.dart' as lib;
+import '/dependency/package/async.dart' as lib;
 
 // ----------------
 

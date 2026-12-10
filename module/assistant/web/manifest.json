@@ -1,12 +1,12 @@
 {
-    "name": "assistant",
+    "name": "Twinning Assistant",
     "short_name": "assistant",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
     "description": "",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

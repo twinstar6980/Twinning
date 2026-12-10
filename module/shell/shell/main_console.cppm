@@ -252,13 +252,13 @@ export namespace Twinning::Shell {
 				auto args = std::vector<std::string>{};
 				args.reserve(static_cast<std::size_t>(argc));
 				for (auto & arg : std::span{argv, static_cast<std::size_t>(argc)}) {
-					#if defined M_system_windows
+					#if defined M_runtime_win32
 					args.emplace_back(SystemNativeString::from_native(static_cast<wchar_t const *>(arg)));
 					#endif
-					#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+					#if defined M_runtime_posix
 					args.emplace_back(SystemNativeString::from_native(static_cast<char const *>(arg)));
 					#endif
-					#if defined M_system_web
+					#if defined M_runtime_web
 					args.emplace_back(SystemNativeString::from_native(static_cast<char const *>(arg)));
 					#endif
 				}

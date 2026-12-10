@@ -19,9 +19,9 @@ import twinning.kernel.utility.container.list;
 import twinning.kernel.utility.range.integer_range;
 import twinning.kernel.utility.math.utility;
 import twinning.kernel.utility.miscellaneous.system_native_string;
-import twinning.kernel.dependency.system.win32;
-import twinning.kernel.dependency.system.posix;
-import twinning.kernel.dependency.system.web;
+import twinning.kernel.dependency.runtime.win32;
+import twinning.kernel.dependency.runtime.posix;
+import twinning.kernel.dependency.runtime.web;
 
 export namespace Twinning::Kernel::Storage {
 
@@ -127,41 +127,41 @@ export namespace Twinning::Kernel::Storage {
 			Boolean const & mode_write
 		) -> auto {
 			assert_test(mode_read || mode_write);
-			#if defined M_system_windows
-			auto native_handle = Dependency::system::win32::$CreateFileW(
+			#if defined M_runtime_win32
+			auto native_handle = Dependency::runtime::win32::$CreateFileW(
 				unmake_pointer_unsafe<wchar_t>(SystemNativeString::to_native(path.emit_native(), true).data()),
-				(!mode_read ? 0 : Dependency::system::win32::$GENERIC_READ) | (!mode_write ? 0 : Dependency::system::win32::$GENERIC_WRITE),
-				Dependency::system::win32::$FILE_SHARE_READ | Dependency::system::win32::$FILE_SHARE_WRITE | Dependency::system::win32::$FILE_SHARE_DELETE,
+				(!mode_read ? 0 : Dependency::runtime::win32::$GENERIC_READ) | (!mode_write ? 0 : Dependency::runtime::win32::$GENERIC_WRITE),
+				Dependency::runtime::win32::$FILE_SHARE_READ | Dependency::runtime::win32::$FILE_SHARE_WRITE | Dependency::runtime::win32::$FILE_SHARE_DELETE,
 				nullptr,
-				!mode_create ? Dependency::system::win32::$OPEN_EXISTING : Dependency::system::win32::$CREATE_NEW,
-				Dependency::system::win32::$FILE_ATTRIBUTE_NORMAL,
+				!mode_create ? Dependency::runtime::win32::$OPEN_EXISTING : Dependency::runtime::win32::$CREATE_NEW,
+				Dependency::runtime::win32::$FILE_ATTRIBUTE_NORMAL,
 				nullptr
 			);
-			assert_test(native_handle != Dependency::system::win32::$INVALID_HANDLE_VALUE);
+			assert_test(native_handle != Dependency::runtime::win32::$INVALID_HANDLE_VALUE);
 			handle = reinterpret_cast<std::intptr_t>(native_handle);
 			return make_finalizer(
 				[native_handle] {
-					auto state_b = Dependency::system::win32::$BOOL{};
-					state_b = Dependency::system::win32::$CloseHandle(native_handle);
-					assert_test(state_b != Dependency::system::win32::$FALSE);
+					auto state_b = Dependency::runtime::win32::$BOOL{};
+					state_b = Dependency::runtime::win32::$CloseHandle(native_handle);
+					assert_test(state_b != Dependency::runtime::win32::$FALSE);
 				}
 			);
 			#endif
-			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+			#if defined M_runtime_posix
 			auto flag = int{};
 			if (mode_read && !mode_write) {
-				flag |= Dependency::system::posix::$O_RDONLY;
+				flag |= Dependency::runtime::posix::$O_RDONLY;
 			}
 			if (!mode_read && mode_write) {
-				flag |= Dependency::system::posix::$O_WRONLY;
+				flag |= Dependency::runtime::posix::$O_WRONLY;
 			}
 			if (mode_read && mode_write) {
-				flag |= Dependency::system::posix::$O_RDWR;
+				flag |= Dependency::runtime::posix::$O_RDWR;
 			}
 			if (mode_create) {
-				flag |= Dependency::system::posix::$O_CREAT | Dependency::system::posix::$O_EXCL;
+				flag |= Dependency::runtime::posix::$O_CREAT | Dependency::runtime::posix::$O_EXCL;
 			}
-			auto native_handle = Dependency::system::posix::$open(
+			auto native_handle = Dependency::runtime::posix::$open(
 				unmake_pointer_unsafe<char>(SystemNativeString::to_native(path.emit_native(), true).data()),
 				flag,
 				0644
@@ -171,15 +171,37 @@ export namespace Twinning::Kernel::Storage {
 			return make_finalizer(
 				[native_handle] {
 					auto state_i = int{};
-					state_i = Dependency::system::posix::$close(native_handle);
+					state_i = Dependency::runtime::posix::$close(native_handle);
 					assert_test(state_i != -1);
 				}
 			);
 			#endif
-			#if defined M_system_web
-			throw UnimplementedException{};
+			#if defined M_runtime_web
+			auto flag = int{};
+			if (mode_read && !mode_write) {
+				flag |= Dependency::runtime::web::$O_RDONLY;
+			}
+			if (!mode_read && mode_write) {
+				flag |= Dependency::runtime::web::$O_WRONLY;
+			}
+			if (mode_read && mode_write) {
+				flag |= Dependency::runtime::web::$O_RDWR;
+			}
+			if (mode_create) {
+				flag |= Dependency::runtime::web::$O_CREAT | Dependency::runtime::web::$O_EXCL;
+			}
+			auto native_handle = Dependency::runtime::web::$open(
+				unmake_pointer_unsafe<char>(SystemNativeString::to_native(path.emit_native(), true).data()),
+				flag,
+				0644
+			);
+			assert_test(native_handle != -1);
+			handle = static_cast<std::intptr_t>(native_handle);
 			return make_finalizer(
-				[] {
+				[native_handle] {
+					auto state_i = int{};
+					state_i = Dependency::runtime::web::$close(native_handle);
+					assert_test(state_i != -1);
 				}
 			);
 			#endif
@@ -189,31 +211,38 @@ export namespace Twinning::Kernel::Storage {
 			std::intptr_t const & handle,
 			Size const &          position
 		) -> Void {
-			#if defined M_system_windows
-			auto state_b = Dependency::system::win32::$BOOL{};
-			auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
-			state_b = Dependency::system::win32::$SetFilePointerEx(
+			#if defined M_runtime_win32
+			auto state_b = Dependency::runtime::win32::$BOOL{};
+			auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
+			state_b = Dependency::runtime::win32::$SetFilePointerEx(
 				native_handle,
-				Dependency::system::win32::$LARGE_INTEGER{
-					.QuadPart = unmake_box<Dependency::system::win32::$LONGLONG>(position),
+				Dependency::runtime::win32::$LARGE_INTEGER{
+					.QuadPart = unmake_box<Dependency::runtime::win32::$LONGLONG>(position),
 				},
 				nullptr,
-				Dependency::system::win32::$FILE_BEGIN
+				Dependency::runtime::win32::$FILE_BEGIN
 			);
-			assert_test(state_b != Dependency::system::win32::$FALSE);
+			assert_test(state_b != Dependency::runtime::win32::$FALSE);
 			#endif
-			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
-			auto state_o = Dependency::system::posix::$off_t{};
+			#if defined M_runtime_posix
+			auto state_o = Dependency::runtime::posix::$off_t{};
 			auto native_handle = static_cast<int>(handle);
-			state_o = Dependency::system::posix::$lseek(
+			state_o = Dependency::runtime::posix::$lseek(
 				native_handle,
-				unmake_box<Dependency::system::posix::$off_t>(position),
-				Dependency::system::posix::$SEEK_SET
+				unmake_box<Dependency::runtime::posix::$off_t>(position),
+				Dependency::runtime::posix::$SEEK_SET
 			);
-			assert_test(state_o != static_cast<Dependency::system::posix::$off_t>(-1));
+			assert_test(state_o != static_cast<Dependency::runtime::posix::$off_t>(-1));
 			#endif
-			#if defined M_system_web
-			throw UnimplementedException{};
+			#if defined M_runtime_web
+			auto state_o = Dependency::runtime::web::$off_t{};
+			auto native_handle = static_cast<int>(handle);
+			state_o = Dependency::runtime::web::$lseek(
+				native_handle,
+				unmake_box<Dependency::runtime::web::$off_t>(position),
+				Dependency::runtime::web::$SEEK_SET
+			);
+			assert_test(state_o != static_cast<Dependency::runtime::web::$off_t>(-1));
 			#endif
 			return;
 		}
@@ -224,30 +253,38 @@ export namespace Twinning::Kernel::Storage {
 			std::intptr_t const & handle
 		) -> Size {
 			auto result = Size{};
-			#if defined M_system_windows
-			auto state_b = Dependency::system::win32::$BOOL{};
-			auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
-			auto native_position = Dependency::system::win32::$LARGE_INTEGER{};
-			state_b = Dependency::system::win32::$GetFileSizeEx(
+			#if defined M_runtime_win32
+			auto state_b = Dependency::runtime::win32::$BOOL{};
+			auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
+			auto native_position = Dependency::runtime::win32::$LARGE_INTEGER{};
+			state_b = Dependency::runtime::win32::$GetFileSizeEx(
 				native_handle,
 				&native_position
 			);
-			assert_test(state_b != Dependency::system::win32::$FALSE);
+			assert_test(state_b != Dependency::runtime::win32::$FALSE);
 			result = make_box<Size>(native_position.QuadPart);
 			#endif
-			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+			#if defined M_runtime_posix
 			auto state_i = int{};
 			auto native_handle = static_cast<int>(handle);
-			auto native_stat = Dependency::system::posix::$stat{};
-			state_i = Dependency::system::posix::$fstat(
+			auto native_stat = Dependency::runtime::posix::$stat{};
+			state_i = Dependency::runtime::posix::$fstat(
 				native_handle,
 				&native_stat
 			);
 			assert_test(state_i != -1);
 			result = make_box<Size>(native_stat.st_size);
 			#endif
-			#if defined M_system_web
-			throw UnimplementedException{};
+			#if defined M_runtime_web
+			auto state_i = int{};
+			auto native_handle = static_cast<int>(handle);
+			auto native_stat = Dependency::runtime::web::$stat{};
+			state_i = Dependency::runtime::web::$fstat(
+				native_handle,
+				&native_stat
+			);
+			assert_test(state_i != -1);
+			result = make_box<Size>(native_stat.st_size);
 			#endif
 			return result;
 		}
@@ -256,26 +293,32 @@ export namespace Twinning::Kernel::Storage {
 			std::intptr_t const & handle,
 			Size const &          size
 		) -> Void {
-			#if defined M_system_windows
-			auto state_b = Dependency::system::win32::$BOOL{};
+			#if defined M_runtime_win32
+			auto state_b = Dependency::runtime::win32::$BOOL{};
 			seek_file(handle, size);
-			auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
-			state_b = Dependency::system::win32::$SetEndOfFile(
+			auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
+			state_b = Dependency::runtime::win32::$SetEndOfFile(
 				native_handle
 			);
-			assert_test(state_b != Dependency::system::win32::$FALSE);
+			assert_test(state_b != Dependency::runtime::win32::$FALSE);
 			#endif
-			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+			#if defined M_runtime_posix
 			auto state_i = int{};
 			auto native_handle = static_cast<int>(handle);
-			state_i = Dependency::system::posix::$ftruncate(
+			state_i = Dependency::runtime::posix::$ftruncate(
 				native_handle,
-				unmake_box<Dependency::system::posix::$off_t>(size)
+				unmake_box<Dependency::runtime::posix::$off_t>(size)
 			);
 			assert_test(state_i != -1);
 			#endif
-			#if defined M_system_web
-			throw UnimplementedException{};
+			#if defined M_runtime_web
+			auto state_i = int{};
+			auto native_handle = static_cast<int>(handle);
+			state_i = Dependency::runtime::web::$ftruncate(
+				native_handle,
+				unmake_box<Dependency::runtime::web::$off_t>(size)
+			);
+			assert_test(state_i != -1);
 			#endif
 			return;
 		}
@@ -286,32 +329,32 @@ export namespace Twinning::Kernel::Storage {
 			std::intptr_t const &      handle,
 			VariableBinaryView const & data
 		) -> Void {
-			#if defined M_system_windows
-			auto state_b = Dependency::system::win32::$BOOL{};
-			auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
+			#if defined M_runtime_win32
+			auto state_b = Dependency::runtime::win32::$BOOL{};
+			auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
 			auto current_position = 0_sz;
 			while (current_position != data.size()) {
 				auto current_count = Math::minimum(0x40000000_sz, data.size() - current_position);
-				auto current_count_actual = Dependency::system::win32::$DWORD{};
-				state_b = Dependency::system::win32::$ReadFile(
+				auto current_count_actual = Dependency::runtime::win32::$DWORD{};
+				state_b = Dependency::runtime::win32::$ReadFile(
 					native_handle,
 					unmake_pointer_unsafe<void>(data.data() + current_position),
-					unmake_box<Dependency::system::win32::$DWORD>(current_count),
+					unmake_box<Dependency::runtime::win32::$DWORD>(current_count),
 					&current_count_actual,
 					nullptr
 				);
-				assert_test(state_b != Dependency::system::win32::$FALSE);
+				assert_test(state_b != Dependency::runtime::win32::$FALSE);
 				assert_test(make_box<Size>(current_count_actual) == current_count);
 				current_position += current_count;
 			}
 			#endif
-			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+			#if defined M_runtime_posix
 			auto native_handle = static_cast<int>(handle);
 			auto current_position = 0_sz;
 			while (current_position != data.size()) {
 				auto current_count = Math::minimum(0x40000000_sz, data.size() - current_position);
-				auto current_count_actual = Dependency::system::posix::$ssize_t{};
-				current_count_actual = Dependency::system::posix::$read(
+				auto current_count_actual = Dependency::runtime::posix::$ssize_t{};
+				current_count_actual = Dependency::runtime::posix::$read(
 					native_handle,
 					unmake_pointer_unsafe<void>(data.data() + current_position),
 					unmake_box<std::size_t>(current_count)
@@ -321,8 +364,21 @@ export namespace Twinning::Kernel::Storage {
 				current_position += current_count;
 			}
 			#endif
-			#if defined M_system_web
-			throw UnimplementedException{};
+			#if defined M_runtime_web
+			auto native_handle = static_cast<int>(handle);
+			auto current_position = 0_sz;
+			while (current_position != data.size()) {
+				auto current_count = Math::minimum(0x40000000_sz, data.size() - current_position);
+				auto current_count_actual = Dependency::runtime::web::$ssize_t{};
+				current_count_actual = Dependency::runtime::web::$read(
+					native_handle,
+					unmake_pointer_unsafe<void>(data.data() + current_position),
+					unmake_box<std::size_t>(current_count)
+				);
+				assert_test(current_count_actual != -1z);
+				assert_test(make_box<Size>(current_count_actual) == current_count);
+				current_position += current_count;
+			}
 			#endif
 			return;
 		}
@@ -331,32 +387,32 @@ export namespace Twinning::Kernel::Storage {
 			std::intptr_t const &      handle,
 			ConstantBinaryView const & data
 		) -> Void {
-			#if defined M_system_windows
-			auto state_b = Dependency::system::win32::$BOOL{};
-			auto native_handle = reinterpret_cast<Dependency::system::win32::$HANDLE>(handle);
+			#if defined M_runtime_win32
+			auto state_b = Dependency::runtime::win32::$BOOL{};
+			auto native_handle = reinterpret_cast<Dependency::runtime::win32::$HANDLE>(handle);
 			auto current_position = 0_sz;
 			while (current_position != data.size()) {
 				auto current_count = Math::minimum(0x40000000_sz, data.size() - current_position);
-				auto current_count_actual = Dependency::system::win32::$DWORD{};
-				state_b = Dependency::system::win32::$WriteFile(
+				auto current_count_actual = Dependency::runtime::win32::$DWORD{};
+				state_b = Dependency::runtime::win32::$WriteFile(
 					native_handle,
 					unmake_pointer_unsafe<void>(data.data() + current_position),
-					unmake_box<Dependency::system::win32::$DWORD>(current_count),
+					unmake_box<Dependency::runtime::win32::$DWORD>(current_count),
 					&current_count_actual,
 					nullptr
 				);
-				assert_test(state_b != Dependency::system::win32::$FALSE);
+				assert_test(state_b != Dependency::runtime::win32::$FALSE);
 				assert_test(make_box<Size>(current_count_actual) == current_count);
 				current_position += current_count;
 			}
 			#endif
-			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+			#if defined M_runtime_posix
 			auto native_handle = static_cast<int>(handle);
 			auto current_position = 0_sz;
 			while (current_position != data.size()) {
 				auto current_count = Math::minimum(0x40000000_sz, data.size() - current_position);
-				auto current_count_actual = Dependency::system::posix::$ssize_t{};
-				current_count_actual = Dependency::system::posix::$write(
+				auto current_count_actual = Dependency::runtime::posix::$ssize_t{};
+				current_count_actual = Dependency::runtime::posix::$write(
 					native_handle,
 					unmake_pointer_unsafe<void>(data.data() + current_position),
 					unmake_box<std::size_t>(current_count)
@@ -366,8 +422,21 @@ export namespace Twinning::Kernel::Storage {
 				current_position += current_count;
 			}
 			#endif
-			#if defined M_system_web
-			throw UnimplementedException{};
+			#if defined M_runtime_web
+			auto native_handle = static_cast<int>(handle);
+			auto current_position = 0_sz;
+			while (current_position != data.size()) {
+				auto current_count = Math::minimum(0x40000000_sz, data.size() - current_position);
+				auto current_count_actual = Dependency::runtime::web::$ssize_t{};
+				current_count_actual = Dependency::runtime::web::$write(
+					native_handle,
+					unmake_pointer_unsafe<void>(data.data() + current_position),
+					unmake_box<std::size_t>(current_count)
+				);
+				assert_test(current_count_actual != -1z);
+				assert_test(make_box<Size>(current_count_actual) == current_count);
+				current_position += current_count;
+			}
 			#endif
 			return;
 		}
@@ -411,16 +480,16 @@ export namespace Twinning::Kernel::Storage {
 		if (type == Detail::FileType::Constant::link()) {
 			auto referent = resolve_link(target);
 			auto is_directory = Boolean{};
-			#if defined M_system_windows
-			auto attribute = Dependency::system::win32::$GetFileAttributesW(
+			#if defined M_runtime_win32
+			auto attribute = Dependency::runtime::win32::$GetFileAttributesW(
 				unmake_pointer_unsafe<wchar_t>(SystemNativeString::to_native(target.emit_native(), true).data())
 			);
-			is_directory = attribute != Dependency::system::win32::$INVALID_FILE_ATTRIBUTES && (attribute & Dependency::system::win32::$FILE_ATTRIBUTE_DIRECTORY) != 0;
+			is_directory = attribute != Dependency::runtime::win32::$INVALID_FILE_ATTRIBUTES && (attribute & Dependency::runtime::win32::$FILE_ATTRIBUTE_DIRECTORY) != 0;
 			#endif
-			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+			#if defined M_runtime_posix
 			is_directory = k_false;
 			#endif
-			#if defined M_system_web
+			#if defined M_runtime_web
 			is_directory = k_false;
 			#endif
 			create_link(placement, referent, is_directory);

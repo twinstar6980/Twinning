@@ -2,8 +2,8 @@ import '/common.dart';
 import '/utility/json_type.dart';
 import '/utility/storage_path.dart';
 import '/utility/storage_helper.dart';
-import 'dart:convert' as lib;
-import 'package:json5/json5.dart' as lib;
+import '/dependency/dart/convert.dart' as lib;
+import '/dependency/package/json5.dart' as lib;
 
 // ----------------
 

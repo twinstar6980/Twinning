@@ -1,5 +1,5 @@
 import '/common.dart';
-import 'dart:ffi' as lib;
+import '/dependency/dart/ffi.dart' as lib;
 
 // ----------------
 

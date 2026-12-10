@@ -2,11 +2,11 @@ import '/common.dart';
 import '/utility/finalizer.dart';
 import '/utility/convert_helper.dart';
 import '/bridge/data.dart';
-import 'dart:convert' as lib;
-import 'dart:typed_data' as lib;
-import 'dart:ffi' as lib;
-import 'package:ffi/ffi.dart' as lib;
-import 'package:flutter/foundation.dart' as lib;
+import '/dependency/dart/convert.dart' as lib;
+import '/dependency/dart/typed_data.dart' as lib;
+import '/dependency/dart/ffi.dart' as lib;
+import '/dependency/package/ffi.dart' as lib;
+import '/dependency/flutter/foundation.dart' as lib;
 
 // ----------------
 

@@ -1,5 +1,5 @@
 import '/common.dart';
-import 'dart:typed_data' as lib;
+import '/dependency/dart/typed_data.dart' as lib;
 
 // ----------------
 

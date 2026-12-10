@@ -30,6 +30,34 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_integer({
+						identifier: 'level',
+						option: KernelX.Tool.Data.Compression.Deflate.LevelE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'window_exponent',
+						option: KernelX.Tool.Data.Compression.Deflate.WindowExponentE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'memory_level',
+						option: KernelX.Tool.Data.Compression.Deflate.MemoryLevelE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_string({
+						identifier: 'strategy_mode',
+						option: KernelX.Tool.Data.Compression.Deflate.StrategyModeE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -49,8 +77,8 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({raw_file, ripe_file, container}, store: {}) => {
-					KernelX.Tool.Data.Compression.Deflate.compress_fs(raw_file, ripe_file, container as any, 9n, 15n, 9n, 'default_mode');
+				worker: ({raw_file, ripe_file, container, level, window_exponent, memory_level, strategy_mode}, store: {}) => {
+					KernelX.Tool.Data.Compression.Deflate.compress_fs(raw_file, ripe_file, container as any, level as any, window_exponent as any, memory_level as any, strategy_mode as any);
 					return;
 				},
 			}),
@@ -86,6 +114,13 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_integer({
+						identifier: 'window_exponent',
+						option: KernelX.Tool.Data.Compression.Deflate.WindowExponentE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -105,11 +140,11 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
+				worker: ({ripe_file, raw_file, container, buffer_size, window_exponent}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
 						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
-					KernelX.Tool.Data.Compression.Deflate.uncompress_fs(raw_file, ripe_file, container as any, 15n, store.buffer.view());
+					KernelX.Tool.Data.Compression.Deflate.uncompress_fs(raw_file, ripe_file, container as any, window_exponent as any, store.buffer.view());
 					return;
 				},
 			}),
@@ -138,6 +173,13 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_integer({
+						identifier: 'block_size',
+						option: KernelX.Tool.Data.Compression.Bzip2.BlockSizeE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -157,8 +199,8 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({raw_file, ripe_file, container}, store: {}) => {
-					KernelX.Tool.Data.Compression.Bzip2.compress_fs(raw_file, ripe_file, container as any, 9n);
+				worker: ({raw_file, ripe_file, container, block_size}, store: {}) => {
+					KernelX.Tool.Data.Compression.Bzip2.compress_fs(raw_file, ripe_file, container as any, block_size as any);
 					return;
 				},
 			}),
@@ -246,6 +288,48 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_integer({
+						identifier: 'level',
+						option: KernelX.Tool.Data.Compression.Lzma1.LevelE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'dictionary_size',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'literal_context',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'literal_position',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'position_bit',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'fast_byte',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -265,8 +349,8 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({raw_file, ripe_file, container}, store: {}) => {
-					KernelX.Tool.Data.Compression.Lzma1.compress_fs(raw_file, ripe_file, container as any, 9n);
+				worker: ({raw_file, ripe_file, container, level, dictionary_size, literal_context, literal_position, position_bit, fast_byte}, store: {}) => {
+					KernelX.Tool.Data.Compression.Lzma1.compress_fs(raw_file, ripe_file, container as any, level as any, dictionary_size, literal_context, literal_position, position_bit, fast_byte);
 					return;
 				},
 			}),
@@ -354,6 +438,13 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_integer({
+						identifier: 'level',
+						option: KernelX.Tool.Data.Compression.Lzma2.LevelE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -373,8 +464,8 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({raw_file, ripe_file, container}, store: {}) => {
-					KernelX.Tool.Data.Compression.Lzma2.compress_fs(raw_file, ripe_file, container as any, 9n);
+				worker: ({raw_file, ripe_file, container, level}, store: {}) => {
+					KernelX.Tool.Data.Compression.Lzma2.compress_fs(raw_file, ripe_file, container as any, level as any);
 					return;
 				},
 			}),
@@ -462,6 +553,26 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_boolean({
+						identifier: 'use_high',
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'acceleration',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'level',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -481,8 +592,8 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({raw_file, ripe_file, container}, store: {}) => {
-					KernelX.Tool.Data.Compression.Lz4.compress_fs(raw_file, ripe_file, container as any);
+				worker: ({raw_file, ripe_file, container, use_high, acceleration, level}, store: {}) => {
+					KernelX.Tool.Data.Compression.Lz4.compress_fs(raw_file, ripe_file, container as any, use_high, acceleration, level);
 					return;
 				},
 			}),
@@ -570,6 +681,27 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_string({
+						identifier: 'series',
+						option: KernelX.Tool.Data.Compression.Lzo.SeriesE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_string({
+						identifier: 'algorithm',
+						option: KernelX.Tool.Data.Compression.Lzo.AlgorithmE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'level',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -589,8 +721,8 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({raw_file, ripe_file, container}, store: {}) => {
-					KernelX.Tool.Data.Compression.Lzo.compress_fs(raw_file, ripe_file, container as any);
+				worker: ({raw_file, ripe_file, container, series, algorithm, level}, store: {}) => {
+					KernelX.Tool.Data.Compression.Lzo.compress_fs(raw_file, ripe_file, container as any, series as any, algorithm as any, level);
 					return;
 				},
 			}),
@@ -626,6 +758,13 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_string({
+						identifier: 'series',
+						option: KernelX.Tool.Data.Compression.Lzo.SeriesE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -645,11 +784,11 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
+				worker: ({ripe_file, raw_file, container, buffer_size, series}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
 						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
-					KernelX.Tool.Data.Compression.Lzo.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
+					KernelX.Tool.Data.Compression.Lzo.uncompress_fs(raw_file, ripe_file, container as any, series as any, store.buffer.view());
 					return;
 				},
 			}),
@@ -678,6 +817,27 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_integer({
+						identifier: 'quality',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'window',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_string({
+						identifier: 'mode',
+						option: KernelX.Tool.Data.Compression.Brotli.ModeE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -697,8 +857,8 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({raw_file, ripe_file, container}, store: {}) => {
-					KernelX.Tool.Data.Compression.Brotli.compress_fs(raw_file, ripe_file, container as any);
+				worker: ({raw_file, ripe_file, container, quality, window, mode}, store: {}) => {
+					KernelX.Tool.Data.Compression.Brotli.compress_fs(raw_file, ripe_file, container as any, quality, window, mode as any);
 					return;
 				},
 			}),
@@ -894,6 +1054,13 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_integer({
+						identifier: 'level',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 				],
 				batch: [
 					typical_argument_batch({
@@ -913,8 +1080,8 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
 					}),
 				],
-				worker: ({raw_file, ripe_file, container}, store: {}) => {
-					KernelX.Tool.Data.Compression.Zstd.compress_fs(raw_file, ripe_file, container as any);
+				worker: ({raw_file, ripe_file, container, level}, store: {}) => {
+					KernelX.Tool.Data.Compression.Zstd.compress_fs(raw_file, ripe_file, container as any, level);
 					return;
 				},
 			}),

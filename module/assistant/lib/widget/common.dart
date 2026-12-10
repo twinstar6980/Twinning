@@ -1,9 +1,8 @@
 import '/common.dart';
-import 'package:provider/provider.dart' as lib;
-import 'package:flutter/widgets.dart' as lib;
-import 'package:material_ui/material_ui.dart' as material;
-import 'package:material_symbols_icons/material_symbols_icons.dart' as lib;
-import 'package:material_symbols_icons/get.dart' as lib;
+import '/dependency/package/provider.dart' as lib;
+import '/dependency/flutter/widgets.dart' as lib;
+import '/dependency/package/material_ui.dart' as material;
+import '/dependency/package/material_symbols_icons.dart' as lib;
 
 // ----------------
 

@@ -14,7 +14,7 @@ import '/view/popcap_map_designer/descriptor.dart' as popcap_map_designer;
 import '/view/popcap_package_previewer/descriptor.dart' as popcap_package_previewer;
 import '/view/popcap_package_builder/descriptor.dart' as popcap_package_builder;
 import '/view/kairosoft_game_manager/descriptor.dart' as kairosoft_game_manager;
-import 'package:collection/collection.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
 
 // ----------------
 

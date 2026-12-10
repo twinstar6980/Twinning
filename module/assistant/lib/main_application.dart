@@ -12,8 +12,8 @@ import '/utility/application_exception_manager.dart';
 import '/utility/application_link_manager.dart';
 import '/utility/system_ui_helper.dart';
 import '/widget/export.dart';
-import 'package:collection/collection.dart' as lib;
-import 'package:flutter/widgets.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
+import '/dependency/flutter/widgets.dart' as lib;
 
 // ----------------
 

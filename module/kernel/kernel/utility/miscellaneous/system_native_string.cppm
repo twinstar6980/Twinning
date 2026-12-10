@@ -12,9 +12,9 @@ import twinning.kernel.utility.string.basic_string;
 import twinning.kernel.utility.string.basic_static_string;
 import twinning.kernel.utility.string.string;
 import twinning.kernel.utility.range.algorithm;
-import twinning.kernel.dependency.system.win32;
-import twinning.kernel.dependency.system.posix;
-import twinning.kernel.dependency.system.web;
+import twinning.kernel.dependency.runtime.win32;
+import twinning.kernel.dependency.runtime.posix;
+import twinning.kernel.dependency.runtime.web;
 
 export namespace Twinning::Kernel::SystemNativeString {
 
@@ -44,7 +44,7 @@ export namespace Twinning::Kernel::SystemNativeString {
 
 	#pragma region native
 
-	#if defined M_system_windows
+	#if defined M_runtime_win32
 
 	inline auto to_wide(
 		ConstantBasicStringView<Character> const & generic,
@@ -58,9 +58,9 @@ export namespace Twinning::Kernel::SystemNativeString {
 			auto size = Size{};
 			assert_test(generic.size() <= cast_box<Size>(maximum_number_of<IntegerBox<int>>()));
 			size = make_box<Size>(
-				Dependency::system::win32::$MultiByteToWideChar(
-					Dependency::system::win32::$CP_UTF8,
-					Dependency::system::win32::$MB_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$MultiByteToWideChar(
+					Dependency::runtime::win32::$CP_UTF8,
+					Dependency::runtime::win32::$MB_ERR_INVALID_CHARS,
 					unmake_pointer_unsafe<char>(generic.data()),
 					unmake_box<int>(generic.size()),
 					nullptr,
@@ -70,9 +70,9 @@ export namespace Twinning::Kernel::SystemNativeString {
 			assert_test(size != 0_sz);
 			wide.resize(size + 1_sz);
 			size = make_box<Size>(
-				Dependency::system::win32::$MultiByteToWideChar(
-					Dependency::system::win32::$CP_UTF8,
-					Dependency::system::win32::$MB_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$MultiByteToWideChar(
+					Dependency::runtime::win32::$CP_UTF8,
+					Dependency::runtime::win32::$MB_ERR_INVALID_CHARS,
 					unmake_pointer_unsafe<char>(generic.data()),
 					unmake_box<int>(generic.size()),
 					unmake_pointer_unsafe<wchar_t>(wide.data()),
@@ -93,9 +93,9 @@ export namespace Twinning::Kernel::SystemNativeString {
 			auto size = Size{};
 			assert_test(wide.size() <= cast_box<Size>(maximum_number_of<IntegerBox<int>>()));
 			size = make_box<Size>(
-				Dependency::system::win32::$WideCharToMultiByte(
-					Dependency::system::win32::$CP_UTF8,
-					Dependency::system::win32::$WC_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$WideCharToMultiByte(
+					Dependency::runtime::win32::$CP_UTF8,
+					Dependency::runtime::win32::$WC_ERR_INVALID_CHARS,
 					unmake_pointer_unsafe<wchar_t>(wide.data()),
 					unmake_box<int>(wide.size()),
 					nullptr,
@@ -107,9 +107,9 @@ export namespace Twinning::Kernel::SystemNativeString {
 			assert_test(size != 0_sz);
 			generic.resize(size);
 			size = make_box<Size>(
-				Dependency::system::win32::$WideCharToMultiByte(
-					Dependency::system::win32::$CP_UTF8,
-					Dependency::system::win32::$WC_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$WideCharToMultiByte(
+					Dependency::runtime::win32::$CP_UTF8,
+					Dependency::runtime::win32::$WC_ERR_INVALID_CHARS,
 					unmake_pointer_unsafe<wchar_t>(wide.data()),
 					unmake_box<int>(wide.size()),
 					unmake_pointer_unsafe<char>(generic.data()),
@@ -138,9 +138,9 @@ export namespace Twinning::Kernel::SystemNativeString {
 			auto size = Size{};
 			assert_test(wide.size() <= cast_box<Size>(maximum_number_of<IntegerBox<int>>()));
 			size = make_box<Size>(
-				Dependency::system::win32::$WideCharToMultiByte(
-					Dependency::system::win32::$CP_ACP,
-					Dependency::system::win32::$WC_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$WideCharToMultiByte(
+					Dependency::runtime::win32::$CP_ACP,
+					Dependency::runtime::win32::$WC_ERR_INVALID_CHARS,
 					unmake_pointer_unsafe<wchar_t>(wide.data()),
 					unmake_box<int>(wide.size()),
 					nullptr,
@@ -152,9 +152,9 @@ export namespace Twinning::Kernel::SystemNativeString {
 			assert_test(size != 0_sz);
 			narrow.resize(size + 1_sz);
 			size = make_box<Size>(
-				Dependency::system::win32::$WideCharToMultiByte(
-					Dependency::system::win32::$CP_ACP,
-					Dependency::system::win32::$WC_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$WideCharToMultiByte(
+					Dependency::runtime::win32::$CP_ACP,
+					Dependency::runtime::win32::$WC_ERR_INVALID_CHARS,
 					unmake_pointer_unsafe<wchar_t>(wide.data()),
 					unmake_box<int>(wide.size()),
 					unmake_pointer_unsafe<char>(narrow.data()),
@@ -177,9 +177,9 @@ export namespace Twinning::Kernel::SystemNativeString {
 			auto size = Size{};
 			assert_test(narrow.size() <= cast_box<Size>(maximum_number_of<IntegerBox<int>>()));
 			size = make_box<Size>(
-				Dependency::system::win32::$MultiByteToWideChar(
-					Dependency::system::win32::$CP_ACP,
-					Dependency::system::win32::$MB_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$MultiByteToWideChar(
+					Dependency::runtime::win32::$CP_ACP,
+					Dependency::runtime::win32::$MB_ERR_INVALID_CHARS,
 					unmake_pointer_unsafe<char>(narrow.data()),
 					unmake_box<int>(narrow.size()),
 					nullptr,
@@ -189,9 +189,9 @@ export namespace Twinning::Kernel::SystemNativeString {
 			assert_test(size != 0_sz);
 			wide.resize(size);
 			size = make_box<Size>(
-				Dependency::system::win32::$MultiByteToWideChar(
-					Dependency::system::win32::$CP_ACP,
-					Dependency::system::win32::$MB_ERR_INVALID_CHARS,
+				Dependency::runtime::win32::$MultiByteToWideChar(
+					Dependency::runtime::win32::$CP_ACP,
+					Dependency::runtime::win32::$MB_ERR_INVALID_CHARS,
 					unmake_pointer_unsafe<char>(narrow.data()),
 					unmake_box<int>(narrow.size()),
 					unmake_pointer_unsafe<wchar_t>(wide.data()),
@@ -220,7 +220,7 @@ export namespace Twinning::Kernel::SystemNativeString {
 
 	#endif
 
-	#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+	#if defined M_runtime_posix
 
 	inline auto to_narrow(
 		ConstantBasicStringView<Character> const & generic,
@@ -259,7 +259,7 @@ export namespace Twinning::Kernel::SystemNativeString {
 
 	#endif
 
-	#if defined M_system_web
+	#if defined M_runtime_web
 
 	inline auto to_narrow(
 		ConstantBasicStringView<Character> const & generic,

@@ -1,7 +1,7 @@
 import '/common.dart';
 import '/utility/storage_path.dart';
 import '/utility/storage_helper.dart';
-import 'package:flutter/services.dart' as lib;
+import '/dependency/flutter/services.dart' as lib;
 
 // ----------------
 

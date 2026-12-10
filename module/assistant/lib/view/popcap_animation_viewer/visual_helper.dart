@@ -5,9 +5,9 @@ import '/utility/storage_helper.dart';
 import '/utility/json_helper.dart';
 import '/widget/export.dart';
 import '/view/popcap_animation_viewer/model.dart' as model;
-import 'dart:ui' as lib;
-import 'dart:math' as lib;
-import 'dart:collection' as lib;
+import '/dependency/dart/ui.dart' as lib;
+import '/dependency/dart/math.dart' as lib;
+import '/dependency/dart/collection.dart' as lib;
 
 // ----------------
 

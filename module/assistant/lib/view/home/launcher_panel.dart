@@ -4,7 +4,7 @@ import '/setting.dart';
 import '/utility/convert_helper.dart';
 import '/widget/export.dart';
 import '/view/home/launcher_configuration_panel.dart';
-import 'package:collection/collection.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
 
 // ----------------
 

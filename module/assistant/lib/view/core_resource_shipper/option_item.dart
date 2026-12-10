@@ -1,7 +1,7 @@
 import '/common.dart';
 import '/widget/export.dart';
 import '/view/core_resource_shipper/configuration.dart';
-import 'package:collection/collection.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
 
 // ----------------
 

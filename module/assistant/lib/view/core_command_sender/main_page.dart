@@ -10,7 +10,7 @@ import '/view/core_command_sender/value_expression.dart';
 import '/view/core_command_sender/method_item.dart';
 import '/view/core_command_sender/command_panel.dart';
 import '/view/core_task_worker/forward_helper.dart' as core_task_worker;
-import 'package:collection/collection.dart' as lib;
+import '/dependency/package/collection.dart' as lib;
 
 // ----------------
 

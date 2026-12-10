@@ -19,6 +19,7 @@ function make_manifest(name, version)
 		version = nil,
 		system = nil,
 		architecture = nil,
+		runtime = nil,
 		build = nil,
 		root = nil,
 	}
@@ -27,21 +28,27 @@ function make_manifest(name, version)
 	manifest.system = 'unknown'
 	if is_os('windows') then
 		manifest.system = 'windows'
+		manifest.runtime = 'win32'
 	end
 	if is_os('linux') then
 		manifest.system = 'linux'
+		manifest.runtime = 'posix'
 	end
 	if is_os('macosx') then
 		manifest.system = 'macintosh'
+		manifest.runtime = 'posix'
 	end
 	if is_os('android') then
 		manifest.system = 'android'
+		manifest.runtime = 'posix'
 	end
 	if is_os('ios') then
 		manifest.system = 'iphone'
+		manifest.runtime = 'posix'
 	end
 	if is_plat('wasm') then
 		manifest.system = 'web'
+		manifest.runtime = 'web'
 	end
 	manifest.architecture = 'unknown'
 	if is_arch('x86_64', 'x64') then
@@ -80,6 +87,7 @@ function define_project(name, version)
 	set_policy('build.c++.modules.std', false)
 	set_encodings('utf-8')
 	set_languages('c23', 'cxx26')
+	set_exceptions('cxx')
 	set_symbols('hidden')
 	add_rules('mode.debug', 'mode.release')
 	return
@@ -96,6 +104,8 @@ function apply_condition_definition_basic(target)
 		'M_system_' .. manifest.system,
 		'M_architecture="' .. manifest.architecture .. '"',
 		'M_architecture_' .. manifest.architecture,
+		'M_runtime="' .. manifest.runtime .. '"',
+		'M_runtime_' .. manifest.runtime,
 		'M_build="' .. manifest.build .. '"',
 		'M_build_' .. manifest.build,
 		{ private = true }
@@ -110,7 +120,7 @@ function apply_compiler_option_basic(target)
 		'-fPIC', -- need for dynamic library
 		{ private = true }
 	)
-	if list_contain(manifest.system, 'windows') then
+	if list_contain(manifest.runtime, 'win32') then
 		target:add(
 			'ldflags',
 			'-municode', -- enable unicode mode
@@ -128,14 +138,20 @@ function apply_compiler_option_basic(target)
 			{ private = true }
 		)
 	end
-	if list_contain(manifest.system, 'linux', 'macintosh', 'android', 'iphone') then
+	if list_contain(manifest.runtime, 'posix') then
 		target:add(
 			'defines',
 			'_GNU_SOURCE', -- enable GNU feature
 			{ private = true }
 		)
 	end
-	if list_contain(manifest.system, 'web') then
+	if list_contain(manifest.runtime, 'web') then
+		target:add(
+			'ldflags',
+			'-sNO_DISABLE_EXCEPTION_CATCHING', -- enable exception
+			'-sENVIRONMENT=web', -- set environment
+			{ private = true }
+		)
 		target:add(
 			'defines',
 			'_GNU_SOURCE', -- enable GNU feature

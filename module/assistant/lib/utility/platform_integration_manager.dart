@@ -2,8 +2,8 @@ import '/common.dart';
 import '/utility/storage_path.dart';
 import '/widget/common.dart';
 import '/widget/container.dart';
-import 'dart:async' as lib;
-import 'package:flutter/services.dart' as lib;
+import '/dependency/dart/async.dart' as lib;
+import '/dependency/flutter/services.dart' as lib;
 
 // ----------------
 

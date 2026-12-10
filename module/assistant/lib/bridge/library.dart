@@ -1,7 +1,7 @@
 import '/common.dart';
 import '/utility/storage_path.dart';
 import '/bridge/service.dart';
-import 'dart:ffi' as lib;
+import '/dependency/dart/ffi.dart' as lib;
 
 // ----------------
 

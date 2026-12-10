@@ -363,10 +363,7 @@ export namespace Twinning::Kernel::Storage {
 			#if defined M_system_windows
 			mapped_style = PathStyle::Constant::windows();
 			#endif
-			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
-			mapped_style = PathStyle::Constant::posix();
-			#endif
-			#if defined M_system_web
+			#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone || defined M_system_web
 			mapped_style = PathStyle::Constant::posix();
 			#endif
 			return thiz.emit(mapped_style, k_true);

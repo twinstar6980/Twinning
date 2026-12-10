@@ -1,5 +1,5 @@
 import '/common.dart';
-import '/bridge/library_dummy.dart';
+import '/bridge/library.stub.dart';
 import '/bridge/client.dart';
 
 // ----------------

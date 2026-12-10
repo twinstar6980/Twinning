@@ -6,19 +6,19 @@ import twinning.shell.main_console;
 
 #pragma region main
 
-#if defined M_system_windows
+#if defined M_runtime_win32
 auto wmain(
 	int       argc,
 	wchar_t * argv[]
 )
 #endif
-#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+#if defined M_runtime_posix
 auto main(
 	int    argc,
 	char * argv[]
 )
 #endif
-#if defined M_system_web
+#if defined M_runtime_web
 auto main(
 	int    argc,
 	char * argv[]

@@ -16,16 +16,15 @@ def rs_log(
 	level: str,
 	message: str,
 ) -> None:
-	colors = {
-		'information': '\033[94m',
-		'success':     '\033[92m',
-		'warning':     '\033[93m',
-		'error':       '\033[91m',
-	}
-	prefix = colors.get(level)
-	if prefix == None:
+	color = {
+		'information': '94',
+		'success':     '92',
+		'warning':     '93',
+		'error':       '91',
+	}.get(level)
+	if color == None:
 		raise RuntimeError(f'invalid log level \'{level}\'')
-	print(f'{prefix}{message}\033[0m', flush=True)
+	print(f'\033[{color}m{message}\033[0m', flush=True)
 	return
 
 def rs_create_finalizer_scope(

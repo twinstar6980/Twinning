@@ -1,0 +1,69 @@
+module;
+
+// ReSharper disable IdentifierTypo CppInconsistentNaming
+
+#if defined M_runtime_web
+
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Weverything"
+
+#include "stdlib.h"
+#include "stdio.h"
+#include "unistd.h"
+#include "fcntl.h"
+#include "errno.h"
+#include "sys/stat.h"
+
+#pragma clang diagnostic pop
+
+#endif
+
+export module twinning.kernel.dependency.runtime.web;
+
+#if defined M_runtime_web
+
+export namespace Twinning::Kernel::Dependency::runtime::web {
+
+	using $ssize_t = ssize_t;
+
+	using $off_t = off_t;
+
+	using $stat = struct stat;
+
+	inline constexpr auto $open = open;
+
+	inline constexpr auto $close = close;
+
+	inline constexpr auto $lseek = lseek;
+
+	inline constexpr auto $fstat = fstat;
+
+	inline constexpr auto $ftruncate = ftruncate;
+
+	inline constexpr auto $read = read;
+
+	inline constexpr auto $write = write;
+
+	inline constexpr auto $getcwd = getcwd;
+
+	inline constexpr auto $O_RDONLY = O_RDONLY;
+
+	inline constexpr auto $O_WRONLY = O_WRONLY;
+
+	inline constexpr auto $O_RDWR = O_RDWR;
+
+	inline constexpr auto $O_CREAT = O_CREAT;
+
+	inline constexpr auto $O_EXCL = O_EXCL;
+
+	inline constexpr auto $SEEK_SET = SEEK_SET;
+
+	inline constexpr auto $ERANGE = ERANGE;
+
+	inline auto const & $errno = errno;
+
+	inline auto const & $environ = environ;
+
+}
+
+#endif

@@ -5,9 +5,7 @@ import '/utility/convert_helper.dart';
 import '/utility/storage_path.dart';
 import '/utility/storage_helper.dart';
 import '/utility/system_notification_manager.dart';
-import '/bridge/library_dummy.dart' if (dart.library.io) '/bridge/library.dart' as bridge;
-import '/bridge/client.dart' as bridge;
-import '/bridge/launcher_dummy.dart' if (dart.library.io) '/bridge/launcher.dart' as bridge;
+import '/bridge/export.dart' as bridge;
 import '/widget/export.dart';
 import '/view/home/module_page.dart';
 import '/view/core_task_worker/setting.dart';
@@ -18,7 +16,7 @@ import '/view/core_task_worker/message_card.dart';
 import '/view/core_task_worker/submission_type.dart';
 import '/view/core_task_worker/submission_bar.dart';
 import '/view/core_task_worker/value_expression.dart';
-import 'dart:async' as lib;
+import '/dependency/dart/async.dart' as lib;
 
 // ----------------
 

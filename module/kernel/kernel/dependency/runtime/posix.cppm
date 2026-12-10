@@ -2,7 +2,7 @@ module;
 
 // ReSharper disable IdentifierTypo CppInconsistentNaming
 
-#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+#if defined M_runtime_posix
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Weverything"
@@ -23,11 +23,11 @@ extern "C" char * * environ; // NOTE: EXPLAIN: not declared in unistd.h of xcode
 
 #endif
 
-export module twinning.kernel.dependency.system.posix;
+export module twinning.kernel.dependency.runtime.posix;
 
-#if defined M_system_linux || defined M_system_macintosh || defined M_system_android || defined M_system_iphone
+#if defined M_runtime_posix
 
-export namespace Twinning::Kernel::Dependency::system::posix {
+export namespace Twinning::Kernel::Dependency::runtime::posix {
 
 	using $ssize_t = ssize_t;
 
