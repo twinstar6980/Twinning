@@ -19,6 +19,16 @@ export namespace Twinning::Kernel::Dependency::lz4 {
 
 	using $LZ4F_preferences_t = LZ4F_preferences_t;
 
+	inline constexpr auto $LZ4_ACCELERATION_MAX = LZ4_ACCELERATION_MAX;
+
+	inline constexpr auto $LZ4HC_CLEVEL_MIN = LZ4HC_CLEVEL_MIN;
+
+	inline constexpr auto $LZ4HC_CLEVEL_MAX = LZ4HC_CLEVEL_MAX;
+
+	inline constexpr auto $LZ4_MAX_INPUT_SIZE = LZ4_MAX_INPUT_SIZE;
+
+	inline constexpr auto $LZ4F_VERSION = LZ4F_VERSION;
+
 	inline constexpr auto $LZ4_compressBound = LZ4_compressBound;
 
 	inline constexpr auto $LZ4_compress_fast = LZ4_compress_fast;
@@ -38,15 +48,5 @@ export namespace Twinning::Kernel::Dependency::lz4 {
 	inline constexpr auto $LZ4F_createDecompressionContext = LZ4F_createDecompressionContext;
 
 	inline constexpr auto $LZ4F_freeDecompressionContext = LZ4F_freeDecompressionContext;
-
-	inline constexpr auto $LZ4_ACCELERATION_MAX = LZ4_ACCELERATION_MAX;
-
-	inline constexpr auto $LZ4HC_CLEVEL_MIN = LZ4HC_CLEVEL_MIN;
-
-	inline constexpr auto $LZ4HC_CLEVEL_MAX = LZ4HC_CLEVEL_MAX;
-
-	inline constexpr auto $LZ4_MAX_INPUT_SIZE = LZ4_MAX_INPUT_SIZE;
-
-	inline constexpr auto $LZ4F_VERSION = LZ4F_VERSION;
 
 }

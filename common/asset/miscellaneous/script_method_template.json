@@ -497,6 +497,30 @@
 					],
 				},
 				{
+					"identifier": "data.compression.bzip3.compress",
+					"icon": "close_fullscreen",
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"identifier": "data.compression.bzip3.uncompress",
+					"icon": "open_in_full",
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
 					"identifier": "data.compression.lzma1.compress",
 					"icon": "close_fullscreen",
 					"preset": [
@@ -582,6 +606,30 @@
 				},
 				{
 					"identifier": "data.compression.lzo.uncompress",
+					"icon": "open_in_full",
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"identifier": "data.compression.lizard.compress",
+					"icon": "close_fullscreen",
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"identifier": "data.compression.lizard.uncompress",
 					"icon": "open_in_full",
 					"preset": [
 						{

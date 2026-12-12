@@ -20,12 +20,6 @@ export namespace Twinning::Kernel::Dependency::brotli {
 
 	using $BrotliDecoderResult = BrotliDecoderResult;
 
-	inline constexpr auto $BrotliEncoderMaxCompressedSize = BrotliEncoderMaxCompressedSize;
-
-	inline constexpr auto $BrotliEncoderCompress = BrotliEncoderCompress;
-
-	inline constexpr auto $BrotliDecoderDecompress = BrotliDecoderDecompress;
-
 	inline constexpr auto $BROTLI_TRUE = BROTLI_TRUE;
 
 	inline constexpr auto $BROTLI_DECODER_RESULT_SUCCESS = BROTLI_DECODER_RESULT_SUCCESS;
@@ -43,5 +37,11 @@ export namespace Twinning::Kernel::Dependency::brotli {
 	inline constexpr auto $BROTLI_MODE_TEXT = BROTLI_MODE_TEXT;
 
 	inline constexpr auto $BROTLI_MODE_FONT = BROTLI_MODE_FONT;
+
+	inline constexpr auto $BrotliEncoderMaxCompressedSize = BrotliEncoderMaxCompressedSize;
+
+	inline constexpr auto $BrotliEncoderCompress = BrotliEncoderCompress;
+
+	inline constexpr auto $BrotliDecoderDecompress = BrotliDecoderDecompress;
 
 }

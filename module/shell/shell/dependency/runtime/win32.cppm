@@ -27,33 +27,17 @@ export namespace Twinning::Shell::Dependency::runtime::win32 {
 
 	using $HMODULE = HMODULE;
 
-	inline auto const $WideCharToMultiByte = WideCharToMultiByte;
+	inline constexpr auto $FALSE = FALSE;
 
-	inline auto const $MultiByteToWideChar = MultiByteToWideChar;
+	inline auto const $GetLastError = GetLastError;
 
-	inline auto const $ReadFile = ReadFile;
+	// ----------------
 
-	inline auto const $WriteFile = WriteFile;
-
-	inline auto const $GetStdHandle = GetStdHandle;
-
-	inline auto const $GetConsoleMode = GetConsoleMode;
-
-	inline auto const $SetConsoleMode = SetConsoleMode;
-
-	inline auto const $ReadConsoleW = ReadConsoleW;
-
-	inline auto const $WriteConsoleW = WriteConsoleW;
-
-	inline auto const $LoadLibraryW = LoadLibraryW;
-
-	inline auto const $FreeLibrary = FreeLibrary;
-
-	inline auto const $GetProcAddress = GetProcAddress;
+	inline constexpr auto $MUI_LANGUAGE_NAME = MUI_LANGUAGE_NAME;
 
 	inline auto const $SetProcessPreferredUILanguages = SetProcessPreferredUILanguages;
 
-	inline constexpr auto $FALSE = FALSE;
+	// ----------------
 
 	inline constexpr auto $CP_UTF8 = CP_UTF8;
 
@@ -63,17 +47,47 @@ export namespace Twinning::Shell::Dependency::runtime::win32 {
 
 	inline constexpr auto $MB_ERR_INVALID_CHARS = MB_ERR_INVALID_CHARS;
 
-	inline constexpr auto $STD_INPUT_HANDLE = STD_INPUT_HANDLE;
+	inline auto const $WideCharToMultiByte = WideCharToMultiByte;
 
-	inline constexpr auto $STD_OUTPUT_HANDLE = STD_OUTPUT_HANDLE;
+	inline auto const $MultiByteToWideChar = MultiByteToWideChar;
+
+	// ----------------
+
+	inline auto const $ReadFile = ReadFile;
+
+	inline auto const $WriteFile = WriteFile;
+
+	// ----------------
 
 	inline constexpr auto $ENABLE_VIRTUAL_TERMINAL_INPUT = ENABLE_VIRTUAL_TERMINAL_INPUT;
 
 	inline constexpr auto $ENABLE_VIRTUAL_TERMINAL_PROCESSING = ENABLE_VIRTUAL_TERMINAL_PROCESSING;
 
-	inline constexpr auto $MUI_LANGUAGE_NAME = MUI_LANGUAGE_NAME;
+	inline auto const $GetConsoleMode = GetConsoleMode;
+
+	inline auto const $SetConsoleMode = SetConsoleMode;
+
+	inline auto const $ReadConsoleW = ReadConsoleW;
+
+	inline auto const $WriteConsoleW = WriteConsoleW;
+
+	// ----------------
+
+	inline constexpr auto $STD_INPUT_HANDLE = STD_INPUT_HANDLE;
+
+	inline constexpr auto $STD_OUTPUT_HANDLE = STD_OUTPUT_HANDLE;
 
 	inline auto const $INVALID_HANDLE_VALUE = INVALID_HANDLE_VALUE;
+
+	inline auto const $GetStdHandle = GetStdHandle;
+
+	// ----------------
+
+	inline auto const $LoadLibraryW = LoadLibraryW;
+
+	inline auto const $FreeLibrary = FreeLibrary;
+
+	inline auto const $GetProcAddress = GetProcAddress;
 
 }
 

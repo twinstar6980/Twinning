@@ -7,8 +7,10 @@ module;
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Weverything"
 
-#include "unistd.h"
+#include <unistd.h>
 #include <dlfcn.h>
+#include <sys/stat.h>
+#include <emscripten/wasmfs.h>
 
 #pragma clang diagnostic pop
 
@@ -22,11 +24,25 @@ export namespace Twinning::Shell::Dependency::runtime::web {
 
 	using $ssize_t = ssize_t;
 
+	// ----------------
+
 	inline constexpr auto $read = read;
 
 	inline constexpr auto $write = write;
 
+	// ----------------
+
+	inline constexpr auto $STDIN_FILENO = STDIN_FILENO;
+
+	inline constexpr auto $STDOUT_FILENO = STDOUT_FILENO;
+
 	inline constexpr auto $isatty = isatty;
+
+	// ----------------
+
+	inline constexpr auto $RTLD_LAZY = RTLD_LAZY;
+
+	inline constexpr auto $RTLD_LOCAL = RTLD_LOCAL;
 
 	inline constexpr auto $dlopen = dlopen;
 
@@ -34,13 +50,15 @@ export namespace Twinning::Shell::Dependency::runtime::web {
 
 	inline constexpr auto $dlsym = dlsym;
 
-	inline constexpr auto $STDIN_FILENO = STDIN_FILENO;
+	inline constexpr auto $dlerror = dlerror;
 
-	inline constexpr auto $STDOUT_FILENO = STDOUT_FILENO;
+	// ----------------
 
-	inline constexpr auto $RTLD_LAZY = RTLD_LAZY;
+	inline constexpr auto $chmod = chmod;
 
-	inline constexpr auto $RTLD_LOCAL = RTLD_LOCAL;
+	// ----------------
+
+	inline constexpr auto $wasmfs_create_memory_backend = wasmfs_create_memory_backend;
 
 }
 

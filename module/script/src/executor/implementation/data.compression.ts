@@ -264,6 +264,121 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 				},
 			}),
 			typical_method({
+				identifier: 'bzip3.compress',
+				filter: ['file', /()$/i],
+				argument: [
+					typical_argument_path({
+						identifier: 'raw_file',
+						rule: ['file', 'input'],
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_path({
+						identifier: 'ripe_file',
+						rule: ['file', 'output'],
+						checker: null,
+						automatic: (argument: {raw_file: StoragePath}) => ConvertHelper.replace_path_name(argument.raw_file, /()?$/i, '.bin'),
+						condition: null,
+					}),
+					typical_argument_string({
+						identifier: 'container',
+						option: KernelX.Tool.Data.Compression.Bzip3.ContainerE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_size({
+						identifier: 'block_size',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+				],
+				batch: [
+					typical_argument_batch({
+						identifier: 'raw_file',
+						rule: 'input',
+						checker: null,
+						automatic: null,
+						condition: null,
+						item_mapper: (argument: {}, value) => (value),
+					}),
+					typical_argument_batch({
+						identifier: 'ripe_file',
+						rule: 'output',
+						checker: null,
+						automatic: (argument: {raw_file: StoragePath}) => ConvertHelper.replace_path_name(argument.raw_file, /()?$/i, '.compress'),
+						condition: null,
+						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
+					}),
+				],
+				worker: ({raw_file, ripe_file, container, block_size}, store: {}) => {
+					KernelX.Tool.Data.Compression.Bzip3.compress_fs(raw_file, ripe_file, container as any, block_size.value());
+					return;
+				},
+			}),
+			typical_method({
+				identifier: 'bzip3.uncompress',
+				filter: ['file', /()$/i],
+				argument: [
+					typical_argument_path({
+						identifier: 'ripe_file',
+						rule: ['file', 'input'],
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_path({
+						identifier: 'raw_file',
+						rule: ['file', 'output'],
+						checker: null,
+						automatic: (argument: {ripe_file: StoragePath}) => ConvertHelper.replace_path_name(argument.ripe_file, /()?$/i, '.bin'),
+						condition: null,
+					}),
+					typical_argument_string({
+						identifier: 'container',
+						option: KernelX.Tool.Data.Compression.Bzip3.ContainerE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_size({
+						identifier: 'buffer_size',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+				],
+				batch: [
+					typical_argument_batch({
+						identifier: 'ripe_file',
+						rule: 'input',
+						checker: null,
+						automatic: null,
+						condition: null,
+						item_mapper: (argument: {}, value) => (value),
+					}),
+					typical_argument_batch({
+						identifier: 'raw_file',
+						rule: 'output',
+						checker: null,
+						automatic: (argument: {ripe_file: StoragePath}) => ConvertHelper.replace_path_name(argument.ripe_file, /()?$/i, '.uncompress'),
+						condition: null,
+						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
+					}),
+				],
+				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
+					if (store.buffer === undefined) {
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
+					}
+					KernelX.Tool.Data.Compression.Bzip3.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
+					return;
+				},
+			}),
+			typical_method({
 				identifier: 'lzma1.compress',
 				filter: ['file', /()$/i],
 				argument: [
@@ -789,6 +904,121 @@ namespace Twinning.Script.Executor.Implementation.Data.Compression {
 						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					KernelX.Tool.Data.Compression.Lzo.uncompress_fs(raw_file, ripe_file, container as any, series as any, store.buffer.view());
+					return;
+				},
+			}),
+			typical_method({
+				identifier: 'lizard.compress',
+				filter: ['file', /()$/i],
+				argument: [
+					typical_argument_path({
+						identifier: 'raw_file',
+						rule: ['file', 'input'],
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_path({
+						identifier: 'ripe_file',
+						rule: ['file', 'output'],
+						checker: null,
+						automatic: (argument: {raw_file: StoragePath}) => ConvertHelper.replace_path_name(argument.raw_file, /()?$/i, '.bin'),
+						condition: null,
+					}),
+					typical_argument_string({
+						identifier: 'container',
+						option: KernelX.Tool.Data.Compression.Lizard.ContainerE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_integer({
+						identifier: 'level',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+				],
+				batch: [
+					typical_argument_batch({
+						identifier: 'raw_file',
+						rule: 'input',
+						checker: null,
+						automatic: null,
+						condition: null,
+						item_mapper: (argument: {}, value) => (value),
+					}),
+					typical_argument_batch({
+						identifier: 'ripe_file',
+						rule: 'output',
+						checker: null,
+						automatic: (argument: {raw_file: StoragePath}) => ConvertHelper.replace_path_name(argument.raw_file, /()?$/i, '.compress'),
+						condition: null,
+						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
+					}),
+				],
+				worker: ({raw_file, ripe_file, container, level}, store: {}) => {
+					KernelX.Tool.Data.Compression.Lizard.compress_fs(raw_file, ripe_file, container as any, level as any);
+					return;
+				},
+			}),
+			typical_method({
+				identifier: 'lizard.uncompress',
+				filter: ['file', /()$/i],
+				argument: [
+					typical_argument_path({
+						identifier: 'ripe_file',
+						rule: ['file', 'input'],
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_path({
+						identifier: 'raw_file',
+						rule: ['file', 'output'],
+						checker: null,
+						automatic: (argument: {ripe_file: StoragePath}) => ConvertHelper.replace_path_name(argument.ripe_file, /()?$/i, '.bin'),
+						condition: null,
+					}),
+					typical_argument_string({
+						identifier: 'container',
+						option: KernelX.Tool.Data.Compression.Lizard.ContainerE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+					typical_argument_size({
+						identifier: 'buffer_size',
+						option: null,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
+				],
+				batch: [
+					typical_argument_batch({
+						identifier: 'ripe_file',
+						rule: 'input',
+						checker: null,
+						automatic: null,
+						condition: null,
+						item_mapper: (argument: {}, value) => (value),
+					}),
+					typical_argument_batch({
+						identifier: 'raw_file',
+						rule: 'output',
+						checker: null,
+						automatic: (argument: {ripe_file: StoragePath}) => ConvertHelper.replace_path_name(argument.ripe_file, /()?$/i, '.uncompress'),
+						condition: null,
+						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /()?$/i, ''),
+					}),
+				],
+				worker: ({ripe_file, raw_file, container, buffer_size}, store: {buffer: Kernel.Binary}) => {
+					if (store.buffer === undefined) {
+						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
+					}
+					KernelX.Tool.Data.Compression.Lizard.uncompress_fs(raw_file, ripe_file, container as any, store.buffer.view());
 					return;
 				},
 			}),

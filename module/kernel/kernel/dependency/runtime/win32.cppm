@@ -32,63 +32,23 @@ export namespace Twinning::Kernel::Dependency::runtime::win32 {
 
 	using $WCHAR = WCHAR;
 
-	using $HANDLE = HANDLE;
-
 	using $LARGE_INTEGER = LARGE_INTEGER;
-
-	using $STARTUPINFOW = STARTUPINFOW;
-
-	using $STARTUPINFOEXW = STARTUPINFOEXW;
-
-	using $LPPROC_THREAD_ATTRIBUTE_LIST = LPPROC_THREAD_ATTRIBUTE_LIST;
-
-	using $PROCESS_INFORMATION = PROCESS_INFORMATION;
-
-	inline auto const $WideCharToMultiByte = WideCharToMultiByte;
-
-	inline auto const $MultiByteToWideChar = MultiByteToWideChar;
-
-	inline auto const $CloseHandle = CloseHandle;
-
-	inline auto const $CreateFileW = CreateFileW;
-
-	inline auto const $SetFilePointerEx = SetFilePointerEx;
-
-	inline auto const $GetFileSizeEx = GetFileSizeEx;
-
-	inline auto const $SetEndOfFile = SetEndOfFile;
-
-	inline auto const $ReadFile = ReadFile;
-
-	inline auto const $WriteFile = WriteFile;
-
-	inline auto const $GetFileAttributesW = GetFileAttributesW;
-
-	inline auto const $SetHandleInformation = SetHandleInformation;
-
-	inline auto const $GetCurrentDirectoryW = GetCurrentDirectoryW;
-
-	inline auto const $GetEnvironmentStringsW = GetEnvironmentStringsW;
-
-	inline auto const $FreeEnvironmentStringsW = FreeEnvironmentStringsW;
-
-	inline auto const $InitializeProcThreadAttributeList = InitializeProcThreadAttributeList;
-
-	inline auto const $DeleteProcThreadAttributeList = DeleteProcThreadAttributeList;
-
-	inline auto const $UpdateProcThreadAttribute = UpdateProcThreadAttribute;
-
-	inline auto const $CreateProcessW = CreateProcessW;
-
-	inline auto const $GetExitCodeProcess = GetExitCodeProcess;
-
-	inline auto const $WaitForSingleObject = WaitForSingleObject;
 
 	inline constexpr auto $FALSE = FALSE;
 
 	inline constexpr auto $TRUE = TRUE;
 
-	inline constexpr auto $INFINITE = INFINITE;
+	// ----------------
+
+	using $HANDLE = HANDLE;
+
+	inline auto const $INVALID_HANDLE_VALUE = INVALID_HANDLE_VALUE;
+
+	inline auto const $CloseHandle = CloseHandle;
+
+	inline auto const $SetHandleInformation = SetHandleInformation;
+
+	// ----------------
 
 	inline constexpr auto $CP_UTF8 = CP_UTF8;
 
@@ -97,6 +57,12 @@ export namespace Twinning::Kernel::Dependency::runtime::win32 {
 	inline constexpr auto $WC_ERR_INVALID_CHARS = WC_ERR_INVALID_CHARS;
 
 	inline constexpr auto $MB_ERR_INVALID_CHARS = MB_ERR_INVALID_CHARS;
+
+	inline auto const $WideCharToMultiByte = WideCharToMultiByte;
+
+	inline auto const $MultiByteToWideChar = MultiByteToWideChar;
+
+	// ----------------
 
 	inline constexpr auto $CREATE_NEW = CREATE_NEW;
 
@@ -120,6 +86,42 @@ export namespace Twinning::Kernel::Dependency::runtime::win32 {
 
 	inline constexpr auto $FILE_ATTRIBUTE_DIRECTORY = FILE_ATTRIBUTE_DIRECTORY;
 
+	inline auto const $CreateFileW = CreateFileW;
+
+	inline auto const $SetFilePointerEx = SetFilePointerEx;
+
+	inline auto const $GetFileSizeEx = GetFileSizeEx;
+
+	inline auto const $SetEndOfFile = SetEndOfFile;
+
+	inline auto const $ReadFile = ReadFile;
+
+	inline auto const $WriteFile = WriteFile;
+
+	inline auto const $GetFileAttributesW = GetFileAttributesW;
+
+	// ----------------
+
+	inline auto const $GetCurrentDirectoryW = GetCurrentDirectoryW;
+
+	// ----------------
+
+	inline auto const $GetEnvironmentStringsW = GetEnvironmentStringsW;
+
+	inline auto const $FreeEnvironmentStringsW = FreeEnvironmentStringsW;
+
+	// ----------------
+
+	using $STARTUPINFOW = STARTUPINFOW;
+
+	using $STARTUPINFOEXW = STARTUPINFOEXW;
+
+	using $LPPROC_THREAD_ATTRIBUTE_LIST = LPPROC_THREAD_ATTRIBUTE_LIST;
+
+	using $PROCESS_INFORMATION = PROCESS_INFORMATION;
+
+	inline constexpr auto $INFINITE = INFINITE;
+
 	inline constexpr auto $STARTF_USESTDHANDLES = STARTF_USESTDHANDLES;
 
 	inline constexpr auto $HANDLE_FLAG_INHERIT = HANDLE_FLAG_INHERIT;
@@ -134,7 +136,17 @@ export namespace Twinning::Kernel::Dependency::runtime::win32 {
 
 	inline constexpr auto $WAIT_OBJECT_0 = WAIT_OBJECT_0;
 
-	inline auto const $INVALID_HANDLE_VALUE = INVALID_HANDLE_VALUE;
+	inline auto const $InitializeProcThreadAttributeList = InitializeProcThreadAttributeList;
+
+	inline auto const $DeleteProcThreadAttributeList = DeleteProcThreadAttributeList;
+
+	inline auto const $UpdateProcThreadAttribute = UpdateProcThreadAttribute;
+
+	inline auto const $CreateProcessW = CreateProcessW;
+
+	inline auto const $GetExitCodeProcess = GetExitCodeProcess;
+
+	inline auto const $WaitForSingleObject = WaitForSingleObject;
 
 }
 

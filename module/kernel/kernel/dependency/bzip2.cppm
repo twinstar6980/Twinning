@@ -15,6 +15,12 @@ export namespace Twinning::Kernel::Dependency::bzip2 {
 
 	using $bz_stream = bz_stream;
 
+	inline constexpr auto $BZ_OK = BZ_OK;
+
+	inline constexpr auto $BZ_FINISH = BZ_FINISH;
+
+	inline constexpr auto $BZ_STREAM_END = BZ_STREAM_END;
+
 	inline constexpr auto $BZ2_bzCompressInit = BZ2_bzCompressInit;
 
 	inline constexpr auto $BZ2_bzCompress = BZ2_bzCompress;
@@ -26,11 +32,5 @@ export namespace Twinning::Kernel::Dependency::bzip2 {
 	inline constexpr auto $BZ2_bzDecompress = BZ2_bzDecompress;
 
 	inline constexpr auto $BZ2_bzDecompressEnd = BZ2_bzDecompressEnd;
-
-	inline constexpr auto $BZ_OK = BZ_OK;
-
-	inline constexpr auto $BZ_FINISH = BZ_FINISH;
-
-	inline constexpr auto $BZ_STREAM_END = BZ_STREAM_END;
 
 }

@@ -13,6 +13,8 @@ export module twinning.kernel.dependency.snappy;
 
 export namespace Twinning::Kernel::Dependency::snappy {
 
+	inline constexpr auto $SNAPPY_OK = SNAPPY_OK;
+
 	inline constexpr auto $snappy_compress = snappy_compress;
 
 	inline constexpr auto $snappy_uncompress = snappy_uncompress;
@@ -20,7 +22,5 @@ export namespace Twinning::Kernel::Dependency::snappy {
 	inline constexpr auto $snappy_max_compressed_length = snappy_max_compressed_length;
 
 	inline constexpr auto $snappy_uncompressed_length = snappy_uncompressed_length;
-
-	inline constexpr auto $SNAPPY_OK = SNAPPY_OK;
 
 }

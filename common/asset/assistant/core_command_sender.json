@@ -843,6 +843,66 @@
 								"gzip",
 							],
 						},
+						{
+							"identifier": "level",
+							"name": "Compression Level",
+							"type": "integer",
+							"option": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5,
+								6,
+								7,
+								8,
+								9,
+							],
+						},
+						{
+							"identifier": "window_exponent",
+							"name": "Window Exponent",
+							"type": "integer",
+							"option": [
+								8,
+								9,
+								10,
+								11,
+								12,
+								13,
+								14,
+								15,
+							],
+						},
+						{
+							"identifier": "memory_level",
+							"name": "Memory Level",
+							"type": "integer",
+							"option": [
+								1,
+								2,
+								3,
+								4,
+								5,
+								6,
+								7,
+								8,
+								9,
+							],
+						},
+						{
+							"identifier": "strategy_mode",
+							"name": "Strategy Mode",
+							"type": "string",
+							"option": [
+								"default_mode",
+								"filtered",
+								"huffman_only",
+								"rle",
+								"fixed",
+							],
+						},
 					],
 					"batch": [
 						"raw_file",
@@ -902,6 +962,21 @@
 							"type": "size",
 							"option": null,
 						},
+						{
+							"identifier": "window_exponent",
+							"name": "Window Exponent",
+							"type": "integer",
+							"option": [
+								8,
+								9,
+								10,
+								11,
+								12,
+								13,
+								14,
+								15,
+							],
+						},
 					],
 					"batch": [
 						"ripe_file",
@@ -953,6 +1028,22 @@
 								"none",
 							],
 						},
+						{
+							"identifier": "block_size",
+							"name": "Block Size",
+							"type": "integer",
+							"option": [
+								1,
+								2,
+								3,
+								4,
+								5,
+								6,
+								7,
+								8,
+								9,
+							],
+						},
 					],
 					"batch": [
 						"raw_file",
@@ -970,6 +1061,96 @@
 				{
 					"identifier": "data.compression.bzip2.uncompress",
 					"name": "BZip2 Uncompress",
+					"icon": "open_in_full",
+					"argument": [
+						{
+							"identifier": "ripe_file",
+							"name": "Ripe File",
+							"type": "path",
+							"option": null,
+						},
+						{
+							"identifier": "raw_file",
+							"name": "Raw File",
+							"type": "path",
+							"option": null,
+						},
+						{
+							"identifier": "container",
+							"name": "Container",
+							"type": "string",
+							"option": [
+								"none",
+							],
+						},
+						{
+							"identifier": "buffer_size",
+							"name": "Buffer Memory Size",
+							"type": "size",
+							"option": null,
+						},
+					],
+					"batch": [
+						"ripe_file",
+						"raw_file",
+					],
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"identifier": "data.compression.bzip3.compress",
+					"name": "BZip3 Compress",
+					"icon": "close_fullscreen",
+					"argument": [
+						{
+							"identifier": "raw_file",
+							"name": "Raw File",
+							"type": "path",
+							"option": null,
+						},
+						{
+							"identifier": "ripe_file",
+							"name": "Ripe File",
+							"type": "path",
+							"option": null,
+						},
+						{
+							"identifier": "container",
+							"name": "Container",
+							"type": "string",
+							"option": [
+								"none",
+							],
+						},
+						{
+							"identifier": "block_size",
+							"name": "Block Size",
+							"type": "size",
+							"option": null,
+						},
+					],
+					"batch": [
+						"raw_file",
+						"ripe_file",
+					],
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"identifier": "data.compression.bzip3.uncompress",
+					"name": "BZip3 Uncompress",
 					"icon": "open_in_full",
 					"argument": [
 						{
@@ -1036,6 +1217,53 @@
 							"option": [
 								"alone",
 							],
+						},
+						{
+							"identifier": "level",
+							"name": "Compression Level",
+							"type": "integer",
+							"option": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5,
+								6,
+								7,
+								8,
+								9,
+							],
+						},
+						{
+							"identifier": "dictionary_size",
+							"name": "Dictionary Size",
+							"type": "integer",
+							"option": null,
+						},
+						{
+							"identifier": "literal_context",
+							"name": "Literal Context",
+							"type": "integer",
+							"option": null,
+						},
+						{
+							"identifier": "literal_position",
+							"name": "Literal Position",
+							"type": "integer",
+							"option": null,
+						},
+						{
+							"identifier": "position_bit",
+							"name": "Position Bit",
+							"type": "integer",
+							"option": null,
+						},
+						{
+							"identifier": "fast_byte",
+							"name": "Fast Byte",
+							"type": "integer",
+							"option": null,
 						},
 					],
 					"batch": [
@@ -1121,6 +1349,23 @@
 								"xz",
 							],
 						},
+						{
+							"identifier": "level",
+							"name": "Compression Level",
+							"type": "integer",
+							"option": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5,
+								6,
+								7,
+								8,
+								9,
+							],
+						},
 					],
 					"batch": [
 						"raw_file",
@@ -1203,7 +1448,26 @@
 							"type": "string",
 							"option": [
 								"none",
+								"frame",
 							],
+						},
+						{
+							"identifier": "use_high",
+							"name": "Use High Compression",
+							"type": "boolean",
+							"option": null,
+						},
+						{
+							"identifier": "acceleration",
+							"name": "Acceleration",
+							"type": "integer",
+							"option": null,
+						},
+						{
+							"identifier": "level",
+							"name": "Compression Level",
+							"type": "integer",
+							"option": null,
 						},
 					],
 					"batch": [
@@ -1242,6 +1506,7 @@
 							"type": "string",
 							"option": [
 								"none",
+								"frame",
 							],
 						},
 						{
@@ -1289,6 +1554,37 @@
 								"none",
 							],
 						},
+						{
+							"identifier": "series",
+							"name": "Series",
+							"type": "string",
+							"option": [
+								"v1",
+								"v1a",
+								"v1b",
+								"v1c",
+								"v1f",
+								"v1x",
+								"v1y",
+								"v1z",
+								"v2a",
+							],
+						},
+						{
+							"identifier": "algorithm",
+							"name": "Algorithm",
+							"type": "string",
+							"option": [
+								"v1",
+								"v999",
+							],
+						},
+						{
+							"identifier": "level",
+							"name": "Compression Level",
+							"type": "integer",
+							"option": null,
+						},
 					],
 					"batch": [
 						"raw_file",
@@ -1306,6 +1602,112 @@
 				{
 					"identifier": "data.compression.lzo.uncompress",
 					"name": "Lzo Uncompress",
+					"icon": "open_in_full",
+					"argument": [
+						{
+							"identifier": "ripe_file",
+							"name": "Ripe File",
+							"type": "path",
+							"option": null,
+						},
+						{
+							"identifier": "raw_file",
+							"name": "Raw File",
+							"type": "path",
+							"option": null,
+						},
+						{
+							"identifier": "container",
+							"name": "Container",
+							"type": "string",
+							"option": [
+								"none",
+							],
+						},
+						{
+							"identifier": "buffer_size",
+							"name": "Buffer Memory Size",
+							"type": "size",
+							"option": null,
+						},
+						{
+							"identifier": "series",
+							"name": "Series",
+							"type": "string",
+							"option": [
+								"v1",
+								"v1a",
+								"v1b",
+								"v1c",
+								"v1f",
+								"v1x",
+								"v1y",
+								"v1z",
+								"v2a",
+							],
+						},
+					],
+					"batch": [
+						"ripe_file",
+						"raw_file",
+					],
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"identifier": "data.compression.lizard.compress",
+					"name": "Lizard Compress",
+					"icon": "close_fullscreen",
+					"argument": [
+						{
+							"identifier": "raw_file",
+							"name": "Raw File",
+							"type": "path",
+							"option": null,
+						},
+						{
+							"identifier": "ripe_file",
+							"name": "Ripe File",
+							"type": "path",
+							"option": null,
+						},
+						{
+							"identifier": "container",
+							"name": "Container",
+							"type": "string",
+							"option": [
+								"none",
+							],
+						},
+						{
+							"identifier": "level",
+							"name": "Compression Level",
+							"type": "integer",
+							"option": null,
+						},
+					],
+					"batch": [
+						"raw_file",
+						"ripe_file",
+					],
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"identifier": "data.compression.lizard.uncompress",
+					"name": "Lizard Uncompress",
 					"icon": "open_in_full",
 					"argument": [
 						{
@@ -1371,6 +1773,28 @@
 							"type": "string",
 							"option": [
 								"none",
+							],
+						},
+						{
+							"identifier": "quality",
+							"name": "Quality",
+							"type": "integer",
+							"option": null,
+						},
+						{
+							"identifier": "window",
+							"name": "Window Size",
+							"type": "integer",
+							"option": null,
+						},
+						{
+							"identifier": "mode",
+							"name": "Mode",
+							"type": "string",
+							"option": [
+								"generic",
+								"text",
+								"font",
 							],
 						},
 					],
@@ -1538,8 +1962,14 @@
 							"name": "Container",
 							"type": "string",
 							"option": [
-								"none",
+								"frame",
 							],
+						},
+						{
+							"identifier": "level",
+							"name": "Compression Level",
+							"type": "integer",
+							"option": null,
 						},
 					],
 					"batch": [
@@ -1577,7 +2007,7 @@
 							"name": "Container",
 							"type": "string",
 							"option": [
-								"none",
+								"frame",
 							],
 						},
 						{

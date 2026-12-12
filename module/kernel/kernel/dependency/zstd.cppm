@@ -13,6 +13,10 @@ export module twinning.kernel.dependency.zstd;
 
 export namespace Twinning::Kernel::Dependency::zstd {
 
+	inline constexpr auto $ZSTD_CONTENTSIZE_UNKNOWN = ZSTD_CONTENTSIZE_UNKNOWN;
+
+	inline constexpr auto $ZSTD_CONTENTSIZE_ERROR = ZSTD_CONTENTSIZE_ERROR;
+
 	inline constexpr auto $ZSTD_compress = ZSTD_compress;
 
 	inline constexpr auto $ZSTD_decompress = ZSTD_decompress;
@@ -26,9 +30,5 @@ export namespace Twinning::Kernel::Dependency::zstd {
 	inline constexpr auto $ZSTD_minCLevel = ZSTD_minCLevel;
 
 	inline constexpr auto $ZSTD_maxCLevel = ZSTD_maxCLevel;
-
-	inline constexpr auto $ZSTD_CONTENTSIZE_UNKNOWN = ZSTD_CONTENTSIZE_UNKNOWN;
-
-	inline constexpr auto $ZSTD_CONTENTSIZE_ERROR = ZSTD_CONTENTSIZE_ERROR;
 
 }

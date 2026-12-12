@@ -620,6 +620,42 @@
 					],
 				},
 				{
+					"name": "BZip3 Compress",
+					"icon": "close_fullscreen",
+					"filter": {
+						"type": "file",
+						"name": "()$",
+					},
+					"batch": true,
+					"method": "data.compression.bzip3.compress",
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"name": "BZip3 Uncompress",
+					"icon": "open_in_full",
+					"filter": {
+						"type": "file",
+						"name": "()$",
+					},
+					"batch": true,
+					"method": "data.compression.bzip3.uncompress",
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
 					"name": "Lzma1 Compress",
 					"icon": "close_fullscreen",
 					"filter": {
@@ -754,6 +790,42 @@
 					},
 					"batch": true,
 					"method": "data.compression.lzo.uncompress",
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"name": "Lizard Compress",
+					"icon": "close_fullscreen",
+					"filter": {
+						"type": "file",
+						"name": "()$",
+					},
+					"batch": true,
+					"method": "data.compression.lizard.compress",
+					"preset": [
+						{
+							"name": "None",
+							"argument": {
+								"container": "none",
+							},
+						},
+					],
+				},
+				{
+					"name": "Lizard Uncompress",
+					"icon": "open_in_full",
+					"filter": {
+						"type": "file",
+						"name": "()$",
+					},
+					"batch": true,
+					"method": "data.compression.lizard.uncompress",
 					"preset": [
 						{
 							"name": "None",

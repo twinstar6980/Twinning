@@ -19,7 +19,6 @@ target('dependency.PVRTCCompressor', function()
 	)
 	add_files(
 		'origin/BitScale.cpp',
-		'origin/main.cpp',
 		'origin/MortonTable.cpp',
 		'origin/PvrTcDecoder.cpp',
 		'origin/PvrTcEncoder.cpp',

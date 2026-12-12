@@ -45,7 +45,7 @@ target('kernel', function()
 	)
 	if list_contain(manifest.runtime, 'web') then
 		add_ldflags(
-			'-sSIDE_MODULE=1',
+			'-sSIDE_MODULE=2',
 			{ private = true }
 		)
 	end

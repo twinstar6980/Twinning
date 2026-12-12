@@ -27,6 +27,30 @@ export namespace Twinning::Kernel::Dependency::libpng {
 
 	using $png_uint_32 = png_uint_32;
 
+	inline constexpr auto $PNG_LIBPNG_VER_STRING = PNG_LIBPNG_VER_STRING;
+
+	inline constexpr auto $PNG_DEFAULT_sRGB = PNG_DEFAULT_sRGB;
+
+	inline constexpr auto $PNG_FILLER_AFTER = PNG_FILLER_AFTER;
+
+	inline constexpr auto $PNG_BACKGROUND_GAMMA_FILE = PNG_BACKGROUND_GAMMA_FILE;
+
+	inline constexpr auto $PNG_COLOR_TYPE_PALETTE = PNG_COLOR_TYPE_PALETTE;
+
+	inline constexpr auto $PNG_COLOR_TYPE_GRAY = PNG_COLOR_TYPE_GRAY;
+
+	inline constexpr auto $PNG_COLOR_TYPE_GRAY_ALPHA = PNG_COLOR_TYPE_GRAY_ALPHA;
+
+	inline constexpr auto $PNG_COLOR_TYPE_RGB = PNG_COLOR_TYPE_RGB;
+
+	inline constexpr auto $PNG_COLOR_TYPE_RGB_ALPHA = PNG_COLOR_TYPE_RGB_ALPHA;
+
+	inline constexpr auto $PNG_INTERLACE_NONE = PNG_INTERLACE_NONE;
+
+	inline constexpr auto $PNG_COMPRESSION_TYPE_DEFAULT = PNG_COMPRESSION_TYPE_DEFAULT;
+
+	inline constexpr auto $PNG_FILTER_TYPE_DEFAULT = PNG_FILTER_TYPE_DEFAULT;
+
 	inline constexpr auto $png_error = png_error;
 
 	inline constexpr auto $png_set_error_fn = png_set_error_fn;
@@ -92,29 +116,5 @@ export namespace Twinning::Kernel::Dependency::libpng {
 	inline constexpr auto $png_set_scale_16 = png_set_scale_16;
 
 	inline constexpr auto $png_set_gamma = png_set_gamma;
-
-	inline constexpr auto $PNG_LIBPNG_VER_STRING = PNG_LIBPNG_VER_STRING;
-
-	inline constexpr auto $PNG_DEFAULT_sRGB = PNG_DEFAULT_sRGB;
-
-	inline constexpr auto $PNG_FILLER_AFTER = PNG_FILLER_AFTER;
-
-	inline constexpr auto $PNG_BACKGROUND_GAMMA_FILE = PNG_BACKGROUND_GAMMA_FILE;
-
-	inline constexpr auto $PNG_COLOR_TYPE_PALETTE = PNG_COLOR_TYPE_PALETTE;
-
-	inline constexpr auto $PNG_COLOR_TYPE_GRAY = PNG_COLOR_TYPE_GRAY;
-
-	inline constexpr auto $PNG_COLOR_TYPE_GRAY_ALPHA = PNG_COLOR_TYPE_GRAY_ALPHA;
-
-	inline constexpr auto $PNG_COLOR_TYPE_RGB = PNG_COLOR_TYPE_RGB;
-
-	inline constexpr auto $PNG_COLOR_TYPE_RGB_ALPHA = PNG_COLOR_TYPE_RGB_ALPHA;
-
-	inline constexpr auto $PNG_INTERLACE_NONE = PNG_INTERLACE_NONE;
-
-	inline constexpr auto $PNG_COMPRESSION_TYPE_DEFAULT = PNG_COMPRESSION_TYPE_DEFAULT;
-
-	inline constexpr auto $PNG_FILTER_TYPE_DEFAULT = PNG_FILTER_TYPE_DEFAULT;
 
 }

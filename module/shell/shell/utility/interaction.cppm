@@ -305,6 +305,21 @@ export namespace Twinning::Shell::Interaction {
 		return;
 	}
 
+	inline auto configure_storage(
+	) -> void {
+		#if defined M_runtime_win32
+		#endif
+		#if defined M_runtime_posix
+		#endif
+		#if defined M_runtime_web
+		auto backend = Dependency::runtime::web::$wasmfs_create_memory_backend();
+		assert_test(backend != nullptr);
+		auto result = Dependency::runtime::web::$chmod("/twinning", 0777);
+		assert_test(result == 0);
+		#endif
+		return;
+	}
+
 	inline auto configure_terminal(
 		bool const & is_input,
 		bool const & is_output

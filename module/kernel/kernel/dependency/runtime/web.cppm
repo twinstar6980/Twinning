@@ -7,12 +7,12 @@ module;
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Weverything"
 
-#include "stdlib.h"
-#include "stdio.h"
-#include "unistd.h"
-#include "fcntl.h"
-#include "errno.h"
-#include "sys/stat.h"
+#include <errno.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/stat.h>
 
 #pragma clang diagnostic pop
 
@@ -26,9 +26,29 @@ export namespace Twinning::Kernel::Dependency::runtime::web {
 
 	using $ssize_t = ssize_t;
 
+	// ----------------
+
+	inline constexpr auto $ERANGE = ERANGE;
+
+	inline auto const & $errno = errno;
+
+	// ----------------
+
 	using $off_t = off_t;
 
 	using $stat = struct stat;
+
+	inline constexpr auto $O_RDONLY = O_RDONLY;
+
+	inline constexpr auto $O_WRONLY = O_WRONLY;
+
+	inline constexpr auto $O_RDWR = O_RDWR;
+
+	inline constexpr auto $O_CREAT = O_CREAT;
+
+	inline constexpr auto $O_EXCL = O_EXCL;
+
+	inline constexpr auto $SEEK_SET = SEEK_SET;
 
 	inline constexpr auto $open = open;
 
@@ -44,23 +64,19 @@ export namespace Twinning::Kernel::Dependency::runtime::web {
 
 	inline constexpr auto $write = write;
 
+	// ----------------
+
+	inline constexpr auto $STDIN_FILENO = STDIN_FILENO;
+
+	inline constexpr auto $STDOUT_FILENO = STDOUT_FILENO;
+
+	inline constexpr auto $STDERR_FILENO = STDERR_FILENO;
+
+	// ----------------
+
 	inline constexpr auto $getcwd = getcwd;
 
-	inline constexpr auto $O_RDONLY = O_RDONLY;
-
-	inline constexpr auto $O_WRONLY = O_WRONLY;
-
-	inline constexpr auto $O_RDWR = O_RDWR;
-
-	inline constexpr auto $O_CREAT = O_CREAT;
-
-	inline constexpr auto $O_EXCL = O_EXCL;
-
-	inline constexpr auto $SEEK_SET = SEEK_SET;
-
-	inline constexpr auto $ERANGE = ERANGE;
-
-	inline auto const & $errno = errno;
+	// ----------------
 
 	inline auto const & $environ = environ;
 

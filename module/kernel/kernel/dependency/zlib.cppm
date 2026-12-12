@@ -21,20 +21,6 @@ export namespace Twinning::Kernel::Dependency::zlib {
 
 	using $z_stream = z_stream;
 
-	inline constexpr auto $deflateInit2_ = deflateInit2_;
-
-	inline constexpr auto $deflate = deflate;
-
-	inline constexpr auto $deflateEnd = deflateEnd;
-
-	inline constexpr auto $deflateBound_z = deflateBound_z;
-
-	inline constexpr auto $inflateInit2_ = inflateInit2_;
-
-	inline constexpr auto $inflate = inflate;
-
-	inline constexpr auto $inflateEnd = inflateEnd;
-
 	inline constexpr auto $ZLIB_VERSION = ZLIB_VERSION;
 
 	inline constexpr auto $MAX_MEM_LEVEL = MAX_MEM_LEVEL;
@@ -64,5 +50,19 @@ export namespace Twinning::Kernel::Dependency::zlib {
 	inline constexpr auto $Z_DEFAULT_STRATEGY = Z_DEFAULT_STRATEGY;
 
 	inline constexpr auto $Z_DEFLATED = Z_DEFLATED;
+
+	inline constexpr auto $deflateInit2_ = deflateInit2_;
+
+	inline constexpr auto $deflate = deflate;
+
+	inline constexpr auto $deflateEnd = deflateEnd;
+
+	inline constexpr auto $deflateBound_z = deflateBound_z;
+
+	inline constexpr auto $inflateInit2_ = inflateInit2_;
+
+	inline constexpr auto $inflate = inflate;
+
+	inline constexpr auto $inflateEnd = inflateEnd;
 
 }

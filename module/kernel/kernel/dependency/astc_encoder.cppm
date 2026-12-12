@@ -13,6 +13,10 @@ export module twinning.kernel.dependency.astc_encoder;
 
 export namespace Twinning::Kernel::Dependency::astc_encoder {
 
+	inline auto const ASTCENC_PRE_FASTEST = ::ASTCENC_PRE_FASTEST;
+
+	inline auto const ASTCENC_FLG_DECOMPRESS_ONLY = ::ASTCENC_FLG_DECOMPRESS_ONLY;
+
 	using ::astcenc_error;
 
 	using ::astcenc_profile;
@@ -38,9 +42,5 @@ export namespace Twinning::Kernel::Dependency::astc_encoder {
 	using ::astcenc_compress_image;
 
 	using ::astcenc_decompress_image;
-
-	inline auto const ASTCENC_PRE_FASTEST = ::ASTCENC_PRE_FASTEST;
-
-	inline auto const ASTCENC_FLG_DECOMPRESS_ONLY = ::ASTCENC_FLG_DECOMPRESS_ONLY;
 
 }

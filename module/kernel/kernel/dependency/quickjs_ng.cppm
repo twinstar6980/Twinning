@@ -30,6 +30,32 @@ export namespace Twinning::Kernel::Dependency::quickjs_ng {
 
 	using $JSModuleDef = JSModuleDef;
 
+	inline constexpr auto $JS_PROP_THROW = JS_PROP_THROW;
+
+	inline constexpr auto $JS_PROP_C_W_E = JS_PROP_C_W_E;
+
+	inline constexpr auto $JS_CFUNC_generic = JS_CFUNC_generic;
+
+	inline constexpr auto $JS_CFUNC_constructor = JS_CFUNC_constructor;
+
+	inline constexpr auto $JS_GPN_STRING_MASK = JS_GPN_STRING_MASK;
+
+	inline constexpr auto $JS_EVAL_TYPE_GLOBAL = JS_EVAL_TYPE_GLOBAL;
+
+	inline constexpr auto $JS_EVAL_TYPE_MODULE = JS_EVAL_TYPE_MODULE;
+
+	inline constexpr auto $JS_EVAL_FLAG_STRICT = JS_EVAL_FLAG_STRICT;
+
+	inline constexpr auto $JS_EVAL_FLAG_COMPILE_ONLY = JS_EVAL_FLAG_COMPILE_ONLY;
+
+	inline auto const $JS_UNINITIALIZED = JS_UNINITIALIZED;
+
+	inline auto const $JS_UNDEFINED = JS_UNDEFINED;
+
+	inline auto const $JS_NULL = JS_NULL;
+
+	inline auto const $JS_EXCEPTION = JS_EXCEPTION;
+
 	inline constexpr auto $JS_NewRuntime = JS_NewRuntime;
 
 	inline constexpr auto $JS_FreeRuntime = JS_FreeRuntime;
@@ -159,32 +185,6 @@ export namespace Twinning::Kernel::Dependency::quickjs_ng {
 	inline constexpr auto $JS_Throw = JS_Throw;
 
 	inline constexpr auto $JS_ThrowReferenceError = JS_ThrowReferenceError;
-
-	inline constexpr auto $JS_PROP_THROW = JS_PROP_THROW;
-
-	inline constexpr auto $JS_PROP_C_W_E = JS_PROP_C_W_E;
-
-	inline constexpr auto $JS_CFUNC_generic = JS_CFUNC_generic;
-
-	inline constexpr auto $JS_CFUNC_constructor = JS_CFUNC_constructor;
-
-	inline constexpr auto $JS_GPN_STRING_MASK = JS_GPN_STRING_MASK;
-
-	inline constexpr auto $JS_EVAL_TYPE_GLOBAL = JS_EVAL_TYPE_GLOBAL;
-
-	inline constexpr auto $JS_EVAL_TYPE_MODULE = JS_EVAL_TYPE_MODULE;
-
-	inline constexpr auto $JS_EVAL_FLAG_STRICT = JS_EVAL_FLAG_STRICT;
-
-	inline constexpr auto $JS_EVAL_FLAG_COMPILE_ONLY = JS_EVAL_FLAG_COMPILE_ONLY;
-
-	inline auto const $JS_UNINITIALIZED = JS_UNINITIALIZED;
-
-	inline auto const $JS_UNDEFINED = JS_UNDEFINED;
-
-	inline auto const $JS_NULL = JS_NULL;
-
-	inline auto const $JS_EXCEPTION = JS_EXCEPTION;
 
 	inline auto $JS_VALUE_GET_PTR(
 		JSValue v

@@ -40,6 +40,8 @@ export namespace Twinning::Kernel::Dependency::lzo {
 
 	using $lzo_callback_p = lzo_callback_p;
 
+	inline constexpr auto $LZO_E_OK = LZO_E_OK;
+
 	inline constexpr auto $lzo1_decompress = lzo1_decompress;
 
 	inline constexpr auto $lzo1_compress = lzo1_compress;
@@ -141,8 +143,6 @@ export namespace Twinning::Kernel::Dependency::lzo {
 	inline constexpr auto $lzo2a_999_compress = lzo2a_999_compress;
 
 	inline constexpr auto $LZO2A_999_MEM_COMPRESS = LZO2A_999_MEM_COMPRESS;
-
-	inline constexpr auto $LZO_E_OK = LZO_E_OK;
 
 	inline auto $lzo_init(
 	) -> int {

@@ -16,6 +16,7 @@ export namespace Twinning::Shell::Library {
 		std::string_view const & path
 	) -> std::intptr_t {
 		auto handle = std::intptr_t{-1};
+		auto error = std::optional<std::string>{};
 		#if defined M_runtime_win32
 		auto native_handle = Dependency::runtime::win32::$HMODULE{};
 		native_handle = Dependency::runtime::win32::$LoadLibraryW(
@@ -23,6 +24,10 @@ export namespace Twinning::Shell::Library {
 		);
 		if (native_handle != nullptr) {
 			handle = reinterpret_cast<std::intptr_t>(native_handle);
+		}
+		else {
+			auto native_error = Dependency::runtime::win32::$GetLastError();
+			error.emplace(std::format("{}", native_error));
 		}
 		#endif
 		#if defined M_runtime_posix
@@ -34,6 +39,10 @@ export namespace Twinning::Shell::Library {
 		if (native_handle != nullptr) {
 			handle = reinterpret_cast<std::intptr_t>(native_handle);
 		}
+		else {
+			auto native_error = Dependency::runtime::posix::$dlerror();
+			error.emplace(std::format("{}", native_error));
+		}
 		#endif
 		#if defined M_runtime_web
 		auto native_handle = std::add_pointer_t<void>{};
@@ -44,9 +53,13 @@ export namespace Twinning::Shell::Library {
 		if (native_handle != nullptr) {
 			handle = reinterpret_cast<std::intptr_t>(native_handle);
 		}
+		else {
+			auto native_error = Dependency::runtime::web::$dlerror();
+			error.emplace(std::format("{}", native_error));
+		}
 		#endif
-		if (handle == -1) {
-			throw std::runtime_error{std::format("Exception: could not open library '{}'"sv, path)};
+		if (error.has_value()) {
+			throw std::runtime_error{std::format("Exception: could not open library '{}', {}"sv, path, error.value())};
 		}
 		return handle;
 	}

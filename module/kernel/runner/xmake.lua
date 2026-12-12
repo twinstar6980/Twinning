@@ -23,6 +23,20 @@ target('runner', function()
 		'kernel',
 		{}
 	)
+	if list_contain(manifest.runtime, 'web') then
+		add_ldflags(
+			'-sMAIN_MODULE=1',
+			'-sALLOW_MEMORY_GROWTH=1',
+			'-sGROWABLE_ARRAYBUFFERS=2',
+			'-sSTACK_SIZE=32MB',
+			'-sINITIAL_MEMORY=64MB',
+			'-sMAXIMUM_MEMORY=4096MB',
+			'-sFORCE_FILESYSTEM=1',
+			'-sWASMFS=1',
+			'--emrun',
+			{ private = true }
+		)
+	end
 	on_load(function(target)
 		import('common.xmake.utility')
 		utility.apply_condition_definition_basic(target)

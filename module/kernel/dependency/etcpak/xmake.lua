@@ -2,7 +2,6 @@ target('dependency.etcpak', function()
 	set_group('source/dependency')
 	set_kind('static')
 	add_headerfiles(
-		'origin/getopt/getopt.h',
 		'origin/bc7enc.h',
 		'origin/bcdec.h',
 		'origin/Bitmap.hpp',
@@ -31,8 +30,6 @@ target('dependency.etcpak', function()
 		{ install = false }
 	)
 	add_files(
-		'origin/getopt/getopt.c',
-		'origin/Application.cpp',
 		'origin/bc7enc.cpp',
 		'origin/bcdec.c',
 		'origin/Bitmap.cpp',
