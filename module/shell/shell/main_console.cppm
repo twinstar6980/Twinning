@@ -88,11 +88,11 @@ export namespace Twinning::Shell {
 			assert_test(thiz.m_running);
 			auto result = std::vector<std::string>{};
 			assert_test(argument.size() >= 1zu);
-			switch (hash_string(argument[0])) {
+			switch (hash_string(argument[0zu])) {
 				case hash_string("query_context"sv): {
 					assert_test(argument.size() == 2zu);
 					auto detail = thiz.handle_query_context(
-						argument[1]
+						argument[1zu]
 					);
 					result.emplace_back(std::move(std::get<0zu>(detail)));
 					break;
@@ -100,7 +100,7 @@ export namespace Twinning::Shell {
 				case hash_string("check_mode"sv): {
 					assert_test(argument.size() == 2zu);
 					auto detail = thiz.handle_check_mode(
-						argument[1]
+						argument[1zu]
 					);
 					result.emplace_back(std::get<0zu>(detail) ? "true"sv : "false"sv);
 					break;
@@ -108,7 +108,7 @@ export namespace Twinning::Shell {
 				case hash_string("output_text"sv): {
 					assert_test(argument.size() == 2zu);
 					auto detail = thiz.handle_output_text(
-						argument[1]
+						argument[1zu]
 					);
 					break;
 				}

@@ -1,5 +1,5 @@
 diff --git a/Rijndael.cpp b/Rijndael.cpp
-index e458fa4..aab2148 100644
+index 4eeb238..1ac9bc4 100644
 --- a/Rijndael.cpp
 +++ b/Rijndael.cpp
 @@ -942,11 +942,11 @@ CRijndael::~CRijndael()
@@ -41,7 +41,7 @@ index e458fa4..aab2148 100644
  	if(false==m_bKeyInit)
 -		throw exception(sm_szErrorMsg1);
 +		throw runtime_error(sm_szErrorMsg1);
- 	if(DEFAULT_BLOCK_SIZE == m_blockSize)
+     if(DEFAULT_BLOCK_SIZE == m_blockSize)
  	{
  		DefEncryptBlock(in, result);
 @@ -1247,7 +1247,7 @@ void CRijndael::EncryptBlock(char const* in, char* result)

@@ -10,7 +10,7 @@
 
 	* [xmake 3.1](https://xmake.io/#/)
 
-	* [LLVM 23.1 (LLVM-MinGW-ucrt-20261117)](https://github.com/mstorsjo/llvm-mingw) for `Windows`
+	* [LLVM 23.1 (LLVM-MinGW-ucrt 20261202)](https://github.com/mstorsjo/llvm-mingw) for `Windows`
 
 	* [LLVM 23.1](https://llvm.org/) for `Linux`
 

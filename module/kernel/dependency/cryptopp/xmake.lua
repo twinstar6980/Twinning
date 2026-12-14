@@ -439,13 +439,6 @@ target('dependency.cryptopp', function()
 	-- 	)
 	-- end
 	-- TODO
-	if list_contain(manifest.system, 'android') then
-		local ndk = os.getenv('ANDROID_NDK_HOME')
-		add_includedirs(
-			path.join(ndk, 'sources/android/cpufeatures'),
-			{ public = true }
-		)
-	end
 	add_defines(
 		'CRYPTOPP_ENABLE_NAMESPACE_WEAK',
 		'CRYPTOPP_DISABLE_ASM',

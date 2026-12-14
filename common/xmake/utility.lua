@@ -117,45 +117,62 @@ function apply_compiler_option_basic(target)
 	local manifest = load_manifest(target)
 	target:add(
 		'cxflags',
-		'-fPIC', -- need for dynamic library
+		-- need for dynamic library
+		'-fPIC',
 		{ private = true }
 	)
 	if list_contain(manifest.runtime, 'win32') then
 		target:add(
 			'ldflags',
-			'-municode', -- enable unicode mode
+			-- enable unicode mode
+			'-municode',
 			{ private = true }
 		)
 		target:add(
 			'defines',
-			'UNICODE', -- enable unicode mode
-			'_UNICODE', -- enable unicode mode
-			'NOMINMAX', -- suppress windows's min|max macro
-			'_WINSOCKAPI_', -- suppress winsock.h
-			'WIN32_LEAN_AND_MEAN', -- lean windows.h
-			'_UCRT_NOISY_NAN', -- enable legacy NAN macro in Windows SDK 26100+
-			'_CRT_SECURE_NO_WARNINGS', -- disable secure check warning
+			-- enable unicode mode
+			'UNICODE',
+			'_UNICODE',
+			-- suppress windows unused definition
+			'NOMINMAX',
+			'_WINSOCKAPI_',
+			'WIN32_LEAN_AND_MEAN',
+			-- enable legacy NAN macro in Windows SDK 26100+
+			'_UCRT_NOISY_NAN',
+			-- disable secure check warning
+			'_CRT_SECURE_NO_WARNINGS',
 			{ private = true }
 		)
 	end
 	if list_contain(manifest.runtime, 'posix') then
 		target:add(
 			'defines',
-			'_GNU_SOURCE', -- enable GNU feature
+			-- enable GNU feature
+			'_GNU_SOURCE',
 			{ private = true }
 		)
 	end
 	if list_contain(manifest.runtime, 'web') then
 		target:add(
 			'ldflags',
-			'-sNO_DISABLE_EXCEPTION_CATCHING', -- enable exception
-			'-sENVIRONMENT=web', -- set environment
+			-- enable exception
+			'-sNO_DISABLE_EXCEPTION_CATCHING',
+			-- set environment
+			'-sENVIRONMENT=web',
 			{ private = true }
 		)
 		target:add(
 			'defines',
-			'_GNU_SOURCE', -- enable GNU feature
+			-- enable GNU feature
+			'_GNU_SOURCE',
 			{ private = true }
+		)
+	end
+	if list_contain(manifest.system, 'android') then
+		target:add(
+			'includedirs',
+			os.getenv('ANDROID_NDK_HOME') .. '/sources/android/cpufeatures',
+			{ public = true }
 		)
 	end
 	return
