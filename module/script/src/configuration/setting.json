@@ -1296,6 +1296,7 @@
 					"bundle_directory": "?input",
 					"data_file": "?automatic",
 					"version_number": 0,
+					"version_platform": "generic",
 					"version_compress_resource_data": "?input",
 					"buffer_size": "256.0m",
 				},
@@ -1310,6 +1311,7 @@
 					"data_file": "?input",
 					"bundle_directory": "?automatic",
 					"version_number": 0,
+					"version_platform": "generic",
 					"version_compress_resource_data": "?input",
 				},
 				"batch": {
@@ -1323,6 +1325,7 @@
 					"resource_directory": "?input",
 					"data_file": "?automatic",
 					"version_number": 0,
+					"version_platform": "generic",
 					"version_compress_resource_data": "?input",
 				},
 				"batch": null,

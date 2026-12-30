@@ -6531,6 +6531,16 @@
 							],
 						},
 						{
+							"identifier": "version_platform",
+							"name": "Version Platform",
+							"type": "string",
+							"option": [
+								"generic",
+								"ps3",
+								"xbox_360",
+							],
+						},
+						{
 							"identifier": "version_compress_resource_data",
 							"name": "Compress Resource Data",
 							"type": "boolean",
@@ -6552,6 +6562,7 @@
 							"name": "0 | Original",
 							"argument": {
 								"version_number": 0,
+								"version_platform": "generic",
 								"version_compress_resource_data": false,
 							},
 						},
@@ -6559,7 +6570,22 @@
 							"name": "0 | Compressed",
 							"argument": {
 								"version_number": 0,
+								"version_platform": "generic",
 								"version_compress_resource_data": true,
+							},
+						},
+						{
+							"name": "0 | PS3",
+							"argument": {
+								"version_number": 0,
+								"version_platform": "ps3",
+							},
+						},
+						{
+							"name": "0 | Xbox 360",
+							"argument": {
+								"version_number": 0,
+								"version_platform": "xbox_360",
 							},
 						},
 					],
@@ -6590,6 +6616,16 @@
 							],
 						},
 						{
+							"identifier": "version_platform",
+							"name": "Version Platform",
+							"type": "string",
+							"option": [
+								"generic",
+								"ps3",
+								"xbox_360",
+							],
+						},
+						{
 							"identifier": "version_compress_resource_data",
 							"name": "Compress Resource Data",
 							"type": "boolean",
@@ -6605,6 +6641,7 @@
 							"name": "0 | Original",
 							"argument": {
 								"version_number": 0,
+								"version_platform": "generic",
 								"version_compress_resource_data": false,
 							},
 						},
@@ -6612,7 +6649,22 @@
 							"name": "0 | Compressed",
 							"argument": {
 								"version_number": 0,
+								"version_platform": "generic",
 								"version_compress_resource_data": true,
+							},
+						},
+						{
+							"name": "0 | PS3",
+							"argument": {
+								"version_number": 0,
+								"version_platform": "ps3",
+							},
+						},
+						{
+							"name": "0 | Xbox 360",
+							"argument": {
+								"version_number": 0,
+								"version_platform": "xbox_360",
 							},
 						},
 					],
@@ -6643,6 +6695,16 @@
 							],
 						},
 						{
+							"identifier": "version_platform",
+							"name": "Version Platform",
+							"type": "string",
+							"option": [
+								"generic",
+								"ps3",
+								"xbox_360",
+							],
+						},
+						{
 							"identifier": "version_compress_resource_data",
 							"name": "Compress Resource Data",
 							"type": "boolean",
@@ -6655,6 +6717,7 @@
 							"name": "0 | Original",
 							"argument": {
 								"version_number": 0,
+								"version_platform": "generic",
 								"version_compress_resource_data": false,
 							},
 						},
@@ -6662,6 +6725,39 @@
 							"name": "0 | Compressed",
 							"argument": {
 								"version_number": 0,
+								"version_platform": "generic",
+								"version_compress_resource_data": true,
+							},
+						},
+						{
+							"name": "0 | PS3 | Original",
+							"argument": {
+								"version_number": 0,
+								"version_platform": "ps3",
+								"version_compress_resource_data": false,
+							},
+						},
+						{
+							"name": "0 | PS3 | Compressed",
+							"argument": {
+								"version_number": 0,
+								"version_platform": "ps3",
+								"version_compress_resource_data": true,
+							},
+						},
+						{
+							"name": "0 | Xbox 360 | Original",
+							"argument": {
+								"version_number": 0,
+								"version_platform": "xbox_360",
+								"version_compress_resource_data": false,
+							},
+						},
+						{
+							"name": "0 | Xbox 360 | XCTD",
+							"argument": {
+								"version_number": 0,
+								"version_platform": "xbox_360",
 								"version_compress_resource_data": true,
 							},
 						},

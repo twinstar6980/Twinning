@@ -5040,6 +5040,7 @@ declare namespace Twinning.Kernel {
 					static Value: {
 						number: 0n;
 						compress_resource_data: false | true;
+						platform?: 'generic' | 'ps3' | 'xbox_360';
 					};
 
 					static value(it: typeof Version.Value): Version;
@@ -5061,12 +5062,19 @@ declare namespace Twinning.Kernel {
 							path: string;
 							/** 时间 */
 							time: bigint;
+							/** PS3 单个资源是否压缩 */
+							compress?: boolean;
 						};
 
 						/** 包 */
 						type Package = {
 							/** 资源 */
 							resource: Array<Resource>;
+							/** Xbox 360 外层信息，裸包为 null */
+							xctd?: null | {
+								header_word: bigint;
+								config_high: bigint;
+							};
 						};
 
 					}

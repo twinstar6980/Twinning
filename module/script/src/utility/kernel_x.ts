@@ -2945,6 +2945,21 @@ namespace Twinning.Script.KernelX {
 
 				export const VersionCompressResourceDataE = [false, true] as VersionCompressResourceData[];
 
+				export type VersionPlatform = NonNullable<typeof Kernel.Tool.Popcap.Package.Version.Value.platform>;
+
+				export const VersionPlatformE = ['generic', 'ps3', 'xbox_360'] as VersionPlatform[];
+
+				export function make_version(
+					version: typeof Kernel.Tool.Popcap.Package.Version.Value,
+				): Kernel.Tool.Popcap.Package.Version {
+					let platform = version.platform ?? 'generic';
+					return Kernel.Tool.Popcap.Package.Version.value({
+						number: version.number,
+						compress_resource_data: platform === 'generic' ? version.compress_resource_data : platform === 'ps3',
+						platform,
+					});
+				}
+
 				// ----------------
 
 				export function pack_fs(
@@ -2954,7 +2969,7 @@ namespace Twinning.Script.KernelX {
 					version: typeof Kernel.Tool.Popcap.Package.Version.Value,
 					data_buffer: Kernel.BinaryView,
 				): void {
-					let version_c = Kernel.Tool.Popcap.Package.Version.value(version);
+					let version_c = make_version(version);
 					let definition = Kernel.Tool.Popcap.Package.Definition.Package.json(Data.Serialization.Json.decode_fs(definition_file), version_c);
 					let data_stream = Kernel.BinaryStreamView.build(data_buffer);
 					Kernel.Tool.Popcap.Package.Pack.process(data_stream, definition, Kernel.Path.value(resource_directory.emit()), version_c);
@@ -2968,7 +2983,7 @@ namespace Twinning.Script.KernelX {
 					resource_directory: null | StoragePath,
 					version: typeof Kernel.Tool.Popcap.Package.Version.Value,
 				): void {
-					let version_c = Kernel.Tool.Popcap.Package.Version.value(version);
+					let version_c = make_version(version);
 					let data = StorageHelper.read_file_data(data_file);
 					let data_stream = Kernel.BinaryStreamView.build(data.view());
 					let definition = Kernel.Tool.Popcap.Package.Definition.Package.default();

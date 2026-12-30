@@ -30,11 +30,18 @@ namespace Twinning.Script.Executor.Implementation.Popcap.Package {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_string({
+						identifier: 'version_platform',
+						option: KernelX.Tool.Popcap.Package.VersionPlatformE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 					typical_argument_boolean({
 						identifier: 'version_compress_resource_data',
 						checker: null,
 						automatic: null,
-						condition: null,
+						condition: (argument: {version_platform: string}) => (argument.version_platform === 'generic' ? null : argument.version_platform === 'ps3'),
 					}),
 					typical_argument_size({
 						identifier: 'buffer_size',
@@ -62,13 +69,13 @@ namespace Twinning.Script.Executor.Implementation.Popcap.Package {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /(\.pak\.bundle)?$/i, '.pak'),
 					}),
 				],
-				worker: ({bundle_directory, data_file, version_number, version_compress_resource_data, buffer_size}, store: {buffer: Kernel.Binary}) => {
+				worker: ({bundle_directory, data_file, version_number, version_platform, version_compress_resource_data, buffer_size}, store: {buffer: Kernel.Binary}) => {
 					if (store.buffer === undefined) {
 						store.buffer = Kernel.Binary.build(Kernel.Size.value(buffer_size.value()));
 					}
 					let definition_file = bundle_directory.join('definition.json');
 					let resource_directory = bundle_directory.join('resource');
-					KernelX.Tool.Popcap.Package.pack_fs(data_file, definition_file, resource_directory, {number: version_number as any, compress_resource_data: version_compress_resource_data}, store.buffer.view());
+					KernelX.Tool.Popcap.Package.pack_fs(data_file, definition_file, resource_directory, {number: version_number as any, compress_resource_data: version_compress_resource_data, platform: version_platform as any}, store.buffer.view());
 					return;
 				},
 			}),
@@ -97,11 +104,18 @@ namespace Twinning.Script.Executor.Implementation.Popcap.Package {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_string({
+						identifier: 'version_platform',
+						option: KernelX.Tool.Popcap.Package.VersionPlatformE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 					typical_argument_boolean({
 						identifier: 'version_compress_resource_data',
 						checker: null,
 						automatic: null,
-						condition: null,
+						condition: (argument: {version_platform: string}) => (argument.version_platform === 'generic' ? null : argument.version_platform === 'ps3'),
 					}),
 				],
 				batch: [
@@ -122,10 +136,10 @@ namespace Twinning.Script.Executor.Implementation.Popcap.Package {
 						item_mapper: (argument: {}, value) => ConvertHelper.replace_path_name(value, /(\.pak)?$/i, '.pak.bundle'),
 					}),
 				],
-				worker: ({data_file, bundle_directory, version_number, version_compress_resource_data}, store: {}) => {
+				worker: ({data_file, bundle_directory, version_number, version_platform, version_compress_resource_data}, store: {}) => {
 					let definition_file = bundle_directory.join('definition.json');
 					let resource_directory = bundle_directory.join('resource');
-					KernelX.Tool.Popcap.Package.unpack_fs(data_file, definition_file, resource_directory, {number: version_number as any, compress_resource_data: version_compress_resource_data});
+					KernelX.Tool.Popcap.Package.unpack_fs(data_file, definition_file, resource_directory, {number: version_number as any, compress_resource_data: version_compress_resource_data, platform: version_platform as any});
 					return;
 				},
 			}),
@@ -154,6 +168,13 @@ namespace Twinning.Script.Executor.Implementation.Popcap.Package {
 						automatic: null,
 						condition: null,
 					}),
+					typical_argument_string({
+						identifier: 'version_platform',
+						option: KernelX.Tool.Popcap.Package.VersionPlatformE,
+						checker: null,
+						automatic: null,
+						condition: null,
+					}),
 					typical_argument_boolean({
 						identifier: 'version_compress_resource_data',
 						checker: null,
@@ -162,8 +183,8 @@ namespace Twinning.Script.Executor.Implementation.Popcap.Package {
 					}),
 				],
 				batch: null,
-				worker: ({resource_directory, data_file, version_number, version_compress_resource_data}, store: {}) => {
-					let [data, data_size] = Support.Popcap.Package.PackAutomatic.pack(resource_directory, version_number as any, version_compress_resource_data);
+				worker: ({resource_directory, data_file, version_number, version_platform, version_compress_resource_data}, store: {}) => {
+					let [data, data_size] = Support.Popcap.Package.PackAutomatic.pack(resource_directory, version_number as any, version_compress_resource_data, version_platform as any);
 					StorageHelper.write_file_data(data_file, data.view().sub(Kernel.Size.value(0n), data_size));
 					return;
 				},
