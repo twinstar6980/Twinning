@@ -13,6 +13,7 @@ target('dependency.lzma', function()
 		'origin/C/LzmaEnc.h',
 		'origin/C/LzmaLib.h',
 		'origin/C/Precomp.h',
+		'origin/CPP/7zip/Compress/LzxDecoder.h',
 		{ install = false }
 	)
 	add_files(
@@ -23,6 +24,7 @@ target('dependency.lzma', function()
 		'origin/C/LzmaDec.c',
 		'origin/C/LzmaEnc.c',
 		'origin/C/LzmaLib.c',
+		'origin/CPP/7zip/Compress/LzxDecoder.cpp',
 		{}
 	)
 	add_includedirs(

@@ -174,6 +174,45 @@ import twinning.kernel.tool.miscellaneous.pvz2cn_alpha_palette_texture.common;
 import twinning.kernel.tool.miscellaneous.pvz2cn_alpha_palette_texture.encode;
 import twinning.kernel.tool.miscellaneous.pvz2cn_alpha_palette_texture.decode;
 
+namespace Twinning::Kernel::Script::JavaScript {
+
+	// Existing custom scripts pass a two-field Package version.
+	template <>
+	struct ValueAdapter<Tool::Popcap::Package::Version> {
+
+		using This = Value;
+		using That = Tool::Popcap::Package::Version;
+
+		inline static auto from(
+			This &       thix,
+			That const & that
+		) -> Void {
+			thix.set_object_of_object();
+			thix.set_object_property("number"_sv, thix.new_value(that.number));
+			thix.set_object_property("compress_resource_data"_sv, thix.new_value(that.compress_resource_data));
+			if (that.platform != Tool::Popcap::Package::VersionPlatform::Constant::generic()) {
+				thix.set_object_property("platform"_sv, thix.new_value(that.platform));
+			}
+			return;
+		}
+
+		inline static auto to(
+			This & thix,
+			That & that
+		) -> Void {
+			thix.get_object_property("number"_sv).to(that.number);
+			thix.get_object_property("compress_resource_data"_sv).to(that.compress_resource_data);
+			that.platform = Tool::Popcap::Package::VersionPlatform::Constant::generic();
+			if (thix.has_object_property("platform"_s)) {
+				thix.get_object_property("platform"_sv).to(that.platform);
+			}
+			return;
+		}
+
+	};
+
+}
+
 export namespace Twinning::Kernel::Executor::Environment {
 
 	#pragma region define generic class
@@ -1212,7 +1251,9 @@ export namespace Twinning::Kernel::Executor::Environment {
 					using Tool::Popcap::Package::Definition;
 					using PackageDefinition = Variant<
 						Definition<VersionPackage::element<1_ixz>>::Package,
-						Definition<VersionPackage::element<2_ixz>>::Package
+						Definition<VersionPackage::element<2_ixz>>::Package,
+						Definition<VersionPackage::element<3_ixz>>::Package,
+						Definition<VersionPackage::element<4_ixz>>::Package
 					>;
 					auto s_Package = s_Popcap.add_space("Package"_s);
 					define_generic_class<Version>(s_Package, "Version"_s);
