@@ -7,17 +7,31 @@ import twinning.kernel.utility;
 
 export namespace Twinning::Kernel::Tool::Popcap::Package {
 
+	M_enumeration(
+		M_wrap(VersionPlatform),
+		M_wrap(
+			generic,
+			ps3,
+			xbox_360,
+		),
+	);
+
+	// ----------------
+
 	M_record_of_map(
 		M_wrap(Version),
 		M_wrap(
 			(Integer) number,
 			(Boolean) compress_resource_data,
+			(VersionPlatform) platform,
 		),
 	);
 
 	using VersionPackage = ValuePackage<
-		Version{.number = 0_i, .compress_resource_data = k_false},
-		Version{.number = 0_i, .compress_resource_data = k_true}
+		Version{.number = 0_i, .compress_resource_data = k_false, .platform = VersionPlatform::Constant::generic()},
+		Version{.number = 0_i, .compress_resource_data = k_true, .platform = VersionPlatform::Constant::generic()},
+		Version{.number = 0_i, .compress_resource_data = k_true, .platform = VersionPlatform::Constant::ps3()},
+		Version{.number = 0_i, .compress_resource_data = k_false, .platform = VersionPlatform::Constant::xbox_360()}
 	>;
 
 	// ----------------

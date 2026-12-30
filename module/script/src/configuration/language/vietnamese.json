@@ -552,6 +552,7 @@
 	"executor.implementation:popcap.package.pack:bundle_directory": "Thư mục gói",
 	"executor.implementation:popcap.package.pack:data_file": "Tệp dữ liệu",
 	"executor.implementation:popcap.package.pack:version_number": "Số phiên bản",
+	"executor.implementation:popcap.package.pack:version_platform": "Nền tảng phiên bản",
 	"executor.implementation:popcap.package.pack:version_compress_resource_data": "Nén dữ liệu tài nguyên",
 	"executor.implementation:popcap.package.pack:buffer_size": "Kích thước bộ nhớ đệm",
 	// 
@@ -559,12 +560,14 @@
 	"executor.implementation:popcap.package.unpack:data_file": "Tệp dữ liệu",
 	"executor.implementation:popcap.package.unpack:bundle_directory": "Thư mục gói",
 	"executor.implementation:popcap.package.unpack:version_number": "Số phiên bản",
+	"executor.implementation:popcap.package.unpack:version_platform": "Nền tảng phiên bản",
 	"executor.implementation:popcap.package.unpack:version_compress_resource_data": "Nén dữ liệu tài nguyên",
 	// 
 	"executor.implementation:popcap.package.pack_automatic": "Đóng Gói tự động PopCap Package",
 	"executor.implementation:popcap.package.pack_automatic:resource_directory": "Thư mục tài nguyên",
 	"executor.implementation:popcap.package.pack_automatic:data_file": "Tệp dữ liệu",
 	"executor.implementation:popcap.package.pack_automatic:version_number": "Số phiên bản",
+	"executor.implementation:popcap.package.pack_automatic:version_platform": "Nền tảng phiên bản",
 	"executor.implementation:popcap.package.pack_automatic:version_compress_resource_data": "Nén dữ liệu tài nguyên",
 	// 
 	"executor.implementation:popcap.package.encrypt": "Mã hoá PopCap Package",

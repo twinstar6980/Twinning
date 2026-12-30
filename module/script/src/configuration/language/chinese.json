@@ -552,6 +552,7 @@
 	"executor.implementation:popcap.package.pack:bundle_directory": "捆绑目录",
 	"executor.implementation:popcap.package.pack:data_file": "数据文件",
 	"executor.implementation:popcap.package.pack:version_number": "版本编号",
+	"executor.implementation:popcap.package.pack:version_platform": "版本平台",
 	"executor.implementation:popcap.package.pack:version_compress_resource_data": "压缩资源数据",
 	"executor.implementation:popcap.package.pack:buffer_size": "内存缓冲区大小",
 	// 
@@ -559,12 +560,14 @@
 	"executor.implementation:popcap.package.unpack:data_file": "数据文件",
 	"executor.implementation:popcap.package.unpack:bundle_directory": "捆绑目录",
 	"executor.implementation:popcap.package.unpack:version_number": "版本编号",
+	"executor.implementation:popcap.package.unpack:version_platform": "版本平台",
 	"executor.implementation:popcap.package.unpack:version_compress_resource_data": "压缩资源数据",
 	// 
 	"executor.implementation:popcap.package.pack_automatic": "PopCap Package 自动打包",
 	"executor.implementation:popcap.package.pack_automatic:resource_directory": "资源目录",
 	"executor.implementation:popcap.package.pack_automatic:data_file": "数据文件",
 	"executor.implementation:popcap.package.pack_automatic:version_number": "版本编号",
+	"executor.implementation:popcap.package.pack_automatic:version_platform": "版本平台",
 	"executor.implementation:popcap.package.pack_automatic:version_compress_resource_data": "压缩资源数据",
 	// 
 	"executor.implementation:popcap.package.encrypt": "PopCap Package 加密",

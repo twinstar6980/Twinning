@@ -6,6 +6,8 @@
 
 - [预置功能](#预置功能)
 
+	- [主机版 PAK](#主机版-pak)
+
 - [转发文件](#转发文件)
 
 - [附加参数](#附加参数)
@@ -157,6 +159,24 @@
 各功能根据性质分为多个功能组，并存放于 `<home>/script/executor/implementation` 。
 
 具体的功能与其参数可查看对应的脚本文件或 Command Sender 模块配置文件 `<home>/assistant/core_command_sender.json` 。
+
+### 主机版 PAK
+
+处理《植物大战僵尸》的独立 `.pak` 文件时，在 `PopCap Package` 中选择对应的主机预设。命令行可通过 `version_platform` 指定平台，省略时沿用 `generic` 格式。解包与重新打包时请选择同一平台。
+
+| 平台 | 解包与重新打包 | 从资源目录自动打包 |
+| --- | --- | --- |
+| `ps3` | 在 `definition.json` 中逐项保存 `compress`，可以混合存放原始文件与 zlib 数据。空文件始终原样存储。 | 启用压缩后对非空文件使用 zlib。 |
+| `xbox_360` | 自动区分裸包和 XCTD 包。`xctd` 为 `null` 时写出裸包，有头部信息时重新分组压缩。 | 启用压缩后写出 XCTD/LZX 包，否则写出裸包。 |
+
+以下示例在工具主目录中解包 Xbox 360 版 PAK。编辑 `resource` 目录后，运行第二条命令另存为新包。
+
+```sh
+sh launch.sh "$PWD/input.pak" -method popcap.package.unpack -argument '{"version_platform":"xbox_360"}'
+sh launch.sh "$PWD/input.pak.bundle" -method popcap.package.pack -argument "{\"version_platform\":\"xbox_360\",\"data_file\":\"$PWD/output.pak\"}"
+```
+
+重新打包 XCTD 时，`buffer_size` 需要容纳压缩前的完整 PAK 和分组索引。压缩后的文件大小可能与源文件不同。
 
 ## 转发文件
 

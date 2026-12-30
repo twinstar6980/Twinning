@@ -719,6 +719,7 @@
 	"executor.implementation:popcap.package.pack:bundle_directory": "Bundle Directory",
 	"executor.implementation:popcap.package.pack:data_file": "Data File",
 	"executor.implementation:popcap.package.pack:version_number": "Version Number",
+	"executor.implementation:popcap.package.pack:version_platform": "Version Platform",
 	"executor.implementation:popcap.package.pack:version_compress_resource_data": "Compress Resource Data",
 	"executor.implementation:popcap.package.pack:buffer_size": "Buffer Memory Size",
 	// 
@@ -726,12 +727,14 @@
 	"executor.implementation:popcap.package.unpack:data_file": "Data File",
 	"executor.implementation:popcap.package.unpack:bundle_directory": "Bundle Directory",
 	"executor.implementation:popcap.package.unpack:version_number": "Version Number",
+	"executor.implementation:popcap.package.unpack:version_platform": "Version Platform",
 	"executor.implementation:popcap.package.unpack:version_compress_resource_data": "Compress Resource Data",
 	// 
 	"executor.implementation:popcap.package.pack_automatic": "Pack By Automatic",
 	"executor.implementation:popcap.package.pack_automatic:resource_directory": "Resource Directory",
 	"executor.implementation:popcap.package.pack_automatic:data_file": "Data File",
 	"executor.implementation:popcap.package.pack_automatic:version_number": "Version Number",
+	"executor.implementation:popcap.package.pack_automatic:version_platform": "Version Platform",
 	"executor.implementation:popcap.package.pack_automatic:version_compress_resource_data": "Compress Resource Data",
 	// 
 	"executor.implementation:popcap.package.encrypt": "Encrypt",

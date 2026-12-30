@@ -6,6 +6,8 @@ module;
 #pragma clang diagnostic ignored "-Weverything"
 
 #include "dependency/lzma/origin/C/LzmaLib.h"
+#include "dependency/lzma/origin/CPP/7zip/Compress/StdAfx.h"
+#include "dependency/lzma/origin/CPP/7zip/Compress/LzxDecoder.h"
 
 #pragma clang diagnostic pop
 
@@ -22,5 +24,7 @@ export namespace Twinning::Kernel::Dependency::lzma {
 	inline constexpr auto $LzmaCompress = LzmaCompress;
 
 	inline constexpr auto $LzmaUncompress = LzmaUncompress;
+
+	using $LzxDecoder = NCompress::NLzx::CDecoder;
 
 }

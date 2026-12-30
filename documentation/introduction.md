@@ -92,7 +92,7 @@
 
 * `PopCap Package` (.pak)
 
-	* 打包、解包
+	* 打包、解包，支持[《植物大战僵尸》PS3 与 Xbox 360 版](usage.md#主机版-pak)
 
 	* 加密
 
